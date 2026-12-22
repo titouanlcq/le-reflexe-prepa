@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 11 : Ensembles dénombrables et familles sommables</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 11 : Ensembles dénombrables et familles sommables</h1>
+            <p>Cours élève complet : Ensembles dénombrables, familles sommables de réels positifs et de nombres complexes, sommation par paquets et sommes doubles</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <h2>1. Ensembles dénombrables</h2>
+        <h3>1.1 Définition et caractérisation</h3>
+
+        <div class="box definition">
+            <h3>Définition 1. Ensemble dénombrable</h3>
+            <p>Un ensemble $E$ est dit dénombrable s'il existe une bijection de $E$ dans $\mathbb{N}$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Parties dénombrables de $\mathbb{N}$</h3>
+            <p>Toute partie infinie de $\mathbb{N}$ est dénombrable.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Parties d'un ensemble dénombrable</h3>
+            <p>Toute partie infinie d'un ensemble dénombrable est dénombrable.</p>
+        </div>
+
+        <div class="box rem">
+            <h3>Vocabulaire</h3>
+            <p>On dit qu'un ensemble est au plus dénombrable s'il est fini ou dénombrable, i.e. s'il est en bijection avec une partie de $\mathbb{N}$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Caractérisation des ensembles au plus dénombrables</h3>
+            <p>Soit un ensemble $E$, il y a alors équivalence entre les trois propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> l'ensemble $E$ est au plus dénombrable ;</li>
+                <li><strong>ii.</strong> il existe une injection de $E$ dans $\mathbb{N}$ ;</li>
+                <li><strong>iii.</strong> il existe une surjection de $\mathbb{N}$ dans $E$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Dénombrabilité de $\mathbb{Z}$ et $\mathbb{N}^2$</h3>
+            <p>Les ensembles $\mathbb{Z}$ et $\mathbb{N}^2$ sont dénombrables.</p>
+        </div>
+
+        <h3>1.2 Produit et réunion d'ensembles dénombrables</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Produit cartésien</h3>
+            <p>Le produit cartésien d'un nombre fini (non nul) d'ensembles dénombrables est dénombrable.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Cas de $\mathbb{Q}$</h3>
+            <p>L'ensemble $\mathbb{Q}$ est dénombrable.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Réunion d'ensembles</h3>
+            <p>La réunion d'une famille au plus dénombrable d'ensembles au plus dénombrables est au plus dénombrable.</p>
+        </div>
+
+        <h3>1.3 Un ensemble non dénombrable : $\mathbb{R}$</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Non-dénombrabilité de $\mathbb{R}$</h3>
+            <p>L'ensemble $\mathbb{R}$ n'est pas dénombrable.</p>
+        </div>
+
+        <h2>2. Familles sommables de nombres complexes</h2>
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> Dans toute la suite de ce chapitre, $I$ et $J$ sont des ensembles au plus dénombrables.</p>
+        </div>
+
+        <h3>2.1 Rappel sur les sommes finies et problème des sommes dénombrables</h3>
+        <h4>2.1.1 Sommes finies</h4>
+        <p>On considère $n\in\mathbb{N}^*$ et $(a_{1},...,a_{n})\in\mathbb{C}^{n}$ alors :</p>
+        <ul>
+            <li>La notation $\sum_{k=1}^{n}a_{k}$ désigne la somme $a_{1}+a_{2}+\dots+a_{n}$ i.e. la somme de tous les $a_{k}$ pour $k$ débutant à 1 et finissant à $n$ (il y a un ordre).</li>
+            <li>La notation $\sum_{k\in\llbracket1,n\rrbracket}a_{k}$ désigne la somme de « tous les $a_{k}$ » sans spécifier dans quel ordre se fait cette somme. Puisque l'addition est commutative dans $\mathbb{C}$, cette somme désigne en fait n'importe laquelle des sommes obtenues en ordonnant les $a_{1},...,a_{n}$ puis en faisant la somme de ces nombres dans cet ordre.</li>
+        </ul>
+        <p>On a donc notamment $\sum_{k\in\llbracket1,n\rrbracket}a_{k}=\sum_{k=1}^{n}a_{k}$ et plus généralement, pour toute permutation $\sigma$ de $\llbracket1,n\rrbracket$ : $\sum_{k\in\llbracket1,n\rrbracket}a_{k}=\sum_{k=1}^{n}a_{\sigma(k)}$.</p>
+        <p>Plus généralement si $I$ est un ensemble fini, en considérant une famille $(a_{k})_{k\in I}$, on peut donc définir $\sum_{k\in I}a_{k}$ qui est la somme obtenue en additionnant « tous les $a_{k}$ » dans n'importe quel ordre.</p>
+
+        <h4>2.1.2 Sommes dénombrables</h4>
+        <p>On considère maintenant une suite $(a_{k})_{k\in\mathbb{N}}$, on souhaite donner un sens à la somme $\sum_{k\in\mathbb{N}}a_{k}$, mais ceci pose plusieurs problèmes :</p>
+        <ul>
+            <li>Si la série $\sum a_{n}$ diverge, sa somme (totale) $\sum_{k=1}^{+\infty}a_{k}$ n'a pas de sens, on ne peut donc vraisemblablement pas définir $\sum_{k\in\mathbb{N}}a_{k}$.</li>
+            <li>Si la série $\sum a_{n}$ converge, sa somme $\sum_{k=1}^{+\infty}a_{k}$ a un sens et vaut un nombre dans $\mathbb{C}$, mais rien n'assure qu'en changeant l'ordre des termes dans la sommation, i.e. en considérant une permutation $\sigma$ de $\mathbb{N}$, la somme $\sum_{k=1}^{+\infty}a_{\sigma(k)}$ ait également un sens et donne la même valeur.</li>
+            <li>Le problème est d'autant plus complexe si la somme n'est pas indexée par $\mathbb{N}$ mais par un autre ensemble dénombrable, par exemple $\sum_{k\in\mathbb{Z}}a_{k}$ ou $\sum_{k\in\mathbb{Q}}a_{k}$, puisqu'aucun ordre de sommation ne semble alors naturel.</li>
+        </ul>
+
+        <h3>2.2 Somme d'une famille au plus dénombrable de réels positifs</h3>
+        
+        <div class="box definition">
+            <h3>Définition 2. Famille sommable d'éléments de $\mathbb{R}_{+}\cup\{+\infty\}$</h3>
+            <p>Soit $(x_{i})_{i\in I}$ une famille d'éléments de $\mathbb{R}_{+}\cup\{+\infty\}$, alors :</p>
+            <p>Cette famille $(x_{i})_{i\in I}$ est dite sommable si l'ensemble $A = \left\{ \sum_{i\in J} x_i \text{, } J \text{ partie finie de } I \right\}$ est majoré dans $\mathbb{R}_{+}$.</p>
+            <p>On appelle somme de cette famille et on note $\sum_{i\in I}x_{i}$ la borne supérieure (dans $\mathbb{R}_{+}\cup\{+\infty\}$) de l'ensemble $A$ ci-dessus.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Cas des suites de réels positifs</h3>
+            <p>Une suite $(u_{n})_{n\in\mathbb{N}}\in\mathbb{R}_{+}^{\mathbb{N}}$ est sommable si, et seulement si, la série $\sum u_{n}$ est convergente.</p>
+            <p>De plus, en cas de convergence, on a :</p>
+            $$\sum_{n\in\mathbb{N}}u_{n}=\sum_{n=0}^{+\infty}u_{n}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Sous-famille d'une famille sommable de réels positifs</h3>
+            <p>Soit $(x_{i})_{i\in I}$ une famille sommable de réels positifs et soit $J$ une partie de $I$.</p>
+            <p>La famille $(x_{i})_{i\in J}$ est alors sommable et $\sum_{i\in J}x_{i}\le\sum_{i\in I}x_{i}.$</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Comparaison</h3>
+            <p>Soient $(x_{i})_{i\in I}$ et $(y_{i})_{i\in I}$ deux familles d'éléments de $\mathbb{R}_{+}\cup\{+\infty\}$ telles que, pour tout $i\in I$, $x_{i}\le y_{i}.$</p>
+            <p>On a toujours :</p>
+            $$\sum_{i\in I}x_{i}\le\sum_{i\in I}y_{i}$$
+            <p>Notamment si $(y_{i})_{i\in I}$ est sommable alors $(x_{i})_{i\in I}$ est sommable.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Combinaison de familles sommables de réels positifs</h3>
+            <p>Soient $(x_{i})_{i\in I}$ et $(y_{i})_{i\in I}$ deux familles d'éléments de $\mathbb{R}_{+}\cup\{+\infty\}$ et soient $\lambda$ et $\mu$ deux éléments de $\mathbb{R}_{+}\cup\{+\infty\}$, alors :</p>
+            <p>On a toujours :</p>
+            $$\sum_{i\in I}(\lambda x_{i}+\mu y_{i})=\lambda\sum_{i\in I}x_{i}+\mu\sum_{i\in I}y_{i}$$
+            <p>Notamment si $(x_{i})_{i\in I}$ et $(y_{i})_{i\in I}$ sont sommables et si $\lambda$ et $\mu$ sont réels alors $(\lambda x_{i}+\mu y_{i})_{i\in I}$ est sommable.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Changement d'indexation (Réels positifs)</h3>
+            <p>Soit $(x_{i})_{i\in I}$ une famille d'éléments de $\mathbb{R}_{+}\cup\{+\infty\}$ et soit $\varphi$ une bijection de $J$ dans $I$, alors :</p>
+            <p>On a toujours $\sum_{i\in I}x_{i}=\sum_{j\in J}x_{\varphi(j)}$ (dans $\mathbb{R}_{+}\cup\{+\infty\}$) ;</p>
+            <p>notamment, la famille $(x_{i})_{i\in I}$ est sommable si, et seulement si, la famille $(x_{\varphi(j)})_{j\in J}$ est sommable.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 4. Commutativité (Réels positifs)</h3>
+            <p>Soit $(x_{i})_{i\in I}$ une famille d'éléments de $\mathbb{R}_{+}\cup\{+\infty\}$ et soit $\sigma$ une permutation de $I$, on a en ce cas :</p>
+            <p>On a toujours $\sum_{i\in I}x_{i}=\sum_{i\in I}x_{\sigma(i)}$ (dans $\mathbb{R}_{+}\cup\{+\infty\}$) ;</p>
+            <p>notamment, la famille $(x_{i})_{i\in I}$ est sommable si, et seulement si, la famille $(x_{\sigma(i)})_{i\in I}$ est sommable.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Sommation par paquets (Réels positifs)</h3>
+            <p>Soit $(x_{i})_{i\in I}$ une famille d'éléments de $\mathbb{R}_{+}\cup\{+\infty\}$.</p>
+            <p>Soit $(I_{n})_{n\in\mathbb{N}}$ une partition de $I$.</p>
+            <p>On a toujours :</p>
+            $$\sum_{i\in I}x_{i}=\sum_{n\in\mathbb{N}}\left(\sum_{i\in I_{n}}x_{i}\right) \quad (\text{dans } \mathbb{R}_{+}\cup\{+\infty\})$$
+            <p>Notamment, la famille $(x_{i})_{i\in I}$ est sommable si, et seulement si, les deux propriétés suivantes sont vraies :</p>
+            <ul>
+                <li><strong>i.</strong> Pour tout $n\in\mathbb{N}$ la famille $(x_{i})_{i\in I_{n}}$ est sommable.</li>
+                <li><strong>ii.</strong> La famille $\left(\sum_{i\in I_{n}}x_{i}\right)_{n\in\mathbb{N}}$ est sommable.</li>
+            </ul>
+        </div>
+
+        <h3>2.3 Somme d'une famille au plus dénombrable de nombres complexes</h3>
+        <h4>2.3.1 Définitions</h4>
+
+        <div class="box definition">
+            <h3>Définition 3. Famille sommable de nombres complexes</h3>
+            <p>Une famille $(z_{i})_{i\in I}$ de nombres complexes est dite sommable si la famille $(|z_{i}|)_{i\in I}$ est sommable.</p>
+        </div>
+
+        <div class="box lemme">
+            <h3>Lemme 1. Sommabilité d'une famille de nombres réels</h3>
+            <p>Soit $(x_{i})_{i\in I}$ une famille de nombres réels.</p>
+            <p>Notons, pour tout $i\in I$, $x_{i}^{+}=\max(0,x_{i})$ et $x_{i}^{-}=\max(0,-x_{i})$.</p>
+            <p>La famille $(x_{i})_{i\in I}$ est sommable si, et seulement si, les familles $(x_{i}^{+})_{i\in I}$ et $(x_{i}^{-})_{i\in I}$ sont sommables.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 4. Somme d'une famille sommable de nombres réels</h3>
+            <p>Soit $(x_{i})_{i\in I}$ une famille sommable de nombres réels.</p>
+            <p>Notons, pour tout $i\in I$, $x_{i}^{+}=\max(0,x_{i})$ et $x_{i}^{-}=\max(0,-x_{i})$.</p>
+            <p>On définit alors la somme de la famille $(x_{i})_{i\in I}$ et on note $\sum_{i\in I}x_{i}$ la valeur suivante :</p>
+            $$\sum_{i\in I}x_{i}=\sum_{i\in I}x_{i}^{+}-\sum_{i\in I}x_{i}^{-}$$
+        </div>
+
+        <div class="box lemme">
+            <h3>Lemme 2. Sommabilité d'une famille de nombres complexes</h3>
+            <p>Soit $(z_{k})_{k\in I}$ une famille de nombres complexes.</p>
+            <p>La famille $(z_{k})_{k\in I}$ est sommable si, et seulement si, les familles $(\text{Re}(z_{k}))_{k\in I}$ et $(\text{Im}(z_{k}))_{k\in I}$ sont sommables.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 5. Somme d'une famille sommable de nombres complexes</h3>
+            <p>Soit $(z_{k})_{k\in I}$ une famille sommable de nombres complexes.</p>
+            <p>On définit alors la somme de la famille $(z_{k})_{k\in I}$ et on note $\sum_{k\in I}z_{k}$ la valeur suivante :</p>
+            $$\sum_{k\in I}z_{k}=\sum_{k\in I}\text{Re}(z_{k})+i\sum_{k\in I}\text{Im}(z_{k})$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Cas des suites de nombres réels ou complexes</h3>
+            <p>Soit une suite $(u_{n})_{n\in\mathbb{N}}\in\mathbb{K}^{\mathbb{N}}$ (où $\mathbb{K}=\mathbb{R}$ ou $\mathbb{K}=\mathbb{C}$).</p>
+            <p>Cette suite est sommable si, et seulement si, elle est absolument convergente.</p>
+            <p>De plus, en cas de convergence, on a $\sum_{n\in\mathbb{N}}u_{n}=\sum_{n=0}^{+\infty}u_{n}$.</p>
+        </div>
+
+        <h4>2.3.2 Propriétés</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Sous-famille et comparaison</h3>
+            <ul>
+                <li>Toute sous-famille d'une famille sommable de nombres complexes est sommable.</li>
+                <li>Soient $(w_{k})_{k\in I}$ et $(z_{k})_{k\in I}$ deux familles de nombres complexes telles que, pour tout $k\in I$, $|w_{k}|\le|z_{k}|$. Si $(z_{k})_{k\in I}$ est sommable alors $(w_{k})_{k\in I}$ est sommable.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Changement d'indexation (Nombres complexes)</h3>
+            <p>Soit $(z_{k})_{k\in I}$ une famille de nombres complexes et soit $\varphi$ une bijection de $J$ dans $I$, alors :</p>
+            <ul>
+                <li><strong>i.</strong> la famille $(z_{k})_{k\in I}$ est sommable si, et seulement si, la famille $(z_{\varphi(j)})_{j\in J}$ est sommable ;</li>
+                <li><strong>ii.</strong> si la famille $(z_{k})_{k\in I}$ est sommable alors $\sum_{k\in I}z_{k}=\sum_{j\in J}z_{\varphi(j)}$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 5. Commutativité (Nombres complexes)</h3>
+            <p>Soit $(z_{k})_{k\in I}$ une famille de nombres complexes and soit $\sigma$ une permutation de $I$, on a en ce cas :</p>
+            <ul>
+                <li><strong>i.</strong> la famille $(z_{k})_{k\in I}$ est sommable si, et seulement si, la famille $(z_{\sigma(k)})_{k\in I}$ est sommable ;</li>
+                <li><strong>ii.</strong> si la famille $(z_{k})_{k\in I}$ est sommable, alors $\sum_{k\in I}z_{k}=\sum_{k\in I}z_{\sigma(k)}$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Inégalité triangulaire</h3>
+            <p>Soit $(z_{k})_{k\in I}$ une famille sommable de nombres complexes, on a alors :</p>
+            $$ \left| \sum_{k\in I}z_{k} \right| \le \sum_{k\in I}|z_{k}| $$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Linéarité de la somme</h3>
+            <p>Soient $(y_{k})_{k\in I}$ et $(z_{k})_{k\in I}$ deux familles sommables de nombres complexes et soit $(\lambda,\mu)\in\mathbb{C}^{2}$.</p>
+            <p>La famille $(\lambda y_{k}+\mu z_{k})_{k\in I}$ est alors sommable et :</p>
+            $$\sum_{k\in I}(\lambda y_{k}+\mu z_{k})=\lambda\sum_{k\in I}y_{k}+\mu\sum_{k\in I}z_{k}$$
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Sommation par paquets (Nombres complexes)</h3>
+            <p>Soit $(z_{k})_{k\in I}$ une famille sommable de nombres complexes et soit $(I_{n})_{n\in\mathbb{N}}$ une partition de $I$, on a alors :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $n\in\mathbb{N}$, la famille $(z_{k})_{k\in I_{n}}$ est sommable ;</li>
+                <li><strong>ii.</strong> la famille $\left(\sum_{k\in I_{n}}z_{k}\right)_{n\in\mathbb{N}}$ est sommable et $\sum_{k\in I}z_{k}=\sum_{n\in\mathbb{N}}\left(\sum_{k\in I_{n}}z_{k}\right)$.</li>
+            </ul>
+        </div>
+
+        <h3>2.4 Application aux sommes doubles</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Produit de deux sommes</h3>
+            <p>Soient $(a_{i})_{i\in I}$ et $(b_{j})_{j\in J}$ des familles sommables de nombres complexes, la famille $(a_{i}b_{j})_{(i,j)\in I\times J}$ est alors sommable et on a :</p>
+            $$\sum_{(i,j)\in I\times J}a_{i}b_{j}=\left(\sum_{i\in I}a_{i}\right)\left(\sum_{j\in J}b_{j}\right)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 17. Somme d'une famille de réels positifs indexée par $\mathbb{N}^{2}$</h3>
+            <p>Soit $(a_{i,j})_{(i,j)\in\mathbb{N}^2}$ une famille de nombres réels positifs.</p>
+            <p>Cette famille est sommable si, et seulement si, les deux propriétés suivantes sont vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $i\in\mathbb{N},$ la série $\sum_{j\ge0}a_{i,j}$ converge ;</li>
+                <li><strong>ii.</strong> la série $\sum_{i\ge0}\left(\sum_{j=0}^{+\infty}a_{i,j}\right)$ converge.</li>
+            </ul>
+            <p>De plus, si $(a_{i,j})_{(i,j)\in\mathbb{N}^{2}}$ est sommable alors :</p>
+            $$\sum_{(i,j)\in\mathbb{N}^{2}}a_{i,j}=\sum_{i=0}^{+\infty}\left(\sum_{j=0}^{+\infty}a_{i,j}\right)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 18. Interversion des sommations d'une famille indexée par $\mathbb{N}^{2}$</h3>
+            <p>Soit $(a_{i,j})_{(i,j)\in\mathbb{N}^{2}}$ une famille sommable de nombres complexes, on a alors :</p>
+            $$\sum_{(i,j)\in\mathbb{N}^{2}}a_{i,j}=\sum_{i=0}^{+\infty}\left(\sum_{j=0}^{+\infty}a_{i,j}\right)=\sum_{j=0}^{+\infty}\left(\sum_{i=0}^{+\infty}a_{i,j}\right)$$
+        </div>
+    </main>
+
+</body>
+</html>

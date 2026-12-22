@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 7 : Continuité des fonctions vectorielles et compacité</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 7 : Continuité des fonctions vectorielles et compacité</h1>
+            <p>Cours élève complet : Limites, continuité ponctuelle et uniforme, normes subordonnées, compacité, applications en dimension finie et connexité par arcs</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+        
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> $\mathbb{K}$ désigne indifféremment le corps $\mathbb{R}$ ou le corps $\mathbb{C}$.</p>
+        </div>
+
+        <h2>1. Fonctions entre espaces vectoriels normés</h2>
+        <p>Dans toute cette section 1, $E$, $F$ et $G$ désignent des $\mathbb{K}$-espaces vectoriels normés sur lesquels les normes sont notées $\|\cdot\|_E$, $\|\cdot\|_F$ et $\|\cdot\|_G$.</p>
+        
+        <h3>1.1 Limite et continuité ponctuelle</h3>
+        <h4>1.1.1 Définition générale</h4>
+
+        <div class="box definition">
+            <h3>Définition 1. Limite en un point adhérent à l'ensemble de définition</h3>
+            <p>Soit $f$ une fonction définie d'une partie $A$ de $E$ dans $F$, soit $a$ un point adhérent à $A$ ($a \in \overline{A}$) et soit $L \in F$.</p>
+            <p>On dit que $f$ admet pour limite $L$ en $a$ (pour $\|\cdot\|_E$ et $\|\cdot\|_F$) et on note $\lim_{x \to a}(f(x)) = L$ si :</p>
+            $$\forall \epsilon > 0, \quad \exists \alpha > 0 \quad \text{tel que} \quad \forall x \in A, \quad \|x - a\|_E \le \alpha \Rightarrow \|f(x) - L\|_F \le \epsilon$$
+            <p>Pour qualifier le comportement de $f$ en $a$, il convient de distinguer deux cas :</p>
+            <ul>
+                <li><strong>Premier cas :</strong> si $a \in A$, le fait que $\lim_{x \to a}(f(x)) = L$ impose $L = f(a)$, c'est-à-dire que $f(x)$ tend vers $f(a)$ quand $x$ tend vers $a$. On dit alors que $f$ est <strong>continue en $a$</strong>.</li>
+                <li><strong>Second cas :</strong> si $a \in \overline{A} \setminus A$, le fait que $\lim_{x \to a}(f(x)) = L$ assure que l'on peut prolonger $f$ par continuité en $a$ en posant $f(a) = L$.</li>
+            </ul>
+        </div>
+
+        <h4>1.1.2 Extension au cas où $\|x\|_E \to +\infty$</h4>
+
+        <div class="box definition">
+            <h3>Définition 2. Limite à l'infini</h3>
+            <p>Soit $f$ une fonction définie d'une partie $A$ non bornée de $E$ dans $F$ et soit $L \in F$.</p>
+            <p>On dit que $f$ admet pour limite $L$ quand $\|x\|_E \to +\infty$ et on note $\lim_{\|x\| \to +\infty}(f(x)) = L$ si :</p>
+            $$\forall \epsilon > 0, \quad \exists M > 0 \quad \text{tel que} \quad \forall x \in A, \quad \|x\|_E \ge M \Rightarrow \|f(x) - L\|_F \le \epsilon$$
+        </div>
+
+        <h4>1.1.3 Extensions spécifiques au cas où le départ ou l'arrivée est $\mathbb{R}$</h4>
+
+        <div class="box definition">
+            <h3>Définition 3. Limites en $\pm\infty$ (Départ dans $\mathbb{R}$)</h3>
+            <p>Soit $f$ une fonction définie d'une partie $A$ de $\mathbb{R}$ dans $F$ et soit $L \in F$.</p>
+            <ul>
+                <li>Si $A$ n'est pas majoré, on note $\lim_{x \to +\infty}(f(x)) = L$ si :
+                $$\forall \epsilon > 0, \quad \exists M > 0 \quad \text{tel que} \quad \forall x \in A, \quad x \ge M \Rightarrow \|f(x) - L\|_F \le \epsilon$$</li>
+                <li>Si $A$ n'est pas minoré, on note $\lim_{x \to -\infty}(f(x)) = L$ si :
+                $$\forall \epsilon > 0, \quad \exists M < 0 \quad \text{tel que} \quad \forall x \in A, \quad x \le M \Rightarrow \|f(x) - L\|_F \le \epsilon$$</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 4. Limites infinies (Arrivée dans $\mathbb{R}$)</h3>
+            <p>Soit $f$ une fonction définie d'une partie $A$ de $E$ dans $\mathbb{R}$ et soit $a \in \overline{A}$.</p>
+            <ul>
+                <li>On note $\lim_{x \to a}(f(x)) = +\infty$ si :
+                $$\forall M > 0, \quad \exists \alpha > 0 \quad \text{tel que} \quad \forall x \in A, \quad \|x - a\|_E \le \alpha \Rightarrow f(x) \ge M$$</li>
+                <li>On note $\lim_{x \to a}(f(x)) = -\infty$ si :
+                $$\forall M < 0, \quad \exists \alpha > 0 \quad \text{tel que} \quad \forall x \in A, \quad \|x - a\|_E \le \alpha \Rightarrow f(x) \le M$$</li>
+            </ul>
+        </div>
+
+        <h3>1.2 Caractérisation séquentielle de la limite</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Caractérisation séquentielle</h3>
+            <p>Soit $f$ une fonction définie d'une partie $A$ de $E$ dans $F$, soit $a \in \overline{A}$ et soit $L \in F$. Il y a équivalence entre :</p>
+            <ul>
+                <li><strong>i.</strong> La fonction $f$ admet pour limite $L$ en $a$.</li>
+                <li><strong>ii.</strong> Pour toute suite $(u_n)_{n \in \mathbb{N}}$ d'éléments de $A$ qui converge vers $a$ dans $E$, la suite vectorielle $(f(u_n))_{n \in \mathbb{N}}$ converge vers $L$ dans $F$.</li>
+            </ul>
+        </div>
+
+        <h3>1.3 Propriétés opératoires sur les limites</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Compatibilité avec les combinaisons linéaires</h3>
+            <p>Soient $f$ et $g$ deux fonctions de $A \subset E$ dans $F$ et soit $a \in \overline{A}$.</p>
+            <p>Si $\lim_{x \to a} f(x) = L$ et $\lim_{x \to a} g(x) = L'$ avec $(L, L') \in F^2$, alors :</p>
+            $$\forall (\lambda, \mu) \in \mathbb{K}^2, \quad \lim_{x \to a} (\lambda f + \mu g)(x) = \lambda L + \mu L'$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Compatibilité avec la multiplication scalaire</h3>
+            <p>Soit $\varphi$ une fonction de $A \subset E$ dans $\mathbb{K}$ et soit $f$ une fonction de $A \subset E$ dans $F$. Soit $a \in \overline{A}$.</p>
+            <p>Si $\lim_{x \to a} \varphi(x) = \lambda \in \mathbb{K}$ et $\lim_{x \to a} f(x) = L \in F$, alors :</p>
+            <ul>
+                <li><strong>i.</strong> $\lim_{x \to a} (\varphi \cdot f)(x) = \lambda L$ ;</li>
+                <li><strong>ii.</strong> Si $\lambda \neq 0$, la fonction $\frac{1}{\varphi}$ est définie au voisinage relatif de $a$ dans $A$ et $\lim_{x \to a} \left(\frac{1}{\varphi(x)}\right) = \frac{1}{\lambda}$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Composition de limites</h3>
+            <p>Soit $f$ une fonction de $A \subset E$ dans $F telle que $f(A) \subset B \subset F$, et soit $g$ une fonction de $B$ dans $G$. Soit $a \in \overline{A}$ et $b \in \overline{B}$.</p>
+            <p>Si $\lim_{x \to a} f(x) = b$ et $\lim_{y \to b} g(y) = L \in G$, alors : $\lim_{x \to a} (g \circ f)(x) = L$.</p>
+        </div>
+
+        <h3>1.4 Cas particulier des fonctions à valeurs dans un espace produit</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Limite dans un espace produit</h3>
+            <p>Soient $(F_1, \|\cdot\|_1), \dots, (F_p, \|\cdot\|_p)$ des $\mathbb{K}$-espaces vectoriels normés et soit $F = F_1 \times \dots \times F_p$ muni de la norme produit.</p>
+            <p>Soit $f = (f_1, \dots, f_p)$ une fonction définie de $A \subset E$ dans $F$, soit $a \in \overline{A}$ et soit $L = (L_1, \dots, L_p) \in F$.</p>
+            <p>La fonction $f$ admet pour limite $L$ en $a$ si, et seulement si, pour tout $k \in \llbracket 1, p \rrbracket$, la fonction composante $f_k$ admet pour limite $L_k$ en $a$.</p>
+        </div>
+
+        <h2>2. Continuité sur une partie</h2>
+        
+        <div class="box definition">
+            <h3>Définition 5. Fonction continue sur une partie</h3>
+            <p>Soit $f$ une fonction définie d'une partie $A$ de $E$ vers $F$. On dit que $f$ est continue sur $A$ si $f$ est continue en tout point de $A$.</p>
+            <p>On note $\mathcal{C}(A, F)$ l'ensemble (qui est un sous-espace vectoriel de $F^A$) des fonctions continues de $A$ dans $F$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Stabilité par combinaison linéaire et produit</h3>
+            <p>Soit $A$ une partie de $E$.</p>
+            <ul>
+                <li>Si $f, g \in \mathcal{C}(A, F)$, alors pour tout $(\lambda, \mu) \in \mathbb{K}^2$, $\lambda f + \mu g \in \mathcal{C}(A, F)$.</li>
+                <li>Si $\varphi \in \mathcal{C}(A, \mathbb{K})$ et $f \in \mathcal{C}(A, F)$, alors $\varphi \cdot f \in \mathcal{C}(A, F)$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Composition et applications produit</h3>
+            <ul>
+                <li>Si $f \in \mathcal{C}(A, F)$ et $g \in \mathcal{C}(B, G)$ avec $f(A) \subset B$, alors $g \circ f \in \mathcal{C}(A, G)$.</li>
+                <li>Une application à valeurs dans un produit est continue si, et seulement si, toutes ses composantes sont continues.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Prolongement par densité</h3>
+            <p>Soient $f$ et $g$ deux fonctions continues d'une partie $A$ de $E$ vers $F$.</p>
+            <p>Si $f$ et $g$ coïncident sur une partie $D$ dense dans $A$ (i.e. $\overline{D} = A$), alors $f = g$ sur $A$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Image réciproque d'un ouvert ou d'un fermé</h3>
+            <p>Soit $f$ une fonction définie de $A \subset E$ vers $F$. L'application $f$ est continue sur $A$ si, et seulement si, pour tout ouvert $\Omega$ (resp. fermé $F_0$) de $F$, l'ensemble $f^{-1}(\Omega)$ (resp. $f^{-1}(F_0)$) est un ouvert relatif (resp. fermé relatif) de $A$.</p>
+        </div>
+
+        <h3>2.1 Applications lipschitziennes et continuité uniforme</h3>
+
+        <div class="box definition">
+            <h3>Définition 6. Application lipschitzienne</h3>
+            <p>Soit $f$ une fonction définie de $A \subset E$ vers $F$ et soit $k \in \mathbb{R}_+^*$.</p>
+            <p>On dit que $f$ est $k$-lipschitzienne sur $A$ si :</p>
+            $$\forall (x,y) \in A^2, \quad \|f(x) - f(y)\|_F \le k \|x - y\|_E$$
+            <p>L'application $f$ est dite lipschitzienne s'il existe $k > 0$ tel que $f$ soit $k$-lipschitzienne.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Caractère lipschitzien de la distance à une partie</h3>
+            <p>Soit $A$ une partie non vide de $E$. L'application $x \mapsto d(x, A)$ est $1$-lipschitzienne sur $E$, c'est-à-dire :</p>
+            $$\forall (x,y) \in E^2, \quad |d(x, A) - d(y, A)| \le \|x - y\|_E$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 7. Application uniformément continue</h3>
+            <p>Une application $f$ définie de $A \subset E$ vers $F$ est dite uniformément continue sur $A$ si :</p>
+            $$\forall \epsilon > 0, \quad \exists \alpha > 0 \quad \text{tel que} \quad \forall (x,y) \in A^2, \quad \|x - y\|_E \le \alpha \Rightarrow \|f(x) - f(y)\|_F \le \epsilon$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Liens entre les différents types de continuité</h3>
+            <p>Soit $f$ une fonction définie de $A \subset E$ vers $F$. On a la chaîne d'implications suivantes :</p>
+            <p style="text-align: center; font-weight: bold;">$f$ lipschitzienne $\Rightarrow$ $f$ uniformément continue $\Rightarrow$ $f$ continue sur $A$</p>
+        </div>
+
+        <h3>2.2 Continuité des applications linéaires</h3>
+
+        <div class="box definition">
+            <h3>Définition 8. Espace des applications linéaires continues</h3>
+            <p>On note $\mathcal{L}(E, F)$ l'espace des applications linéaires de $E$ dans $F$ et $\mathcal{L}_C(E, F)$ le sous-espace vectoriel formé des applications linéaires qui sont <strong>continues</strong> sur $E$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Caractérisation de la continuité linéaire</h3>
+            <p>Soit $u \in \mathcal{L}(E, F)$. Il y a équivalence entre les assertions suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> $u$ est continue en $0_E$ ;</li>
+                <li><strong>ii.</strong> $u$ est continue sur $E$ ;</li>
+                <li><strong>iii.</strong> $u$ est lipschitzienne sur $E$ ;</li>
+                <li><strong>iv.</strong> $u$ est bornée sur la boule unité fermée de $E$ ;</li>
+                <li><strong>v.</strong> $\exists k \in \mathbb{R}_+$ tel que $\forall x \in E, \quad \|u(x)\|_F \le k \|x\|_E$.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 9. Norme subordonnée</h3>
+            <p>Soit $u \in \mathcal{L}_C(E, F)$. On définit la norme subordonnée de $u$, notée $\||\cdot|\|$, par :</p>
+            $$\||u|\| = \sup_{x \in E \setminus \{0_E\}} \frac{\|u(x)\|_F}{\|x\|_E} = \sup_{x \in \mathcal{B}_f(0,1)} \|u(x)\|_F = \sup_{\|x\|_E = 1} \|u(x)\|_F$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Inégalité fondamentale de la norme subordonnée</h3>
+            <p>L'application $\||\cdot|\|$ est une norme sur $\mathcal{L}_C(E, F)$ et on a l'inégalité fondamentale :</p>
+            $$\forall x \in E, \quad \|u(x)\|_F \le \||u|\| \cdot \|x\|_E$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Cas des endomorphismes et sous-multiplicativité</h3>
+            <p>Si $E = F$, l'espace $(\mathcal{L}_C(E), \||\cdot|\|)$ est une algèbre normée. La norme subordonnée vérifie la propriété de sous-multiplicativité :</p>
+            $$\forall (u, v) \in \mathcal{L}_C(E)^2, \quad \||u \circ v|\| \le \||u|\| \cdot \||v|\|$$
+        </div>
+
+        <h2>3. Compacité</h2>
+        
+        <div class="box definition">
+            <h3>Définition 10. Partie compacte (Propriété de Bolzano-Weierstrass)</h3>
+            <p>Une partie $A$ de $E$ est dite compacte si elle vérifie la propriété de Bolzano-Weierstrass, à savoir : de toute suite $(u_n)_{n \in \mathbb{N}}$ d'éléments de $A$, on peut extraire une sous-suite qui converge vers un élément de $A$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Propriétés topologiques des compacts (Fermeture et bornage)</h3>
+            <p>Toute partie compacte de $E$ est fermée et bornée dans $E$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Fermé d'un compact</h3>
+            <p>Toute partie fermée d'un ensemble compact est elle-même compacte.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Image directe d'un compact</h3>
+            <p>L'image directe d'une partie compacte par une application continue est une partie compacte.</p>
+            <p>(i.e. si $A \subset E$ est compact et $f \in \mathcal{C}(A, F)$, alors $f(A)$ est un compact de $F$).</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Théorème des bornes atteintes</h3>
+            <p>Soit $A$ une partie compacte non vide de $E$ et soit $f \in \mathcal{C}(A, \mathbb{R})$.</p>
+            <p>L'application $f$ est bornée et atteint ses bornes sur $A$. Elle admet ainsi un maximum global et un minimum global.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Théorème de Heine</h3>
+            <p>Toute application continue sur une partie compacte est uniformément continue sur cette partie.</p>
+        </div>
+
+        <h2>4. Spécificités de la dimension finie</h2>
+        
+        <div class="box theoreme">
+            <h3>Théorème 4. Équivalence des normes en dimension finie</h3>
+            <p>Si $E$ est un $\mathbb{K}$-espace vectoriel de dimension finie, alors toutes les normes sur $E$ sont équivalentes.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 5. Caractérisation des compacts en dimension finie</h3>
+            <p>Soit $E$ un espace vectoriel de dimension finie. Une partie $A$ de $E$ est compacte si, et seulement si, $A$ est <strong>fermée et bornée</strong>.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 21. Continuité automatique des applications linéaires</h3>
+            <p>Si $E$ est de dimension finie, alors toute application linéaire de $E$ vers $F$ est continue ($\mathcal{L}(E, F) = \mathcal{L}_C(E, F)$).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 23. Continuité des applications multilinéaires et polynomiales</h3>
+            <ul>
+                <li>Toute application multilinéaire définie sur un produit d'espaces de dimensions finies est continue.</li>
+                <li>Toute application polynomiale sur un espace de dimension finie est continue.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 15. Application : Exponentielle d'une matrice</h3>
+            <p>Soit $A \in \mathcal{M}_n(\mathbb{K})$. L'exponentielle de la matrice $A$, notée $\exp(A)$ ou $e^A$, est définie comme la somme de la série matricielle convergent absolument :</p>
+            $$\exp(A) = \sum_{k=0}^{+\infty} \frac{A^k}{k!}$$
+        </div>
+
+        <h2>5. Connexité par arcs</h2>
+        
+        <div class="box definition">
+            <h3>Définition 16. Chemin continu</h3>
+            <p>Soit $A$ une partie de $E$ et soient $x, y \in A$. On appelle chemin continu de $x$ à $y$ dans $A$ toute application continue $\varphi \in \mathcal{C}([a, b], E)$ telle que $\varphi([a,b]) \subset A$, $\varphi(a) = x$ et $\varphi(b) = y$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 17. Composantes connexes par arcs</h3>
+            <p>La relation "être relié par un chemin continu dans $A$" est une relation d'équivalence sur $A$. Ses classes d'équivalence sont appelées les <strong>composantes connexes par arcs</strong> de $A.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 18. Partie connexe par arcs</h3>
+            <p>Une partie $A$ de $E$ est dite connexe par arcs si deux points quelconques de $A$ peuvent toujours être reliés par un chemin continu dans $A$ (i.e. $A$ possède une unique composante connexe par arcs).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 19. Partie étoilée</h3>
+            <p>Une partie $A$ de $E$ est dite étoilée s'il existe un élément $a \in A$ tel que, pour tout $x \in A$, le segment $[a, x]$ soit entièrement inclus dans $A$. Toute partie étoilée (et donc tout espace vectoriel ou partie convexe) est connexe par arcs.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 26. Cas de l'espace $\mathbb{R}$</h3>
+            <p>Les parties connexes par arcs de $\mathbb{R}$ sont exactement les <strong>intervalles</strong> de $\mathbb{R}$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 27. Image directe d'un connexe par arcs</h3>
+            <p>L'image d'une partie connexe par arcs par une fonction continue est une partie connexe par arcs.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 5. Théorème des valeurs intermédiaires généralisé</h3>
+            <p>Soit $f$ une fonction définie et continue d'une partie $A \subset E$ à valeurs dans $\mathbb{R}$.</p>
+            <p>Si $A$ est connexe par arcs, alors $f(A)$ est un intervalle de $\mathbb{R}$. En d'autres termes, $f$ prend toutes les valeurs intermédiaires entre ses bornes.</p>
+        </div>
+    </main>
+
+</body>
+</html>

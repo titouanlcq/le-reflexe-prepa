@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 1 : Intégrales généralisées</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 1 : Intégrales généralisées</h1>
+            <p>Cours complet élève : Compléments sur les séries numériques, critères de convergence et d'intégrabilité</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+        
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> $\mathbb{K}$ désigne le corps $\mathbb{R}$ ou le corps $\mathbb{C}$, sans autre précision. $[a, b]$ désigne un segment réel tel que $a < b$ et $I$ désigne un intervalle quelconque de $\mathbb{R}$. Toutes les fonctions considérées sont définies et continues par morceaux sur un intervalle de $\mathbb{R}$ et à valeurs dans $\mathbb{K}$.</p>
+        </div>
+
+        <h2>1. Intégrale généralisée en une borne infinie</h2>
+        
+        <h3>1.1 Intégrale généralisée en $+\infty$</h3>
+        <h4>1.1.1 Définition</h4>
+
+        <div class="box definition">
+            <h3>Définition 1. Convergence d'une intégrale sur $[a, +\infty[$</h3>
+            <p>Soit un réel $a$ et soit une fonction $f$ continue par morceaux de $[a,+\infty[$ dans $\mathbb{K}$. On pose, pour tout $x \in [a,+\infty[$ :</p>
+            $$H(x) = \int_{a}^{x} f(t) \, dt$$
+            <p>Alors :</p>
+            <ul>
+                <li>Si la fonction $H$ converge vers $L \in \mathbb{K}$ en $+\infty$, on dit que l'intégrale $\int_{a}^{+\infty} f(t) \, dt$ converge et on pose :</li>
+                $$\int_{a}^{+\infty} f(t) \, dt = \lim_{x \to +\infty} \left( \int_{a}^{x} f(t) \, dt \right)$$
+                <li>Si la fonction $H$ diverge en $+\infty$, on dit que l'intégrale $\int_{a}^{+\infty} f(t) \, dt$ diverge.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Indépendance de la nature et de la borne propre</h3>
+            <p>Soit un réel $a$ et soit une fonction $f$ continue par morceaux de $[a,+\infty[$ dans $\mathbb{K}$. Pour tout $a' \in [a,+\infty[$, les intégrales $\int_{a}^{+\infty} f(t) \, dt$ et $\int_{a'}^{+\infty} f(t) \, dt$ ont alors même nature.</p>
+        </div>
+
+        <h4>1.1.2 Intégration des fonctions réelles positives</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Majorisation et convergence</h3>
+            <p>Soit un réel $a$ et soit une fonction $f$ continue par morceaux de $[a,+\infty[$ dans $\mathbb{R}_+$. On pose, pour tout $x \in [a,+\infty[$, $H(x) = \int_{a}^{x} f(t) \, dt$. Alors :</p>
+            <ul>
+                <li>Si la fonction $H$ est majorée, l'intégrale $\int_{a}^{+\infty} f(t) \, dt$ converge, et on a $\int_{a}^{+\infty} f(t) \, dt \in \mathbb{R}$.</li>
+                <li>Si la fonction $H$ n'est pas majorée, l'intégrale $\int_{a}^{+\infty} f(t) \, dt$ diverge, on note $\int_{a}^{+\infty} f(t) \, dt = +\infty$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Comparaison des intégrales de fonctions positives</h3>
+            <p>Soit un réel $a$ et soient deux fonctions $f$ et $g$ continues par morceaux de $[a,+\infty[$ dans $\mathbb{R}_+$ telles que $\forall x \in [a,+\infty[, f(x) \le g(x)$. On a en ce cas :</p>
+            $$\int_{a}^{+\infty} f(t) \, dt \le \int_{a}^{+\infty} g(t) \, dt \quad (\text{dans } \mathbb{R} \cup \{+\infty\})$$
+            <ul>
+                <li>Si $\int_{a}^{+\infty} g(t) \, dt$ converge, alors $\int_{a}^{+\infty} f(t) \, dt$ converge.</li>
+                <li>Si $\int_{a}^{+\infty} f(t) \, dt$ diverge, alors $\int_{a}^{+\infty} g(t) \, dt$ diverge.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Utilisation des notations de Landau ($O$ et $o$)</h3>
+            <p>Soit un réel $a$ et soient deux fonctions $f$ et $g$ continues par morceaux de $[a,+\infty[$ dans $\mathbb{R}_+$ telles que $f(x) = O_{x \to +\infty}(g(x))$ (ou $f(x) = o_{x \to +\infty}(g(x))$). On a en ce cas :</p>
+            <ul>
+                <li>Si $\int_{a}^{+\infty} g(t) \, dt$ converge alors $\int_{a}^{+\infty} f(t) \, dt$ converge.</li>
+                <li>Si $\int_{a}^{+\infty} f(t) \, dt$ diverge alors $\int_{a}^{+\infty} g(t) \, dt$ diverge.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Utilisation des équivalents ($\sim$)</h3>
+            <p>Soit un réel $a$ et soient deux fonctions $f$ et $g$ continues par morceaux de $[a,+\infty[$ dans $\mathbb{R}_+$ telles que $f(x) \sim_{x \to +\infty} g(x)$. Les intégrales $\int_{a}^{+\infty} f(t) \, dt$ et $\int_{a}^{+\infty} g(t) \, dt$ ont alors même nature.</p>
+        </div>
+
+        <h4>1.1.3 Intégrale absolument convergente</h4>
+
+        <div class="box definition">
+            <h3>Définition 2. Intégrale absolument convergente</h3>
+            <p>On dit que $\int_{a}^{+\infty} f(t) \, dt$ est absolument convergente si l'intégrale des valeurs absolues $\int_{a}^{+\infty} |f(t)| \, dt$ converge.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. L'absolue convergence implique la convergence</h3>
+            <p>Si $\int_{a}^{+\infty} |f(t)| \, dt$ converge, alors $\int_{a}^{+\infty} f(t) \, dt$ converge et on a :</p>
+            $$\left| \int_{a}^{+\infty} f(t) \, dt \right| \le \int_{a}^{+\infty} |f(t)| \, dt$$
+        </div>
+
+        <h4>1.1.4 Inégalités de Riemann en $+\infty$</h4>
+
+        <div class="box theoreme">
+            <h3>Proposition 4. Intégrales de Riemann en $+\infty$</h3>
+            <p>Soit un réel $a > 0$, l'intégrale $\int_{1}^{+\infty} \frac{1}{t^{\alpha}} \, dt$ converge si et seulement si $\alpha > 1$.</p>
+        </div>
+
+        <h3>1.2 Intégrale généralisée en $-\infty$</h3>
+        
+        <div class="box definition">
+            <h3>Définition 3. Convergence d'une intégrale sur $]- \infty, b]$</h3>
+            <p>Soit un réel $b$ et soit une fonction $f$ continue par morceaux de $]-\infty, b]$ dans $\mathbb{K}$. On dit que $\int_{-\infty}^{b} f(t) \, dt$ converge si la fonction $x \mapsto \int_{x}^{b} f(t) \, dt$ admet une limite finie lorsque $x \to -\infty$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Indépendance de la nature et de la borne propre</h3>
+            <p>Pour tout $b' \in ]-\infty, b]$, les intégrales $\int_{-\infty}^{b} f(t) \, dt$ et $\int_{-\infty}^{b'} f(t) \, dt$ ont alors même nature.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Intégration des fonctions réelles positives</h3>
+            <p>Si $f$ est continue par morceaux sur $]-\infty, b]$ à valeurs dans $\mathbb{R}_+$, la fonction $H(x) = \int_{x}^{b} f(t) \, dt$ permet d'affirmer :</p>
+            <ul>
+                <li>Si $H$ est majorée, l'intégrale converge.</li>
+                <li>Si $H$ n'est pas majorée, l'intégrale diverge vers $+\infty$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Lien entre la convergence et l'absolue convergence</h3>
+            <p>Si $\int_{-\infty}^{b} |f(t)| \, dt$ converge, alors $\int_{-\infty}^{b} f(t) \, dt$ converge également.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Intégrale de Riemann en $-\infty$</h3>
+            <p>Soit un réel $\alpha$, l'intégrale $\int_{-\infty}^{-1} \frac{1}{|t|^\alpha} \, dt$ converge si et seulement si $\alpha > 1$.</p>
+        </div>
+
+        <h2>2. Intégrale impropre en une borne finie</h2>
+        
+        <h3>2.1 Intégration sur $[a, b[$</h3>
+
+        <div class="box definition">
+            <h3>Définition 5. Convergence d'une intégrale sur $[a, b[$</h3>
+            <p>Soit $f$ continue par morceaux sur $[a, b[$ (avec $-\infty < a < b < +\infty$). On dit que $\int_{a}^{b} f(t) \, dt$ converge en $b$ si la fonction $x \mapsto \int_{a}^{x} f(t) \, dt$ possède une limite finie quand $x \to b^-$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 7. Comparaison des intégrales de fonctions positives</h3>
+            <p>Si $\forall x \in [a, b[, 0 \le f(x) \le g(x)$, alors la convergence de $\int_{a}^{b} g$ implique celle de $\int_{a}^{b} f$, et la divergence de $\int_{a}^{b} f$ implique celle de $\int_{a}^{b} g$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 8. Utilisation de $O$ ou $o$</h3>
+            <p>Si $f(x) = O_{x \to b}(g(x))$ avec $f, g \ge 0$, la convergence de l'intégrale de $g$ sur $[a, b[$ assure celle de $f$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 7. Intégrale « faussement généralisée »</h3>
+            <p>Si $f$ est continue par morceaux sur $]a, b]$ et prolongeable par continuité en $a$, l'intégrale $\int_{a}^{b} f(t) \, dt$ est dite faussement généralisée en $a$ ; elle est alors obligatoirement convergente.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Proposition 12. Intégrale de Riemann en 0</h3>
+            <p>L'intégrale $\int_{0}^{1} \frac{1}{t^\alpha} \, dt$ converge si et seulement si $\alpha < 1$.</p>
+        </div>
+
+        <h2>3. Propriétés générales de l'intégration sur un intervalle quelconque</h2>
+        
+        <h3>3.1 Linéarité</h3>
+        <div class="box theoreme">
+            <h3>Proposition 14. Linéarité de l'intégration</h3>
+            <p>L'ensemble des fonctions continues par morceaux et intégrables sur un intervalle $I$ est un sous-espace vectoriel de l'ensemble des fonctions définies sur $I$, et l'application $f \mapsto \int_I f$ est une forme linéaire.</p>
+        </div>
+
+        <h3>3.2 Positivité et croissance</h3>
+        <div class="box proposition">
+            <h3>Proposition 15. Positivité</h3>
+            <p>Si $f$ est continue par morceaux, positive et intégrable sur $I$, alors $\int_I f(t) \, dt \ge 0$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 11. Croissance</h3>
+            <p>$(\forall t \in I, f(t) \le g(t)) \implies \int_I f(t) \, dt \le \int_I g(t) \, dt$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Cas d'une intégrale nulle</h3>
+            <p>Soit $f$ continue et de signe constant sur $I$. Si $\int_I f(t) \, dt = 0$, alors $f$ est la fonction nulle sur $I$.</p>
+        </div>
+
+        <h3>3.3 Intégrale à bornes variables</h3>
+        <div class="box proposition">
+            <h3>Relation de Chasles aux limites</h3>
+            <p>Si $\lim_{x \to x_0} u(x) = a$ et $\lim_{x \to x_0} v(x) = b$, sous réserve de convergence de l'intégrale de $a$ à $b$, on a :</p>
+            $$\lim_{x \to x_0} \int_{u(x)}^{v(x)} f(t) \, dt = \int_{a}^{b} f(t) \, dt$$
+        </div>
+
+        <h2>4. Fonctions intégrables (ou sommables)</h2>
+        
+        <div class="box definition">
+            <h3>Définition 8. Intégrabilité</h3>
+            <p>Une fonction $f$ continue par morceaux sur un intervalle quelconque $I$ est dite intégrable sur $I$ si l'intégrale $\int_I |f(t)| \, dt$ converge.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 20. Utilisation de la majoration</h3>
+            <p>Si $|f| \le |g|$ sur $I$ et si $g$ est intégrable sur $I$, alors $f$ est également intégrable sur $I$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 21 et 22. Notations $O$, $o$ et $\sim$</h3>
+            <p>Si $f(t) \sim_{t \to b} g(t)$ avec $g$ positive, alors $f$ est intégrable sur $[a, b[$ si et seulement si $g$ l'est.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 27. Intégration des équivalents</h3>
+            <p>Soit $f$ continue par morceaux sur $[a, b[$ et $g$ continue par morceaux sur $[a, b[$ à valeurs dans $\mathbb{R}_+$, telles que $f(x) \sim_{x \to b} g(x)$ :</p>
+            <ul>
+                <li>Si $\int_{a}^{b} g(t) \, dt$ converge (intégrable) : $\int_{x}^{b} f(t) \, dt \sim_{x \to b} \int_{x}^{b} g(t) \, dt$</li>
+                <li>Si $\int_{a}^{b} g(t) \, dt$ diverge (non intégrable) : $\int_{a}^{x} f(t) \, dt \sim_{x \to b} \int_{a}^{x} g(t) \, dt$</li>
+            </ul>
+        </div>
+
+        <h2>6. Séries numériques : comparaison aux intégrales et sommations</h2>
+        
+        <h3>6.1 Comparaison série-intégrale</h3>
+        <div class="box proposition">
+            <h3>Proposition 28. Théorème de comparaison série-intégrale</h3>
+            <p>Soit une fonction $f$ continue par morceaux, décroissante et positive de $\mathbb{R}_+$ dans $\mathbb{R}_+. L'intégrale $\int_{0}^{+\infty} f(t) \, dt$ et la série $\sum f(n)$ ont exactement la même nature.</p>
+        </div>
+
+        <h3>6.2 Sommation des relations de comparaison</h3>
+        
+        <div class="box proposition">
+            <h3>Proposition 29. Sommation et relation de domination $O$</h3>
+            <p>Soient deux suites $(u_n)_{n \in \mathbb{N}} \in \mathbb{K}^\mathbb{N}$ et $(v_n)_{n \in \mathbb{N}} \in \mathbb{R}_+^\mathbb{N}$ telles que $u_n = O_{n \to +\infty}(v_n)$.</p>
+            <ul>
+                <li>Si la série $\sum v_n$ converge, alors $\sum u_n$ converge absolument et :</li>
+                $$\sum_{k=n}^{+\infty} u_k = O_{n \to +\infty}\left(\sum_{k=n}^{+\infty} v_k\right)$$
+                <li>Si la série $\sum v_n$ diverge, alors :</li>
+                $$\sum_{k=0}^{n} u_k = O_{n \to +\infty}\left(\sum_{k=0}^{n} v_k\right)$$
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 30. Sommation et relation de négligeabilité $o$</h3>
+            <p>Soient deux suites $(u_n)_{n \in \mathbb{N}} \in \mathbb{K}^\mathbb{N}$ et $(v_n)_{n \in \mathbb{N}} \in \mathbb{R}_+^\mathbb{N}$ telles que $u_n = o_{n \to +\infty}(v_n)$.</p>
+            <ul>
+                <li>Si la série $\sum v_n$ converge, alors :</li>
+                $$\sum_{k=n}^{+\infty} u_k = o_{n \to +\infty}\left(\sum_{k=n}^{+\infty} v_k\right)$$
+                <li>Si la série $\sum v_n$ diverge, alors :</li>
+                $$\sum_{k=0}^{n} u_k = o_{n \to +\infty}\left(\sum_{k=0}^{n} v_k\right)$$
+            </ul>
+        </div>
+    </main>
+
+</body>
+</html>

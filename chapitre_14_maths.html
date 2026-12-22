@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 14 : Espaces probabilisés</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 14 : Espaces probabilisés</h1>
+            <p>Cours élève complet : Tribus, espaces probabilisables et probabilisés, probabilités discrètes, probabilités conditionnelles et indépendance</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <h2>1. Espace probabilisable</h2>
+
+        <div class="box definition">
+            <h3>Définition 1. Tribu</h3>
+            <p>Soit un ensemble non vide $\Omega$, on appelle <strong>tribu</strong> sur $\Omega$ tout ensemble de parties de $\Omega$ vérifiant les trois propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> $\Omega$ est élément de $\tau$ ;</li>
+                <li><strong>ii.</strong> $\tau$ est stable par passage au complémentaire, i.e. $\forall A\in\tau, \overline{A}\in\tau$ ;</li>
+                <li><strong>iii.</strong> $\tau$ est stable par union dénombrable, i.e. $\forall(A_{n})_{n\in\mathbb{N}}\in\tau^{\mathbb{N}}, \bigcup_{n\in\mathbb{N}}A_{n}\in\tau$.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 2. Espace probabilisable</h3>
+            <p>On appelle <strong>espace probabilisable</strong> tout couple $(\Omega, \tau)$ où $\Omega$ est un ensemble non vide et $\tau$ est une tribu sur $\Omega$. Dans un tel espace probabilisable, $\Omega$ est appelé univers et les éléments de $\tau$ sont appelés événements.</p>
+            <p><em>Vocabulaire :</em></p>
+            <ul>
+                <li>Un événement qui ne contient qu'un élément est dit <strong>élémentaire</strong>.</li>
+                <li>Deux événements d'intersection vide sont dits <strong>incompatibles</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Opérations sur les événements</h3>
+            <p>Soit un espace probabilisable $(\Omega, \tau)$ alors :</p>
+            <ul>
+                <li>$\tau$ est stable par union finie ;</li>
+                <li>$\tau$ est stable par intersection finie ou dénombrable ;</li>
+                <li>Pour tous événements $A$ et $B$, $A \setminus B$ est un événement.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 3. Système complet d'événements</h3>
+            <p>On appelle <strong>système complet d'événements</strong> de l'espace probabilisable $(\Omega, \tau)$ toute famille au plus dénombrable d'événements $(A_{i})_{i\in I}$ réalisant une partition de $\Omega$ (i.e. deux-à-deux disjoints et d'union égale à $\Omega$).</p>
+        </div>
+
+        <h2>2. Probabilité</h2>
+
+        <h3>2.1 Définition</h3>
+
+        <div class="box definition">
+            <h3>Définition 4. Probabilité et espace probabilisé</h3>
+            <p>On appelle <strong>probabilité</strong> sur l'espace probabilisable $(\Omega, \tau)$ toute application $P$ de $\tau$ dans $[0, 1]$ vérifiant les deux propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> $P(\Omega)=1$ ;</li>
+                <li><strong>ii.</strong> Pour toute suite $(A_{n})_{n\in\mathbb{N}}$ d'événements deux-à-deux incompatibles :
+                    $$P\left(\bigcup_{n=0}^{+\infty}A_{n}\right)=\sum_{n=0}^{+\infty}P(A_{n})$$
+                </li>
+            </ul>
+            <p>Si $P$ est une probabilité sur $(\Omega, \tau)$, le triplet $(\Omega, \tau, P)$ est dit être un <strong>espace probabilisé</strong>.</p>
+        </div>
+
+        <h3>2.2 Propriétés</h3>
+        <p>On se place dans un espace probabilisé $(\Omega, \tau, P)$.</p>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Complémentaire et union finie</h3>
+            <ul>
+                <li><strong>i.</strong> $P(\emptyset)=0$ ;</li>
+                <li><strong>ii.</strong> Pour toute famille finie $(A_{1},...,A_{n})$ d'événements deux-à-deux incompatibles :
+                    $$P(A_{1}\cup...\cup A_{n})=P(A_{1})+\cdot\cdot\cdot+P(A_{n})$$
+                </li>
+                <li><strong>iii.</strong> Pour tout événement $A$, $P(\overline{A})=1-P(A)$ ;</li>
+                <li><strong>ii.</strong> Pour tous événements $A$ et $B$ tels que $A \subset B$, $P(B\backslash A)=P(B)-P(A)$ ;</li>
+                <li><strong>v.</strong> Pour tous événements $A$ et $B$, $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Utilisation d'un système complet d'événements</h3>
+            <p>Soit un système complet d'événements $(A_{i})_{i\in I}$, on a :</p>
+            <ul>
+                <li>$\sum_{i\in I}P(A_{i})=1$</li>
+                <li>Pour tout événement $B$, $\sum_{i\in I}P(B\cap A_{i})=P(B)$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Continuités croissantes et décroissantes</h3>
+            <p>Soit un espace probabilisé $(\Omega,\tau,P)$, on a les propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> Pour toute suite croissante d'événements $(A_{n})_{n\in\mathbb{N}}$ :
+                    $$P\left(\bigcup_{n=0}^{+\infty}A_{n}\right)=\lim_{n\rightarrow+\infty}(P(A_{n}))$$
+                </li>
+                <li><strong>ii.</strong> Pour toute suite décroissante d'événements $(A_{n})_{n\in\mathbb{N}}$ :
+                    $$P\left(\bigcap_{n=0}^{+\infty}A_{n}\right)=\lim_{n\rightarrow+\infty}(P(A_{n}))$$
+                </li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Application à une suite quelconque d'événements</h3>
+            <p>Soit $(A_{n})_{n\in\mathbb{N}}$ une suite d'événements, alors :</p>
+            <ul>
+                <li>$P\left(\bigcup_{n=0}^{+\infty}A_{n}\right)=\lim_{p\rightarrow+\infty}\left(P\left(\bigcup_{n=0}^{p}A_{n}\right)\right)$</li>
+                <li>$P\left(\bigcap_{n=0}^{+\infty}A_{n}\right)=\lim_{p\rightarrow+\infty}\left(P\left(\bigcap_{n=0}^{p}A_{n}\right)\right)$</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Inégalité de Boole</h3>
+            <ul>
+                <li>Soit une famille finie d'événements $(A_{1},...,A_{n})$ alors :
+                    $$P(A_{1}\cup...\cup A_{n})\le P(A_{1})+\cdot\cdot\cdot+P(A_{n})$$
+                </li>
+                <li>Soit une suite d'événements $(A_{n})_{n\in\mathbb{N}}$, alors :
+                    $$P\left(\bigcup_{n\in\mathbb{N}}A_{n}\right)\le\sum_{n\in\mathbb{N}}P(A_{n})$$
+                </li>
+            </ul>
+        </div>
+
+        <h3>2.3 Événements négligeables et événements presque sûrs</h3>
+        <p>On se place dans un espace probabilisé $(\Omega, \tau, P)$.</p>
+
+        <div class="box definition">
+            <h3>Définition 5. Événement négligeable et presque sûr</h3>
+            <p>Un événement $A$ est dit :</p>
+            <ul>
+                <li><strong>négligeable</strong> si $P(A)=0$ ;</li>
+                <li><strong>presque sûr</strong> si $P(A)=1$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Réunion d'événements négligeables</h3>
+            <p>Toute réunion d'une famille au plus dénombrable d'événements négligeables est négligeable.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 6. Système quasi complet d'événements</h3>
+            <p>On appelle <strong>système quasi complet d'événements</strong> de l'espace probabilisé $(\Omega, \tau, P)$ toute famille au plus dénombrable d'événements $(A_{i})_{i\in I}$ deux-à-deux disjoints et dont l'union est presque sûre.</p>
+        </div>
+
+        <h2>3. Probabilité discrète sur un univers au plus dénombrable</h2>
+        <p>On suppose ici que l'univers est au plus dénombrable et on se place dans l'espace probabilisable $(\Omega,\mathcal{P}(\Omega))$.</p>
+
+        <div class="box definition">
+            <h3>Définition 7. Distribution discrète de probabilité</h3>
+            <p>On appelle <strong>distribution discrète de probabilité</strong> toute famille de réels positifs indexée par $\Omega$, sommable et de somme égale à 1.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Caractérisation des probabilités sur $(\Omega, \mathcal{P}(\Omega))$</h3>
+            <p>Soit une probabilité $P$ sur $(\Omega,\mathcal{P}(\Omega))$ ; posons, pour tout $\omega\in\Omega$, $p_{\omega}=P(\{\omega\})$. La famille $(p_{\omega})_{\omega\in\Omega}$ est alors une distribution discrète de probabilité sur $\Omega$.</p>
+            <p>Réciproquement, soit $(p_{\omega})_{\omega\in\Omega}$ une distribution discrète de probabilité sur $\Omega$. Il existe alors une unique probabilité $P$ sur $(\Omega,\mathcal{P}(\Omega))$ telle que, pour tout $\omega\in\Omega$, $p_{\omega}=P(\{\omega\})$. Cette probabilité est définie par :</p>
+            $$\forall A\in\mathcal{P}(\Omega), \quad P(A)=\sum_{\omega\in A}p_{\omega}$$
+        </div>
+
+        <h2>4. Probabilités conditionnelles</h2>
+        <p>Dans toute cette section, on se place dans un espace probabilisé $(\Omega, \tau, P)$.</p>
+
+        <h3>4.1 Définition</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Probabilité conditionnelle</h3>
+            <p>Soit $A$ un événement non négligeable, l'application $P_{A}$ définie sur $\tau$ par :</p>
+            $$\forall B\in\tau, \quad P_{A}(B)=\frac{P(A\cap B)}{P(A)}$$
+            <p>est une probabilité sur $(\Omega, \tau)$, appelée <strong>probabilité conditionnelle sachant $A$</strong>.</p>
+        </div>
+
+        <h3>4.2 Formules de calcul</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Formule des probabilités composées</h3>
+            <p>Soient $A_{1},...,A_{n}$ des événements tels que $P(A_{1}\cap\cdot\cdot\cdot\cap A_{n-1})\ne0$, on a alors :</p>
+            $$P(A_{1}\cap\cdot\cdot\cdot\cap A_{n})=P(A_{1})P_{A_{1}}(A_{2})P_{A_{1}\cap A_{2}}(A_{3})\cdot\cdot\cdot P_{A_{1}\cap\cdot\cdot\cdot\cap A_{n-1}}(A_{n})$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Formule des probabilités totales</h3>
+            <p>Soit un système complet (ou quasi complet) d'événements $(A_{i})_{i\in I}$ tel que, pour tout $i\in I, P(A_{i})\ne0$. Pour tout événement $B$, on a alors :</p>
+            $$P(B)=\sum_{i\in I}P(A_{i})P_{A_{i}}(B)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Formule de Bayes</h3>
+            <ul>
+                <li>Soient $A$ et $B$ deux événements non négligeables, on a alors :
+                    $$P_{B}(A)=\frac{P(A)P_{A}(B)}{P(B)}$$
+                </li>
+                <li>Soit $(A_{i})_{i\in I}$ un système complet (ou quasi complet) d'événements non négligeables et soit $B$ un événement non négligeable, on a alors :
+                    $$P_{B}(A_{j})=\frac{P(A_{j})P_{A_{j}}(B)}{\sum_{i\in I}P(A_{i})P_{A_{i}}(B)}$$
+                </li>
+            </ul>
+        </div>
+
+        <h3>4.3 Indépendance</h3>
+
+        <div class="box definition">
+            <h3>Définition 8. Couple d'événements indépendants</h3>
+            <p>Deux événements $A$ et $B$ sont dits <strong>indépendants</strong> si :</p>
+            $$P(A\cap B)=P(A)P(B)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Caractérisation par probabilité conditionnelle</h3>
+            <p>Soient deux événements $A$ et $B$ tels que $A$ ne soit pas négligeable. Ces événements $A$ et $B$ sont indépendants si, et seulement si, $P_{A}(B)=P(B)$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 9. Famille d'événements indépendants</h3>
+            <p>Les événements d'une famille d'événements $(A_{i})_{i\in I}$ sont dits <strong>indépendants</strong> si, pour toute partie finie $J$ de $I$, on a :</p>
+            $$P\left(\bigcap_{i\in J}A_{i}\right)=\prod_{i\in J}P(A_{i})$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Indépendance et manipulation</h3>
+            <ul>
+                <li><strong>i.</strong> Soient $A$ et $B$ deux événements indépendants ; les événements $\overline{A}$ et $B$ sont alors indépendants.</li>
+                <li><strong>ii.</strong> Soit $(A_{i})_{i\in I}$ une famille d'événements indépendants. Soit $i_{0}\in I$ et soit $J$ une partie finie de $I\backslash\{i_{0}\}$, alors $A_{i_{0}}$ est indépendant de $\bigcap_{i\in J} A_{i}$ et de $\bigcup_{i\in J} A_{i}$.</li>
+            </ul>
+        </div>
+    </main>
+
+</body>
+</html>

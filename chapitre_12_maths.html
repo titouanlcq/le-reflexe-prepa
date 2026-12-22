@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 12 : Algèbre bilinéaire</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 12 : Algèbre bilinéaire</h1>
+            <p>Cours élève complet : Espaces préhilbertiens, matrices orthogonales, adjoints, isométries vectorielles et réduction des endomorphismes autoadjoints</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> Sauf autre précision, $E$ désigne un espace préhilbertien réel sur lequel le produit scalaire est noté $\langle \cdot | \cdot \rangle$ et la norme euclidienne associée est notée $\|\cdot\|$.</p>
+        </div>
+
+        <h2>1. Rappels et compléments sur la notion d'orthogonalité</h2>
+        
+        <h3>1.1 Rappels généraux</h3>
+
+        <div class="box definition">
+            <h3>Définition 1. Orthogonalité</h3>
+            <ul>
+                <li>Deux vecteurs $x$ et $y$ de $E$ sont dits <strong>orthogonaux</strong> si $\langle x|y\rangle=0$.</li>
+                <li>Deux parties $A$ et $B$ de $E$ sont dites <strong>orthogonales</strong> si, pour tout $(x,y)\in A\times B$, $\langle x|y\rangle=0$.</li>
+                <li>Pour une partie $A$ de $E$, on note $A^{\perp}$ l'ensemble des vecteurs de $E$ orthogonaux à tous les vecteurs de $A$ :
+                    $$A^{\perp}=\{x\in E \mid \forall y\in A, \langle x|y\rangle=0\}$$
+                    $A^{\perp}$ est le plus grand sous-espace vectoriel de $E$ orthogonal à $A$.
+                </li>
+                <li>Pour toute partie $A$ de $E$, $A^{\perp}=\text{Vect}(A)^{\perp}$.</li>
+                <li>Une famille de vecteurs de $E$ est dite <strong>orthogonale</strong> si ses éléments sont orthogonaux deux-à-deux.</li>
+                <li>Une famille de vecteurs de $E$ est dite <strong>orthonormale</strong> si elle est orthogonale et si tous ses éléments sont unitaires (de norme égale à 1).</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Propriétés fondamentales des familles orthogonales</h3>
+            <ul>
+                <li>Toute famille orthogonale de vecteurs non nuls est libre, notamment toute famille orthonormale est libre.</li>
+                <li>Si $F$ est un sous-espace vectoriel de dimension finie de $E$, alors $F$ admet des bases orthonormales, lesquelles peuvent notamment être construites à partir d'une base quelconque de $F$ par le procédé d'orthonormalisation de Gram-Schmidt.</li>
+            </ul>
+        </div>
+
+        <h3>1.2 Calculs dans une base orthonormale</h3>
+        <p>On considère un espace euclidien $E$ de dimension $n$ muni d'une base orthonormale $\mathcal{B}=(e_{1},...,e_{n})$. Soient $x$ et $y$ deux vecteurs de $E$ qu'on décompose dans $\mathcal{B}$ par :</p>
+        $$x=\sum_{k=1}^{n}x_{k}e_{k} \quad \text{et} \quad y=\sum_{k=1}^{n}y_{k}e_{k}$$
+        <p>On a alors les relations suivantes :</p>
+        <ul>
+            <li>$\forall k\in\llbracket1,n\rrbracket, x_{k}=\langle x|e_{k}\rangle \quad \text{et} \quad y_{k}=\langle y|e_{k}\rangle$</li>
+            <li>$\langle x|y\rangle=\sum_{k=1}^{n}x_{k}y_{k} = \sum_{k=1}^{n}\langle x|e_{k}\rangle\langle y|e_{k}\rangle$</li>
+            <li>$\|x\|=\sqrt{\sum_{k=1}^{n}x_{k}^{2}} \quad \text{et} \quad \|y\|=\sqrt{\sum_{k=1}^{n}y_{k}^{2}}$</li>
+        </ul>
+
+        <p>En posant $X = \text{mat}_{\mathcal{B}}(x) = \begin{pmatrix}x_{1}\\ \vdots\\ x_{n}\end{pmatrix}$ et $Y = \text{mat}_{\mathcal{B}}(y) = \begin{pmatrix}y_{1}\\ \vdots\\ y_{n}\end{pmatrix}$, et en notant $\langle \cdot | \cdot \rangle_{c}$ et $\|\cdot\|_{c}$ le produit scalaire canonique et la norme associée sur $\mathbb{R}^{n}$ (identifié à $\mathcal{M}_{n,1}(\mathbb{R})$), cela s'écrit :</p>
+        $$\langle x|y\rangle = X^{T}Y = \langle X|Y\rangle_{c}$$
+        $$\|x\| = \sqrt{X^{T}X} = \|X\|_{c}$$
+
+        <div class="box rem">
+            <h3>Vocabulaire et résumé</h3>
+            <p>Pour n'importe quel espace euclidien $E$ de dimension $n$, travailler avec les vecteurs de $E$ pour le produit scalaire sur $E$ revient au même que travailler sur les coordonnées des vecteurs de $E$ dans une base orthonormale avec le produit scalaire canonique sur $\mathbb{R}^{n}$.</p>
+        </div>
+
+        <h3>1.3 Somme directe orthogonale de sous-espaces vectoriels</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Somme directe orthogonale</h3>
+            <p>Soient $F_{1},...,F_{p}$ des sous-espaces vectoriels de $E$. Si $F_{1},...,F_{p}$ sont orthogonaux deux-à-deux, alors ils sont en somme directe. On dit en ce cas qu'ils sont en <strong>somme directe orthogonale</strong> et leur somme se note :</p>
+            $$F_{1} \overset{\perp}{\oplus} \dots \overset{\perp}{\oplus} F_{p} \quad \left(\text{ou } \bigoplus_{k\in\llbracket1,p\rrbracket}^{\perp}F_{k}\right)$$
+        </div>
+
+        <h3>1.4 Projecteur orthogonal sur un sous-espace de dimension finie</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Supplémentaire orthogonal</h3>
+            <p>Soit $F$ un sous-espace vectoriel de $E$ de dimension finie. On a alors :</p>
+            <ul>
+                <li><strong>i.</strong> $F \oplus F^{\perp} = E$ ;</li>
+                <li><strong>ii.</strong> $F = (F^{\perp})^{\perp}$ ;</li>
+                <li><strong>iii.</strong> Si $E$ est de dimension finie, $\dim(F^{\perp}) = \dim(E) - \dim(F)$ ;</li>
+                <li><strong>iv.</strong> Le projecteur sur $F$ parallèlement à $F^{\perp}$ est appelé <strong>projecteur orthogonal sur $F$</strong> ;</li>
+                <li><strong>v.</strong> Soit $p_{F}$ le projecteur orthogonal sur $F$. Pour tout $x \in E$, la distance de $x$ à $F$ est atteinte en l'unique vecteur $p_{F}(x)$, c'est-à-dire :
+                    $$\forall y \in F \setminus \{p_{F}(x)\}, \quad \|x-y\| > \|x-p_{F}(x)\|$$
+                </li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Expression du projeté orthogonal</h3>
+            <p>Soit $F$ un sous-espace vectoriel de $E$ de dimension finie et soit $(e_{1},...,e_{p})$ une base orthonormale de $F$. En notant $p_{F}$ le projecteur orthogonal sur $F$, on a :</p>
+            $$\forall x\in E, \quad p_{F}(x)=\sum_{k=1}^{p}\langle x|e_{k}\rangle e_{k}$$
+        </div>
+
+        <h2>2. Matrices orthogonales</h2>
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> Dans toute cette section, $n \in \mathbb{N}^{*}$. On identifie $\mathbb{R}^{n}$ et $\mathcal{M}_{n,1}(\mathbb{R})$ et on note $\langle \cdot | \cdot \rangle_{n}$ et $\|\cdot\|_{n}$ le produit scalaire canonique et la norme associée sur $\mathbb{R}^{n}$.</p>
+        </div>
+
+        <div class="box rem">
+            <h3>Remarque préliminaire</h3>
+            <p>Soient deux matrices $A$ et $B$ dans $\mathcal{M}_{n}(\mathbb{R})$ dont on note les colonnes $A_{1},...,A_{n}$ et $B_{1},...,B_{n}$. Le produit $A^{T}B$ est la matrice $\left(\langle A_{i}|B_{j}\rangle_{n}\right)_{(i,j)\in\llbracket1,n\rrbracket^{2}}$. Notamment, on a :</p>
+            $$A^{T}A = \left(\langle A_{i}|A_{j}\rangle_{n}\right)_{(i,j)\in\llbracket1,n\rrbracket^{2}}$$
+        </div>
+
+        <h3>2.1 Définition et déterminant</h3>
+
+        <div class="box definition">
+            <h3>Définition 2. Matrice orthogonale</h3>
+            <p>Une matrice $A\in\mathcal{M}_{n}(\mathbb{R})$ est dite <strong>orthogonale</strong> si elle vérifie :</p>
+            $$A^{T}A = I_{n}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Caractérisation par les colonnes</h3>
+            <p>Une matrice $A\in\mathcal{M}_{n}(\mathbb{R})$ est orthogonale si, et seulement si, la famille de ses vecteurs colonnes forme une base orthonormale pour le produit scalaire canonique sur $\mathbb{R}^{n}$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Déterminant d'une matrice orthogonale</h3>
+            <p>Le déterminant d'une matrice orthogonale vaut $-1$ ou $1$.</p>
+            <ul>
+                <li>Une matrice orthogonale de déterminant $1$ est dite <strong>directe</strong>.</li>
+                <li>Une matrice orthogonale de déterminant $-1$ est dite <strong>indirecte</strong>.</li>
+            </ul>
+        </div>
+
+        <h3>2.2 Groupe orthogonal</h3>
+
+        <div class="box definition">
+            <h3>Définition 3. Groupes $\mathcal{O}_{n}(\mathbb{R})$ et $\mathcal{SO}_{n}(\mathbb{R})$</h3>
+            <ul>
+                <li>L'ensemble des matrices orthogonales de $\mathcal{M}_{n}(\mathbb{R})$ est appelé <strong>groupe orthogonal d'ordre $n$</strong> et est noté $\mathcal{O}_{n}(\mathbb{R})$.</li>
+                <li>L'ensemble des matrices orthogonales de $\mathcal{M}_{n}(\mathbb{R})$ de déterminant égal à $1$ est appelé <strong>groupe spécial orthogonal d'ordre $n$</strong> et est noté $\mathcal{SO}_{n}(\mathbb{R})$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Structure de groupe</h3>
+            <p>$\mathcal{O}_{n}(\mathbb{R})$ est un sous-groupe de $\mathcal{GL}_{n}(\mathbb{R})$, et $\mathcal{SO}_{n}(\mathbb{R})$ est un sous-groupe de $\mathcal{O}_{n}(\mathbb{R})$.</p>
+        </div>
+
+        <h3>2.3 Changement de bases orthonormales</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Caractérisation comme matrice de changement de bases</h3>
+            <p>Soit $E$ un espace euclidien de dimension $n$. Soit $\mathcal{B}=(e_{1},...,e_{n})$ une base orthonormale de $E$ et soit $\mathcal{F}=(f_{1},...,f_{n})$ une famille de vecteurs de $E$. On note $A=\text{mat}_{\mathcal{B}}(\mathcal{F})$. Alors $\mathcal{F}$ est une base orthonormale de $E$ si, et seulement si, $A$ est une matrice orthogonale.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 4. Matrices orthogonalement semblables</h3>
+            <p>Deux matrices $A$ et $B$ de $\mathcal{M}_{n}(\mathbb{R})$ sont dites <strong>orthogonalement semblables</strong> s'il existe une matrice $P\in\mathcal{O}_{n}(\mathbb{R})$ telle que :</p>
+            $$B = P^{-1}AP \quad \text{(et donc aussi } B = P^{T}AP\text{)}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Lien avec les endomorphismes</h3>
+            <p>Deux matrices $A$ et $B$ de $\mathcal{M}_{n}(\mathbb{R})$ sont orthogonalement semblables si, et seulement si, elles représentent un même endomorphisme d'un espace euclidien relativement à des bases orthonormales de $E$.</p>
+        </div>
+
+        <h3>2.4 Orientation d'un espace euclidien</h3>
+
+        <div class="box definition">
+            <h3>Définition 5. Orientation</h3>
+            <p>Soit un espace euclidien $E$. On dit qu'on oriente $E$ en choisissant une base orthonormale $\mathcal{B}$ de $E$ et en la qualifiant de directe. En ce cas, pour toute autre base orthonormale $\mathcal{B}^{\prime}$ de $E$, on dit que $\mathcal{B}^{\prime}$ est directe si la matrice de passage $\mathcal{P}_{\mathcal{B}}^{\mathcal{B}^{\prime}}$ est de déterminant $1$ et qu'elle est indirecte si $\mathcal{P}_{\mathcal{B}}^{\mathcal{B}^{\prime}}$ est de déterminant $-1$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Indépendance du déterminant</h3>
+            <p>Soit $E$ un espace euclidien orienté. Le déterminant sur $E$ relativement à une base orthonormale directe $\mathcal{B}$ de $E$ est indépendant du choix de cette base.</p>
+        </div>
+
+        <h3>2.5 Étude de $\mathcal{O}_{2}(\mathbb{R})$ et $\mathcal{SO}_{2}(\mathbb{R})$</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Forme globale des matrices d'ordre 2</h3>
+            <ul>
+                <li>Les matrices de $\mathcal{SO}_{2}(\mathbb{R})$ sont exactement les matrices de la forme :
+                    $$R(\theta)=\begin{pmatrix}\cos(\theta) & -\sin(\theta)\\ \sin(\theta) & \cos(\theta)\end{pmatrix} \quad \text{où } \theta\in\mathbb{R}$$
+                </li>
+                <li>Les matrices de $\mathcal{O}_{2}(\mathbb{R})\setminus\mathcal{SO}_{2}(\mathbb{R})$ sont exactement les matrices de la forme :
+                    $$S(\theta)=\begin{pmatrix}\cos(\theta) & \sin(\theta)\\ \sin(\theta) & -\cos(\theta)\end{pmatrix} \quad \text{où } \theta\in\mathbb{R}$$
+                </li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Commutativité de $\mathcal{SO}_{2}(\mathbb{R})$</h3>
+            <p>Soient deux réels $\theta$ et $\theta^{\prime}$, on a $R(\theta)R(\theta^{\prime})=R(\theta+\theta^{\prime})$. Notamment, le groupe $\mathcal{SO}_{2}(\mathbb{R})$ est commutatif.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Morphisme de groupe</h3>
+            <p>L'application $R : \theta \mapsto \begin{pmatrix}\cos(\theta) & -\sin(\theta)\\ \sin(\theta) & \cos(\theta)\end{pmatrix}$ est un morphisme surjectif de $(\mathbb{R}, +)$ dans $\mathcal{SO}_{2}(\mathbb{R})$ dont le noyau est $2\pi\mathbb{Z}$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Isomorphisme avec les complexes unitaires</h3>
+            <p>L'application $\tilde{R} : u \mapsto \begin{pmatrix}\text{Re}(u) & -\text{Im}(u)\\ \text{Im}(u) & \text{Re}(u)\end{pmatrix}$ est un isomorphisme du groupe des complexes unitaires $(\mathbb{U}, \times)$ dans $\mathcal{SO}_{2}(\mathbb{R})$.</p>
+        </div>
+
+        <h2>3. Adjoint d'un endomorphisme</h2>
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> Dans toute cette section, $E$ est un espace euclidien de dimension $n\in\mathbb{N}^{*}$.</p>
+        </div>
+
+        <h3>3.1 Isomorphisme de $E$ dans $\mathcal{L}(E,\mathbb{R})$</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Représentation des formes linéaires</h3>
+            <p>Pour tout $a\in E$, on note $\varphi(a)$ l'application définie sur $E$ par $\varphi(a) : x \mapsto \langle a|x\rangle$. L'application qui à tout $a\in E$ associe $\varphi(a)$ est un isomorphisme de $E$ dans $\mathcal{L}(E,\mathbb{R})$.</p>
+        </div>
+
+        <h3>3.2 Définition et propriétés</h3>
+
+        <div class="box definition">
+            <h3>Définition 6. Adjoint</h3>
+            <p>Soit $u\in\mathcal{L}(E)$, il existe un unique endomorphisme $u^{*}$ de $E$ tel que :</p>
+            $$\forall(x,y)\in E^{2}, \quad \langle u(x)|y\rangle = \langle x|u^{*}(y)\rangle$$
+            <p>Cet endomorphisme $u^{*}$ est appelé <strong>l'adjoint de $u$</strong>.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Linéarité et involution</h3>
+            <p>L'application $u \in \mathcal{L}(E) \mapsto u^{*}$ est linéaire ; plus précisément c'est une symétrie de $\mathcal{L}(E)$ (un automorphisme involutif, i.e. $(u^{*})^{*} = u$).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 17. Adjoint d'un produit</h3>
+            <p>Soient $u$ et $v$ dans $\mathcal{L}(E)$, alors :</p>
+            $$(u\circ v)^{*} = v^{*}\circ u^{*}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 18. Stabilité de l'orthogonal</h3>
+            <p>Soit $u\in\mathcal{L}(E)$ and soit $F$ un sous-espace vectoriel de $E$. Le sous-espace vectoriel $F$ est stable par $u$ si, et seulement si, $F^{\perp}$ est stable par $u^{*}$.</p>
+        </div>
+
+        <h3>3.3 Caractérisation matricielle</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 19. Traduction matricielle de l'adjoint</h3>
+            <p>Soit $\mathcal{B}$ une base orthonormale de $E$, soit $u\in\mathcal{L}(E)$ et soit $A=\text{mat}_{\mathcal{B}}(u)$. La matrice de $u^{*}$ dans $\mathcal{B}$ est la transposée de $A$ :</p>
+            $$\text{mat}_{\mathcal{B}}(u^{*}) = \text{mat}_{\mathcal{B}}(u)^{T} = A^{T}$$
+        </div>
+
+        <h2>4. Isométries vectorielles</h2>
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> Dans toute cette section, $E$ est un espace euclidien de dimension $n\in\mathbb{N}^{*}$.</p>
+        </div>
+
+        <h3>4.1 Définition et propriétés générales</h3>
+
+        <div class="box definition">
+            <h3>Définition 7. Isométrie vectorielle</h3>
+            <p>On appelle <strong>isométrie vectorielle de $E$</strong> tout endomorphisme $u$ de $E$ qui conserve la norme, c'est-à-dire tel que :</p>
+            $$\forall x\in E, \quad \|u(x)\| = \|x\|$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 20. Cas des symétries orthogonales</h3>
+            <p>Soit $s$ une symétrie de $E$. Alors $s$ est une isométrie vectorielle si, et seulement si, $\ker(s-\text{Id})$ et $\ker(s+\text{Id})$ sont orthogonaux (on dit alors que $s$ est une <strong>symétrie orthogonale</strong>).</p>
+            <p><em>Vocabulaire :</em> Une symétrie orthogonale de $E$ par rapport à un hyperplan de $E$ est appelée une <strong>réflexion</strong>.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 21. Conservation du produit scalaire</h3>
+            <p>Soit $u\in\mathcal{L}(E)$. Alors $u$ est une isométrie vectorielle de $E$ si, et seulement si, $u$ conserve le produit scalaire :</p>
+            $$\forall(x,y)\in E^{2}, \quad \langle u(x)|u(y)\rangle = \langle x|y\rangle$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 22. Caractérisation par l'adjoint</h3>
+            <p>Soit $u\in\mathcal{L}(E)$. Alors $u$ est une isométrie vectorielle de $E$ si, et seulement si, $u^{*} \circ u = \text{Id}$ (i.e. $u$ est inversible et $u^{-1}=u^{*}$).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 23. Stabilité de l'orthogonal par une isométrie</h3>
+            <p>Soit $u$ une isométrie vectorielle de $E$ et soit $F$ un sous-espace vectoriel de $E$ stable par $u$. Le sous-espace vectoriel $F^{\perp}$ est alors stable par $u$.</p>
+        </div>
+
+        <h3>4.2 Caractérisation et structure algébrique</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 24. Équivalences fondamentales</h3>
+            <p>Soit $\mathcal{B}=(e_{1},...,e_{n})$ une base orthonormale de $E$ et soit $u\in\mathcal{L}(E)$. Il y a équivalence entre les trois propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> L'endomorphisme $u$ est une isométrie vectorielle ;</li>
+                <li><strong>ii.</strong> La famille $(u(e_{1}),...,u(e_{n}))$ est une base orthonormale de $E$ ;</li>
+                <li><strong>iii.</strong> La matrice de $u$ dans $\mathcal{B}$ est une matrice orthogonale.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Déterminant d'une isométrie</h3>
+            <p>Le déterminant d'une isométrie vectorielle de $E$ ne peut être égal qu'à $1$ ou $-1$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 25. Groupes $\mathcal{O}(E)$ et $\mathcal{SO}(E)$</h3>
+            <ul>
+                <li>L'ensemble des isométries vectorielles de $E$ est un sous-groupe de $\mathcal{GL}(E)$ noté $\mathcal{O}(E)$ et appelé <strong>groupe orthogonal de $E$</strong>.</li>
+                <li>L'ensemble des isométries vectorielles de $E$ de déterminant $1$ est un sous-groupe de $\mathcal{O}(E)$ noté $\mathcal{SO}(E)$ et appelé <strong>groupe spécial orthogonal de $E$</strong>.</li>
+            </ul>
+        </div>
+
+        <h3>4.3 Cas de la dimension 2</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 26. Rotations en dimension 2</h3>
+            <p>Soit $u\in\mathcal{SO}(E)$ où $E$ est un espace euclidien orienté de dimension 2. Il existe un réel $\theta\in\mathbb{R}$ tel que, pour toute base orthonormale directe $\mathcal{B}$ de $E$, on ait :</p>
+            $$\text{mat}_{\mathcal{B}}(u)=\begin{pmatrix}\cos(\theta) & -\sin(\theta)\\ \sin(\theta) & \cos(\theta)\end{pmatrix}$$
+            <p>On dit alors que $u$ est la rotation d'angle $\theta$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 27. Isométries indirectes en dimension 2</h3>
+            <p>Soit $u\in\mathcal{O}(E)\setminus\mathcal{SO}(E)$ où $E$ est un espace euclidien orienté de dimension 2.</p>
+            <ul>
+                <li><strong>i.</strong> Pour toute base orthonormale $\mathcal{B}$ de $E$, il existe un réel $\theta\in\mathbb{R}$ tel que $\text{mat}_{\mathcal{B}}(u)=\begin{pmatrix}\cos(\theta) & \sin(\theta)\\ \sin(\theta) & -\cos(\theta)\end{pmatrix}$ ;</li>
+                <li><strong>ii.</strong> Il existe une base orthonormale $\mathcal{B}$ de $E$ telle que $\text{mat}_{\mathcal{B}}(u)=\begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}$.</li>
+            </ul>
+        </div>
+
+        <h3>4.4 Réduction</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 28. Valeurs propres réelles</h3>
+            <p>Les valeurs propres réelles d'une isométrie vectorielle de $E$ ne peuvent être que $1$ et $-1$.</p>
+        </div>
+
+        <div class="box lemme">
+            <h3>Lemme 1. Sous-espace stable de dimension 1 ou 2</h3>
+            <p>Soit $u$ une isométrie vectorielle de $E$, il existe au moins une droite ou un plan stable par $u$.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Réduction des isométries (Cas général)</h3>
+            <p>Soit $u$ une isométrie vectorielle de $E$, il existe une base orthonormale de $E$ dans laquelle la matrice de $u$ est diagonale par blocs, chaque bloc diagonal étant d'une des formes suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> Un bloc d'ordre 1 de la forme $(1)$ ou $(-1)$ ;</li>
+                <li><strong>ii.</strong> Un bloc d'ordre 2 de la forme $\mathcal{R}(\theta)=\begin{pmatrix}\cos(\theta) & -\sin(\theta)\\ \sin(\theta) & \cos(\theta)\end{pmatrix}$ où $\theta\in \ ]-\pi,\pi[\ \setminus\{0\}$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Réduction dans $\mathcal{SO}(E)$ en dimension 3</h3>
+            <p>Soit $u\in\mathcal{SO}(E)$ où $\dim(E)=3$. Il existe une base orthonormale $(e_{1},e_{2},e_{3})$ de $E$ dans laquelle la matrice de $u$ est de la forme :</p>
+            $$\begin{pmatrix}1 & 0 & 0\\ 0 & \cos(\theta) & -\sin(\theta)\\ 0 & \sin(\theta) & \cos(\theta)\end{pmatrix} \quad \text{où } \theta\in\mathbb{R}$$
+            <p>On dit que $u$ est la rotation de $E$ d'axe $\text{Vect}(e_{1})$ et d'angle $\theta$.</p>
+        </div>
+
+        <h2>5. Endomorphismes autoadjoints</h2>
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> Dans toute cette section, $E$ est un espace euclidien de dimension $n\in\mathbb{N}^{*}$.</p>
+        </div>
+
+        <h3>5.1 Définition et propriétés générales</h3>
+
+        <div class="box definition">
+            <h3>Définition 8. Endomorphisme autoadjoint</h3>
+            <p>Un endomorphisme $u\in\mathcal{L}(E)$ est dit <strong>autoadjoint</strong> (ou symétrique) si :</p>
+            $$u^{*} = u$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 29. Sous-espace $\mathcal{S}(E)$</h3>
+            <p>L'ensemble des endomorphismes autoadjoints de $E$ est un sous-espace vectoriel de $\mathcal{L}(E)$ noté $\mathcal{S}(E)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 30. Projecteurs et symétries autoadjoints</h3>
+            <ul>
+                <li>Un projecteur de $E$ est autoadjoint si, et seulement si, c'est un projecteur orthogonal.</li>
+                <li>Une symétrie de $E$ est autoadjointe si, et seulement si, c'est une symétrie orthogonale.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 31. Stabilité de l'orthogonal par un autoadjoint</h3>
+            <p>Soit $u$ un endomorphisme autoadjoint de $E$ and soit $F$ un sous-espace vectoriel de $E$ stable par $u$. Le sous-espace vectoriel $F^{\perp}$ est alors stable par $u$.</p>
+        </div>
+
+        <h3>5.2 Caractérisation matricielle</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 32. Matrice associée</h3>
+            <p>Soit $\mathcal{B}$ une base orthonormale de $E$, soit $u\in\mathcal{L}(E)$ et soit $A=\text{mat}_{\mathcal{B}}(u)$. Alors $u$ est autoadjoint si, et seulement si, $A$ est une matrice symétrique ($A^T = A$).</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Dimension de $\mathcal{S}(E)$</h3>
+            <p>La dimension de $\mathcal{S}(E)$ est :</p>
+            $$\dim(\mathcal{S}(E)) = \frac{n(n+1)}{2}$$
+        </div>
+
+        <h3>5.3 Théorème spectral</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 33. Orthogonalité des sous-spaces propres</h3>
+            <p>Les sous-espaces propres d'un endomorphisme autoadjoint sont orthogonaux entre eux.</p>
+        </div>
+
+        <div class="box lemme">
+            <h3>Lemme 2. Racines du polynôme caractéristique</h3>
+            <p>Le polynôme caractéristique d'une matrice symétrique réelle est scindé sur $\mathbb{R}$.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Théorème spectral (version endomorphisme)</h3>
+            <p>Soit $u$ un endomorphisme autoadjoint de $E$. Il existe une base orthonormale de $E$ formée de vecteurs propres de $u$. Autrement dit, $u$ est diagonalisable dans une base orthonormale (on dit que $u$ est <strong>orthogonalement diagonalisable</strong>).</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Théorème spectral (version matricielle)</h3>
+            <p>Soit $A$ une matrice symétrique réelle. Alors $A$ est semblable à une matrice diagonale par une matrice de passage orthogonale (i.e. il existe $P\in\mathcal{O}_{n}(\mathbb{R})$ telle que $P^{-1}AP = P^{T}AP$ soit diagonale).</p>
+        </div>
+
+        <h3>5.4 Endomorphismes autoadjoints positifs ou définis positifs</h3>
+
+        <div class="box definition">
+            <h3>Définition 9. Endomorphisme positif et défini positif</h3>
+            <p>Soit $u$ un endomorphisme autoadjoint de $E$. On dit que $u$ est :</p>
+            <ul>
+                <li><strong>positif</strong> si : $\forall x\in E, \ \langle x|u(x)\rangle \ge 0$. On note $u \in \mathcal{S}^{+}(E)$.</li>
+                <li><strong>défini positif</strong> si : $\forall x\in E\setminus\{0\}, \ \langle x|u(x)\rangle > 0$. On note $u \in \mathcal{S}^{++}(E)$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 34. Caractérisation spectrale</h3>
+            <p>Soit $u$ un endomorphisme autoadjoint de $E$.</p>
+            <ul>
+                <li>$u$ est positif si, et seulement si, toutes ses valeurs propres sont positives ($\text{Sp}(u)\subset\mathbb{R}_{+}$).</li>
+                <li>$u$ est défini positif si, et seulement si, toutes ses valeurs propres sont strictement positives ($\text{Sp}(u)\subset\mathbb{R}_{+}^{*}$).</li>
+            </ul>
+        </div>
+
+        <h3>5.5 Matrices réelles symétriques positives ou définies positives</h3>
+
+        <div class="box definition">
+            <h3>Définition 10. Matrice positive et définie positive</h3>
+            <p>Soit $A\in\mathcal{S}_{n}(\mathbb{R})$. Cette matrice est dite :</p>
+            <ul>
+                <li><strong>positive</strong> si : $\forall X\in\mathcal{M}_{n,1}(\mathbb{R}), \ X^{T}AX\ge 0$. On note $A \in \mathcal{S}_{n}^{+}(\mathbb{R})$.</li>
+                <li><strong>définie positive</strong> si : $\forall X\in\mathcal{M}_{n,1}(\mathbb{R})\setminus\{0\}, \ X^{T}AX > 0$. On note $A \in \mathcal{S}_{n}^{++}(\mathbb{R})$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 35. Lien aux endomorphismes</h3>
+            <p>Soit $\mathcal{B}$ une base orthonormale de $E$, soit $u\in\mathcal{S}(E)$ et soit $A=\text{mat}_{\mathcal{B}}(u)$.</p>
+            <ul>
+                <li>$u$ est positif si, et seulement si, $A$ est positive.</li>
+                <li>$u$ est défini positif si, et seulement si, $A$ est définie positive.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 36. Caractérisation spectrale des matrices</h3>
+            <p>Soit $A\in\mathcal{S}_{n}(\mathbb{R})$.</p>
+            <ul>
+                <li>$A$ est positive si, et seulement si, $\text{Sp}(A)\subset\mathbb{R}_{+}$.</li>
+                <li>$A$ est définie positive si, et seulement si, $\text{Sp}(A)\subset\mathbb{R}_{+}^{*}$.</li>
+            </ul>
+        </div>
+
+        <h3>5.6 Un cas particulier intéressant : $u^{*} \circ u$ ou $A^{T}A$</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 37. Propriétés de la forme $u^{*} \circ u$</h3>
+            <p>Pour tout $u\in\mathcal{L}(E)$, on a toujours :</p>
+            <ul>
+                <li>$u^{*}\circ u \in \mathcal{S}^{+}(E)$ ;</li>
+                <li>$\ker(u) = \ker(u^{*}\circ u)$ ;</li>
+                <li>$u = 0 \iff u^{*}\circ u = 0$ ;</li>
+                <li>$u^{*}\circ u \in \mathcal{S}^{++}(E) \iff u\in\mathcal{GL}(E)$.</li>
+            </ul>
+            <p>Matriciellement, pour tout $A\in\mathcal{M}_{n}(\mathbb{R})$, cela se traduit par :</p>
+            <ul>
+                <li>$A^{T}A \in \mathcal{S}_{n}^{+}(\mathbb{R})$ ;</li>
+                <li>$\ker(A) = \ker(A^{T}A)$ ;</li>
+                <li>$A = 0 \iff A^{T}A = 0$ ;</li>
+                <li>$A^{T}A \in \mathcal{S}_{n}^{++}(\mathbb{R}) \iff A\in\mathcal{GL}_{n}(\mathbb{R})$.</li>
+            </ul>
+        </div>
+    </main>
+
+</body>
+</html>

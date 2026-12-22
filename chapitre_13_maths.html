@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 13 : Séries entières</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 13 : Séries entières</h1>
+            <p>Cours élève complet : Règle de d'Alembert, séries entières complexes, rayon de convergence, propriétés de la somme, séries entières réelles et développements usuels</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <h2>1. Règle de d'Alembert pour une série à termes réels strictement positifs</h2>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Règle de d'Alembert complète</h3>
+            <p>Soit une suite $(u_n)_{n \in \mathbb{N}} \in (\mathbb{R}_+^*)^{\mathbb{N}}$, on a les règles suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> S'il existe $n_0 \in \mathbb{N}$ tel que, pour tout $n \ge n_0$, $\dfrac{u_{n+1}}{u_n} \ge 1$, alors la série $\sum u_n$ diverge ;</li>
+                <li><strong>ii.</strong> S'il existe $n_0 \in \mathbb{N}$ et $\alpha \in [0,1[$ tels que, pour tout $n \ge n_0$, $\dfrac{u_{n+1}}{u_n} \le \alpha$, alors la série $\sum u_n$ converge.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Règle de d'Alembert usuelle</h3>
+            <p>Soit une suite $(u_n)_{n \in \mathbb{N}} \in (\mathbb{R}_+^*)^{\mathbb{N}}$ telle que $\lim_{n \rightarrow +\infty} \dfrac{u_{n+1}}{u_n} = L$ où $L \in \mathbb{R} \cup \{+\infty\}$, on a les règles suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> Si $L > 1$, alors la série $\sum u_n$ diverge ;</li>
+                <li><strong>ii.</strong> Si $L < 1$, alors la série $\sum u_n$ converge.</li>
+            </ul>
+        </div>
+
+        <h2>2. Série entière de la variable complexe</h2>
+
+        <h3>2.1 Définition</h3>
+
+        <div class="box definition">
+            <h3>Définition 1. Série entière</h3>
+            <p>On appelle <strong>série entière</strong> (complexe) toute série de fonctions $\sum u_n$ définies sur $\mathbb{C}$ où, pour tout $n \in \mathbb{N}$, la fonction $u_n$ est de la forme $u_n : z \mapsto a_n z^n$ avec $a_n \in \mathbb{C}$.</p>
+            <p>Une telle série entière est usuellement et abusivement notée $\sum a_n z^n$.</p>
+            <p>La suite $(a_n)_{n \in \mathbb{N}}$ est appelée <strong>suite des coefficients</strong> de la série entière $\sum a_n z^n$.</p>
+        </div>
+
+        <h3>2.2 Produit de Cauchy</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Produit de Cauchy de deux séries entières</h3>
+            <p>Soient deux séries entières $\sum a_n z^n$ and $\sum b_n z^n$, alors le produit de Cauchy de ces séries entières est la série entière $\sum c_n z^n$ où, pour tout $n \in \mathbb{N}$ :</p>
+            $$c_n = \sum_{k=0}^{n} a_k b_{n-k}$$
+        </div>
+
+        <h3>2.3 Rayon de convergence</h3>
+
+        <h4>2.3.1 Définition</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Lemme d'Abel</h3>
+            <p>Soit une série entière $\sum a_n z^n$ et soit $z_0 \in \mathbb{C}^*$.</p>
+            <p>Si la suite $(a_n z_0^n)_{n \in \mathbb{N}}$ est bornée alors, pour tout $z \in \mathbb{C}$ tel que $|z| < |z_0|$, la série $\sum a_n z^n$ est absolument convergente.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 2. Rayon de convergence</h3>
+            <p>On appelle <strong>rayon de convergence</strong> de la série entière $\sum a_n z^n$ l'élément $R$ de $\overline{\mathbb{R}}$ défini par :</p>
+            $$R = \sup\{r \in \mathbb{R}_+ \mid (a_n r^n)_{n \in \mathbb{N}} \text{ est bornée}\}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Comportement selon le rayon</h3>
+            <p>Soit une série entière $\sum a_n z^n$ de rayon de convergence $R$ et soit $z \in \mathbb{C}$ alors :</p>
+            <ul>
+                <li>Si $|z| < R$, la série $\sum a_n z^n$ converge absolument ;</li>
+                <li>Si $|z| > R$, la série $\sum a_n z^n$ diverge grossièrement.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Convergence normale et continuité</h3>
+            <p>Une série entière $\sum a_n z^n$ de rayon de convergence $R$ converge normalement sur tout disque fermé de centre 0 et de rayon $r < R$.</p>
+            <p>La somme de cette série entière est donc définie et continue sur son disque ouvert de convergence.</p>
+        </div>
+
+        <h4>2.3.2 Détermination pratique du rayon de convergence</h4>
+        <p>Pour déterminer le rayon de convergence d'une série entière $\sum a_n z^n$, il faut déterminer la valeur « frontière » $R$ telle que si $|z| < R$ alors $\sum a_n z^n$ converge et si $|z| > R$ alors $\sum a_n z^n$ diverge.</p>
+        <p>On peut notamment pour cela :</p>
+        <ol>
+            <li>Utiliser la règle de d'Alembert ;</li>
+            <li>Utiliser des valeurs remarquables de $z$ :
+                <ul>
+                    <li>Si pour un $z$ donné $\sum a_n z^n$ converge ou $(a_n z^n)_{n \in \mathbb{N}}$ est bornée, alors $R \ge |z|$ ;</li>
+                    <li>Si pour un $z$ donné $\sum a_n z^n$ diverge, alors $R \le |z|$ ;</li>
+                    <li>Si pour un $z$ donné $\sum a_n z^n$ converge et ne converge pas absolument, alors $R = |z|$ ;</li>
+                    <li>Si pour un $z$ donné $\sum a_n z^n$ diverge non grossièrement, alors $R = |z|$.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Règle de d'Alembert spécifique</h3>
+            <p>Soit une série entière $\sum a_n z^n$ telle que $\lim_{n \rightarrow +\infty} \left| \dfrac{a_{n+1}}{a_n} \right| = L \in \mathbb{R} \cup \{+\infty\}$.</p>
+            <p>Le rayon de convergence de cette série entière est $\dfrac{1}{L}$ (avec $\dfrac{1}{0} = +\infty$ et $\dfrac{1}{+\infty} = 0$).</p>
+        </div>
+
+        <h4>2.3.3 Opérations algébriques</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Produit par un scalaire non nul</h3>
+            <p>Soit une série entière $\sum a_n z^n$ de rayon de convergence $R$ et soit $\lambda \in \mathbb{C}^*$, le rayon de convergence de $\sum \lambda a_n z^n$ est alors égal à $R$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Somme de deux séries entières</h3>
+            <p>Soient deux séries entières $\sum a_n z^n$ et $\sum b_n z^n$ de rayons de convergence $R_a$ et $R_b$ alors :</p>
+            <ul>
+                <li>Si $R_a \ne R_b$, le rayon de convergence de $\sum(a_n + b_n)z^n$ est égal à $\min(R_a, R_b)$ ;</li>
+                <li>Si $R_a = R_b$, le rayon de convergence de $\sum(a_n + b_n)z^n$ est supérieur ou égal à cette valeur commune.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Produit de Cauchy</h3>
+            <p>Soient deux séries entières $\sum a_n z^n$ et $\sum b_n z^n$ de rayons de convergence $R_a$ et $R_b$, et soit $\sum c_n z^n$ leur produit de Cauchy.</p>
+            <p>Le rayon de convergence de $\sum c_n z^n$ est supérieur ou égal à $\min(R_a, R_b)$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Stabilité</h3>
+            <p>Soit $A \in \mathbb{R}_+$, l'ensemble des séries entières de rayon de convergence supérieur ou égal à $A$ est stable par combinaison linéaire et par produit.</p>
+        </div>
+
+        <h4>2.3.4 Comparaison et produit par « n »</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Utilisation de O, o et ~</h3>
+            <p>Soient deux séries entières $\sum a_n z^n$ et $\sum b_n z^n$ de rayons de convergence $R_a$ et $R_b$.</p>
+            <ul>
+                <li><strong>i.</strong> Si $a_n = \mathcal{O}_{n \rightarrow +\infty}(b_n)$ alors $R_a \ge R_b$.</li>
+                <li><strong>ii.</strong> Si $a_n = \mathcal{o}_{n \rightarrow +\infty}(b_n)$ alors $R_a \ge R_b$.</li>
+                <li><strong>iii.</strong> Si $a_n \sim_{n \rightarrow +\infty} b_n$ alors $R_a = R_b$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Produit par « n »</h3>
+            <p>Soit une série entière $\sum a_n z^n$ de rayon de convergence $R$, la série entière $\sum n a_n z^n$ admet également $R$ pour rayon de convergence.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 4. Rayon de convergence de $\sum n^\alpha z^n$</h3>
+            <p>Soit $\alpha \in \mathbb{R}$, la série entière $\sum n^\alpha z^n$ admet 1 pour rayon de convergence.</p>
+        </div>
+
+        <h4>2.3.5 Séries entières complexes usuelles</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Série géométrique</h3>
+            <p>La série entière $\sum z^n$ admet 1 pour rayon de convergence et sa somme est :</p>
+            $$\forall z \in \mathbb{C} \text{ tel que } |z| < 1, \quad \sum_{n=0}^{+\infty} z^n = \frac{1}{1-z}$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 3. Série exponentielle</h3>
+            <p>La série entière $\sum \dfrac{z^n}{n!}$ admet $+\infty$ pour rayon de convergence. Pour tout $z \in \mathbb{C}$, sa somme est appelée <strong>exponentielle</strong> de $z$ et notée $\exp(z)$.</p>
+            <p>La fonction exponentielle est continue sur $\mathbb{C}$.</p>
+        </div>
+
+        <h2>3. Série entière de la variable réelle</h2>
+
+        <h3>3.1 Adaptation des résultats sur les séries complexes</h3>
+        <p>On considère une série entière de la variable réelle qu'on note (abusivement) $\sum a_n x^n$. On peut considérer cette série comme la restriction à $\mathbb{R}$ de $\sum a_n z^n$ sur $\mathbb{C}$.</p>
+        <p>On définit son rayon de convergence $R$ exactement comme pour une série complexe :</p>
+        $$R = \sup\{r \in \mathbb{R}_+ \mid (a_n r^n)_{n \in \mathbb{N}} \text{ est bornée}\}$$
+        <p>La série $\sum a_n x^n$ converge (absolument) pour $x \in ]-R, R[$, diverge grossièrement pour $x \in ]-\infty, -R[ \cup ]R, +\infty[$. On ne connaît pas a priori sa nature pour $x = R$ ou $x = -R$.</p>
+        <p>De plus, la série entière $\sum a_n x^n$ converge normalement sur tout segment inclus dans $]-R, R[$.</p>
+        <p>L'intervalle $]-R, R[$ est appelé <strong>intervalle ouvert de convergence</strong> de la série entière $\sum a_n x^n$. La fonction $S : x \mapsto \sum_{n=0}^{+\infty} a_n x^n$ est définie sur cet intervalle (au moins). De plus, $S$ est continue sur $]-R, R[.</p>
+
+        <h3>3.2 Continuité en une borne de l'intervalle de convergence</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Théorème d'Abel</h3>
+            <p>Soit une série entière $\sum a_n x^n$ de rayon de convergence $R > 0$ et de somme $S$.</p>
+            <ul>
+                <li>Si la série $\sum a_n R^n$ converge, alors la fonction $S$ est définie et continue en $R$.</li>
+                <li>Si la série $\sum a_n (-R)^n$ converge, alors la fonction $S$ est définie et continue en $-R$.</li>
+            </ul>
+        </div>
+
+        <h3>3.3 Intégration et dérivation de la somme d'une série entière réelle</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Dérivation terme-à-terme</h3>
+            <p>Soit une série entière $\sum a_n x^n$ de rayon de convergence $R > 0$ et de somme $S$, alors :</p>
+            <ul>
+                <li>La série entière $\sum_{n \ge 1} n a_n x^{n-1}$ admet le même rayon de convergence $R$ ;</li>
+                <li>La fonction $S$ est de classe $\mathcal{C}^1$ sur $]-R, R[$ et, pour tout $x \in ]-R, R[$, $S'(x) = \sum_{n=1}^{+\infty} n a_n x^{n-1}$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Dérivation k-ième terme-à-terme</h3>
+            <p>Soit une série entière $\sum a_n x^n$ de rayon de convergence $R > 0$ et de somme $S$, alors :</p>
+            <ul>
+                <li>Pour tout $k \in \mathbb{N}$, la série entière $\sum_{n \ge k} \dfrac{n!}{(n-k)!} a_n x^{n-k}$ admet le même rayon de convergence $R$ ;</li>
+                <li>La fonction $S$ est de classe $\mathcal{C}^{\infty}$ sur $]-R, R[$ et :
+                    $$\forall k \in \mathbb{N}, \forall x \in ]-R, R[, \quad S^{(k)}(x) = \sum_{n=k}^{+\infty} \frac{n!}{(n-k)!} a_n x^{n-k}$$
+                </li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Primitivation terme-à-terme</h3>
+            <p>Soit une série entière $\sum a_n x^n$ de rayon de convergence $R > 0$ et de somme $S$, alors :</p>
+            <ul>
+                <li>La série entière $\sum \dfrac{a_n}{n+1} x^{n+1}$ admet le même rayon de convergence $R$ ;</li>
+                <li>La fonction $T : x \mapsto \sum_{n=0}^{+\infty} \dfrac{a_n}{n+1} x^{n+1}$ est l'unique primitive de $S$ sur $]-R, R[$ s'annulant en 0.</li>
+            </ul>
+        </div>
+
+        <h3>3.4 Développement en série entière</h3>
+
+        <h4>3.4.1 Définition</h4>
+
+        <div class="box definition">
+            <h3>Définition 4. Fonction développable en série entière</h3>
+            <p>Soit $r > 0$ et soit une fonction $f$ définie sur un intervalle $I$ contenant $]-r, r[$. On dit que $f$ est <strong>développable en série entière</strong> sur $]-r, r[$ s'il existe une série entière $\sum a_n x^n$ de rayon de convergence $R \ge r$ telle que, pour tout $x \in ]-r, r[$, $f(x) = \sum_{n=0}^{+\infty} a_n x^n$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Régularité</h3>
+            <p>Soit $r > 0$ et soit une fonction $f$ définie et développable en série entière sur $]-r, r[$. Cette fonction $f$ est de classe $\mathcal{C}^{\infty}$ sur $]-r, r[$.</p>
+        </div>
+
+        <h4>3.4.2 Expression des coefficients d'une série entière en fonction de sa somme</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Expression des coefficients</h3>
+            <p>Soit une série entière $\sum a_n x^n$ de rayon de convergence $R > 0$ et de somme $S$, alors :</p>
+            $$\forall k \in \mathbb{N}, \quad a_k = \frac{S^{(k)}(0)}{k!}$$
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 5. Identification des coefficients d'une série entière</h3>
+            <p>Soient deux séries entières $\sum a_n x^n$ et $\sum b_n x^n$ de rayons de convergence $R_a > 0$ et $R_b > 0$. On a alors équivalence entre les deux propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> $\exists r > 0$ tel que $\forall x \in ]-r, r[, \quad \sum_{n=0}^{+\infty} a_n x^n = \sum_{n=0}^{+\infty} b_n x^n$</li>
+                <li><strong>ii.</strong> $\forall n \in \mathbb{N}, \quad a_n = b_n$</li>
+            </ul>
+        </div>
+
+        <h4>3.4.3 Développement de Taylor</h4>
+
+        <div class="box definition">
+            <h3>Définition 5. Série de Taylor</h3>
+            <p>Soit une fonction $f$ définie et de classe $\mathcal{C}^{\infty}$ sur un intervalle $I$ contenant 0. La série entière $\sum \dfrac{f^{(n)}(0)}{n!} x^n$ est appelée <strong>série de Taylor</strong> de $f$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 17. Unicité du D.S.E.</h3>
+            <p>Soit $r > 0$ et soit une fonction $f$ définie et développable en série entière sur $]-r, r[$. Ce développement en série entière est unique et est égal à la série de Taylor de $f$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 18. Utilisation du reste intégral</h3>
+            <p>Soit $r > 0$ et soit une fonction $f$ définie et de classe $\mathcal{C}^{\infty}$ sur un intervalle $I$ contenant $]-r, r[$. Cette fonction $f$ est développable en série entière sur $]-r, r[$ si, et seulement si :</p>
+            $$\forall x \in ]-r, r[, \quad \lim_{n \rightarrow +\infty} \left( \int_{0}^{x} \frac{(x-t)^n}{n!} f^{(n+1)}(t) \mathrm{d}t \right) = 0$$
+        </div>
+
+        <h4>3.4.4 Développements usuels</h4>
+        <div class="box proposition">
+            <h3>Liste des développements en série entière usuels</h3>
+            <ol style="line-height: 2;">
+                <li>$\forall x \in ]-1, 1[, \quad \dfrac{1}{1-x} = \sum_{n=0}^{+\infty} x^n$</li>
+                <li>$\forall x \in ]-1, 1[, \quad -\ln(1-x) = \sum_{n=1}^{+\infty} \dfrac{x^n}{n} \quad \text{et} \quad \ln(1+x) = \sum_{n=1}^{+\infty} (-1)^{n-1} \dfrac{x^n}{n}$</li>
+                <li>$\forall x \in ]-1, 1[, \quad \arctan(x) = \sum_{n=0}^{+\infty} (-1)^n \dfrac{x^{2n+1}}{2n+1}$</li>
+                <li>$\forall x \in \mathbb{R}, \quad \exp(x) = \sum_{n=0}^{+\infty} \dfrac{x^n}{n!}$</li>
+                <li>$\forall x \in \mathbb{R}, \quad \cosh(x) = \sum_{n=0}^{+\infty} \dfrac{x^{2n}}{(2n)!}$</li>
+                <li>$\forall x \in \mathbb{R}, \quad \sinh(x) = \sum_{n=0}^{+\infty} \dfrac{x^{2n+1}}{(2n+1)!}$</li>
+                <li>$\forall x \in \mathbb{R}, \quad \cos(x) = \sum_{n=0}^{+\infty} (-1)^n \dfrac{x^{2n}}{(2n)!}$</li>
+                <li>$\forall x \in \mathbb{R}, \quad \sin(x) = \sum_{n=0}^{+\infty} (-1)^n \dfrac{x^{2n+1}}{(2n+1)!}$</li>
+                <li>Soit $\alpha \in \mathbb{R}$ alors : $\forall x \in ]-1, 1[, \quad (1+x)^\alpha = \sum_{n=0}^{+\infty} \dfrac{\alpha(\alpha-1)\cdots(\alpha-(n-1))}{n!} x^n$</li>
+            </ol>
+        </div>
+    </main>
+
+</body>
+</html>

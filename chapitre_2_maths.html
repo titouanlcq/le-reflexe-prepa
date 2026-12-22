@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths - Chapitre 2 : Compléments d'Algèbre Linéaire</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 2 : Compléments d'Algèbre Linéaire</h1>
+            <p>Cours complet : Somme de sous-espaces, sous-espaces stables et matrices par blocs</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: 600;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> $\mathbb{K}$ désigne un sous-corps de $\mathbb{C}$ (le plus souvent $\mathbb{R}$ ou $\mathbb{C}$). Sans autre précision, $E$, $F$ et $G$ désignent des $\mathbb{K}$–espaces vectoriels et $n, p, q$ des entiers non nuls.</p>
+            <p><em>Rappel :</em> Les notions d'espace vectoriel, sous-espace vectoriel, application linéaire (endomorphisme, isomorphisme, automorphisme), famille libre/liée/génératrice, base, dimension finie, et théorème du rang sont supposées maîtrisées.</p>
+        </div>
+
+        <h2>1. Somme de sous-espaces vectoriels</h2>
+
+        <h3>1.1 Définition et premières propriétés</h3>
+
+        <div class="box definition">
+            <h3>Définition 1. Somme d'un nombre fini de sous-espaces vectoriels</h3>
+            <p>Soit $p \in \mathbb{N}^*$ et soient $E_1, E_2, \dots, E_p$ des sous-espaces vectoriels de $E$. On appelle somme de $E_1, E_2, \dots, E_p$ et on note $E_1 + E_2 + \dots + E_p$ ou $\sum_{k=1}^p E_k$, la partie de $E$ définie par :</p>
+            $$\sum_{k=1}^p E_k = \left\{ \sum_{k=1}^p x_k \ \middle|\  \forall k \in [[1,p]],\ x_k \in E_k \right\}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Structure de la somme</h3>
+            <p>Soit $p \in \mathbb{N}^*$ et soient $E_1, E_2, \dots, E_p$ des sous-espaces vectoriels de $E$. Alors :</p>
+            <ul>
+                <li>$\sum_{k=1}^p E_k$ est un sous-espace vectoriel de $E$.</li>
+                <li>Pour tout $i \in [[1,p]]$, $E_i \subset \sum_{k=1}^p E_k$.</li>
+                <li>$\sum_{k=1}^p E_k$ est le plus petit sous-espace vectoriel de $E$ contenant tous les $E_i$. C'est-à-dire que si $F$ est un sous-espace vectoriel de $E$ contenant $E_1, \dots, E_p$, alors $\sum_{k=1}^p E_k \subset F$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Somme et familles génératrices</h3>
+            <p>Si pour tout $k \in [[1,p]]$, $E_k = \text{Vect}(\mathcal{G}_k)$, alors :</p>
+            $$\sum_{k=1}^p E_k = \text{Vect}\left( \bigcup_{k=1}^p \mathcal{G}_k \right)$$
+        </div>
+
+        <h3>1.2 Somme directe</h3>
+
+        <div class="box definition">
+            <h3>Définition 2. Somme directe de plusieurs sous-espaces</h3>
+            <p>On dit que les sous-espaces vectoriels $E_1, E_2, \dots, E_p$ de $E$ sont en <strong>somme directe</strong> si, pour tout élément $x \in \sum_{k=1}^p E_k$, il existe un <strong>unique</strong> $p$-uplet $(x_1, \dots, x_p) \in E_1 \times \dots \times E_p$ tel que $x = \sum_{k=1}^p x_k$.</p>
+            <p>On note alors la somme sous la forme $E_1 \oplus E_2 \oplus \dots \oplus E_p$ ou $\bigoplus_{k=1}^p E_k$.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Caractérisation de la somme directe</h3>
+            <p>Soient $E_1, \dots, E_p$ des sous-espaces vectoriels de $E$. Il y a équivalence entre :</p>
+            <ol>
+                <li>Les sous-espaces $E_1, \dots, E_p$ sont en somme directe.</li>
+                <li>L'unique décomposition de l'élément nul : $\forall (x_1, \dots, x_p) \in E_1 \times \dots \times E_p, \ \left(\sum_{k=1}^p x_k = 0 \implies \forall k \in [[1,p]], x_k = 0\right)$.</li>
+                <li>Pour tout $i \in [[2, p]]$, $E_i \cap \left( \sum_{k=1}^{i-1} E_k \right) = \{0\}$.</li>
+            </ol>
+            <p>⚠️ <em>Attention :</em> Pour $p > 2$, la condition $\forall i \neq j, E_i \cap E_j = \{0\}$ est nécessaire mais **insuffisante** pour affirmer que la somme est directe.</p>
+        </div>
+
+        <h3>1.3 Cas de la dimension finie</h3>
+
+        <div class="box proposition">
+            <h3>Théorème 2. Dimension d'une somme quelconque</h3>
+            <p>Si $E_1, \dots, E_p$ sont des sous-espaces vectoriels de dimension finie de $E$, alors $\sum_{k=1}^p E_k$ est de dimension finie et :</p>
+            $$\dim\left(\sum_{k=1}^p E_k\right) \le \sum_{k=1}^p \dim(E_k)$$
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Caractérisation dimensionnelle de la somme directe</h3>
+            <p>Soient $E_1, \dots, E_p$ des sous-espaces de dimension finie de $E$. Il y a équivalence entre :</p>
+            <ol>
+                <li>La somme $\sum_{k=1}^p E_k$ est directe.</li>
+                <li>$\dim\left(\bigoplus_{k=1}^p E_k\right) = \sum_{k=1}^p \dim(E_k)$.</li>
+                <li>La concaténation de bases de chaque $E_k$ forme une base de la somme $\bigoplus_{k=1}^p E_k$.</li>
+            </ol>
+        </div>
+
+        <h2>2. Sous-espaces stables et Endomorphismes induits</h2>
+
+        <h3>2.1 Définition et stabilité</h3>
+
+        <div class="box definition">
+            <h3>Définition 3. Sous-espace stable</h3>
+            <p>Soit $u \in \mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$. On dit que $F$ est <strong>stable par $u$</strong> si :</p>
+            $$u(F) \subset F \quad (\text{c'est-à-dire } \forall x \in F, u(x) \in F)$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 4. Endorphisme induit</h3>
+            <p>Si $F$ est stable par $u$, l'application $\tilde{u}_F : F \to F$ définie par $\forall x \in F, \tilde{u}_F(x) = u(x)$ est un endomorphisme de $F$, appelé <strong>endomorphisme induit par $u$ sur $F$</strong>.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Propriétés de l'endomorphisme induit</h3>
+            <p>Si $F$ est stable par $u$, alors pour tout $P \in \mathbb{K}[X]$, $F$ est stable par $P(u)$ et l'endomorphisme induit par $P(u)$ sur $F$ est $P(\tilde{u}_F)$. En particulier : $\forall k \in \mathbb{N}, \widetilde{(u^k)}_F = (\tilde{u}_F)^k$.</p>
+        </div>
+
+        <h3>2.2 Stabilité et éléments remarquables</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Stabilité des noyaux et images</h3>
+            <p>Soient $u, v \in \mathcal{L}(E)$ deux endomorphismes qui **commutent** (c'est-à-dire $u \circ v = v \circ u$). Alors $\ker(u)$ et $\text{Im}(u)$ sont des sous-espaces vectoriels **stables par $v$**.</p>
+            <p>Plus généralement, pour tout polynôme $P \in \mathbb{K}[X]$, $\ker(P(u))$ et $\text{Im}(P(u))$ sont stables par $u$.</p>
+        </div>
+
+        <h2>3. Matrices par blocs en dimension finie</h2>
+
+        <h3>3.1 Écritures et opérations par blocs</h3>
+        <p>Soit $\mathcal{B}$ une base de $E$ adaptée à une décomposition en somme directe $E = F \oplus G$. Toute matrice de $\mathcal{M}_n(\mathbb{K})$ peut être segmentée en blocs d'équations sous la forme :</p>
+        $$A = \begin{pmatrix} P & Q \\ R & S \end{pmatrix}$$
+        <p>Où $P \in \mathcal{M}_{p,q}(\mathbb{K})$, $Q \in \mathcal{M}_{p,n-q}(\mathbb{K})$, $R \in \mathcal{M}_{n-p,q}(\mathbb{K})$, et $S \in \mathcal{M}_{n-p,n-q}(\mathbb{K})$.</p>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Multiplication par blocs</h3>
+            <p>La multiplication de deux matrices partitionnées de manière compatible avec les blocs s'effectue selon les règles usuelles du produit matriciel :</p>
+            $$\begin{pmatrix} A_1 & B_1 \\ C_1 & D_1 \end{pmatrix} \begin{pmatrix} A_2 & B_2 \\ C_2 & D_2 \end{pmatrix} = \begin{pmatrix} A_1A_2 + B_1C_2 & A_1B_2 + B_1D_2 \\ C_1A_2 + D_1C_2 & C_1B_2 + D_1D_2 \end{pmatrix}$$
+        </div>
+
+        <h3>3.2 Déterminant par blocs</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 4. Déterminant triangulaire par blocs</h3>
+            <p>Soit $A \in \mathcal{M}_n(\mathbb{K})$ une matrice triangulaire supérieure par blocs de la forme :</p>
+            $$A = \begin{pmatrix} P & Q \\ 0 & S \end{pmatrix}$$
+            <p>Où $P$ et $S$ sont des matrices carrées de tailles respectives $p$ et $n-p$. Alors :</p>
+            $$\det(A) = \det(P) \times \det(S)$$
+            <p><em>Généralisation :</em> Si $A$ est triangulaire par blocs avec des blocs carrés $A_1, A_2, \dots, A_r$ sur la diagonale, alors $\det(A) = \prod_{k=1}^r \det(A_k)$.</p>
+        </div>
+
+        <h2>4. Traduction matricielle de la stabilité</h2>
+
+        <div class="box theoreme">
+            <h3>Théorème 5. Caractérisation de la stabilité d'un sous-espace</h3>
+            <p>Soit $E$ un espace de dimension finie $n$, $F$ un sous-espace de dimension $p$ ($1 \le p < n$), et $u \in \mathcal{L}(E)$.</p>
+            <p>$F$ est stable par $u$ si et seulement si il existe une base $\mathcal{B}$ de $E$ dans laquelle la matrice de $u$ est de la forme triangulaire supérieure par blocs :</p>
+            $$\text{Mat}_{\mathcal{B}}(u) = \begin{pmatrix} P & Q \\ 0 & S \end{pmatrix}$$
+            <p>Dans ce cas, $P \in \mathcal{M}_p(\mathbb{K})$ est la matrice de l'endomorphisme induit $\tilde{u}_F$ dans la base de $F$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Décomposition en somme directe de sous-espaces stables</h3>
+            <p>Soient $E_1, E_2, \dots, E_r$ des sous-espaces vectoriels de $E$ tels que $E = E_1 \oplus E_2 \oplus \dots \oplus E_r$.</p>
+            <p>Les sous-espaces $E_1, \dots, E_r$ sont **tous stables par $u$** si et seulement si il existe une base adaptée à cette somme directe dans laquelle la matrice de $u$ est **diagonale par blocs** :</p>
+            $$\text{Mat}_{\mathcal{B}}(u) = \begin{pmatrix} A_1 & 0 & \dots & 0 \\ 0 & A_2 & \dots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \dots & A_r \end{pmatrix}$$
+            <p>Où chaque bloc $A_k$ correspond à la matrice de l'endomorphisme induit $\tilde{u}_{E_k}$.</p>
+        </div>
+
+    </main>
+
+</body>
+</html>

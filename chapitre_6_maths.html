@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 6 : Espaces vectoriels normés</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 6 : Espaces vectoriels normés</h1>
+            <p>Cours élève complet : Normes, distances, topologies, suites vectorielles et équivalence de normes</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+        
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> $\mathbb{K}$ désigne soit le corps $\mathbb{R}$ soit le corps $\mathbb{C}$ (et pas n'importe quel sous-corps de $\mathbb{C}$).</p>
+        </div>
+
+        <h2>1. Normes et distances</h2>
+        
+        <h3>1.1 Définitions</h3>
+        <h4>1.1.1 Norme</h4>
+
+        <div class="box definition">
+            <h3>Définition 1. Norme</h3>
+            <p>Soit $E$ un $\mathbb{K}$-espace vectoriel.</p>
+            <p>On appelle norme sur $E$ toute application $N$ définie de $E$ vers $\mathbb{R}_{+}$ vérifiant les trois propriétés suivantes :</p>
+            <ul>
+                <li><strong>i. séparation :</strong> $\forall x \in E, N(x) = 0 \Rightarrow x = 0$</li>
+                <li><strong>ii. homogénéité :</strong> $\forall x \in E, \forall \lambda \in \mathbb{K}, N(\lambda x) = |\lambda| N(x)$ ;</li>
+                <li><strong>iii. inégalité triangulaire :</strong> $\forall (x,y) \in E^2, N(x+y) \le N(x) + N(y)$.</li>
+            </ul>
+            <p>Si $N$ est une norme sur $E$, le couple $(E, N)$ est dit être un espace vectoriel normé.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Variations autour de l'inégalité triangulaire</h3>
+            <p>Soit $(E, \|\cdot\|)$ un espace vectoriel normé, on a alors :</p>
+            <ul>
+                <li><strong>i. I.T. généralisée :</strong> $\forall (x_1, \dots, x_p) \in E^p, \forall (\lambda_1, \dots, \lambda_p) \in \mathbb{K}^p, \|\sum_{k=1}^{p} \lambda_k x_k\| \le \sum_{k=1}^{p} |\lambda_k| \|x_k\|$</li>
+                <li><strong>ii. second côté de l'I.T. :</strong> $\forall (x,y) \in E^2, |\|x\| - \|y\|| \le \|x+y\|$.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 2. Vecteur unitaire</h3>
+            <p>Soit $(E, \|\cdot\|)$ un espace vectoriel normé et soit $x$ un vecteur de $E$, alors :</p>
+            <ul>
+                <li>Si $\|x\| = 1$, le vecteur $x$ est dit unitaire ;</li>
+                <li>Si $x \neq 0$, le vecteur $\frac{1}{\|x\|}x$ est dit vecteur unitaire associé à $x$.</li>
+            </ul>
+        </div>
+
+        <h4>1.1.2 Distance associée à une norme</h4>
+
+        <div class="box definition">
+            <h3>Définition 3. Distance sur un espace vectoriel normé</h3>
+            <p>Soit $(E, \|\cdot\|)$ un espace vectoriel normé, on appelle distance associée à $\|\cdot\|$ l'application $d$ définie sur $E^2$ par :</p>
+            $$\forall (x,y) \in E^2, \quad d(x,y) = \|x-y\|$$
+            <p>Cette application $d$ vérifie les trois propriétés suivantes :</p>
+            <ul>
+                <li><strong>i. séparation :</strong> $\forall (x,y) \in E^2, d(x,y) = 0 \Rightarrow x = y$ ;</li>
+                <li><strong>ii. symétrie :</strong> $\forall (x,y) \in E^2, d(x,y) = d(y,x)$ ;</li>
+                <li><strong>iii. inégalité triangulaire :</strong> $\forall (x,y,z) \in E^3, d(x,z) \le d(x,y) + d(y,z)$.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 4. Distance d'un vecteur à une partie</h3>
+            <p>Soit $(E, \|\cdot\|)$ un espace vectoriel normé, soit $A$ une partie non vide de $E$ et soit $x$ un vecteur de $E$, on appelle distance de $x$ à $A$ la valeur notée $d(x,A)$ définie par :</p>
+            $$d(x,A) = \inf_{y \in A} (d(x,y))$$
+        </div>
+
+        <h3>1.2 Normes de référence</h3>
+        <h4>1.2.1 Normes usuelles sur $\mathbb{K}^n$</h4>
+
+        <div class="box definition">
+            <h3>Définition 5</h3>
+            <p>On définit sur $\mathbb{K}^n$ les normes notées $\|\cdot\|_1$, $\|\cdot\|_2$ et $\|\cdot\|_\infty$ en posant, pour tout $x = (x_1, \dots, x_n) \in \mathbb{K}^n$ :</p>
+            <ul>
+                <li><strong>i.</strong> $\|x\|_1 = |x_1| + \dots + |x_n|$</li>
+                <li><strong>ii.</strong> $\|x\|_2 = \sqrt{|x_1|^2 + \dots + |x_n|^2}$</li>
+                <li><strong>iii.</strong> $\|x\|_\infty = \max(|x_1|, \dots, |x_n|)$.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 6. Normes subordonnées à une base en dimension finie</h3>
+            <p>Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie et soit $\mathcal{B} = (e_1, \dots, e_n)$ une base de $E$. On définit sur $E$ les normes $\|\cdot\|_1$, $\|\cdot\|_2$ et $\|\cdot\|_\infty$ subordonnées à $\mathcal{B}$ en posant, pour tout $x \in E$ tel que $x = \sum_{k=1}^{n} x_k e_k$ :</p>
+            <ul>
+                <li><strong>i.</strong> $\|x\|_1 = |x_1| + \dots + |x_n|$</li>
+                <li><strong>ii.</strong> $\|x\|_2 = \sqrt{|x_1|^2 + \dots + |x_n|^2}$ ;</li>
+                <li><strong>iii.</strong> $\|x\|_\infty = \max(|x_1|, \dots, |x_n|)$.</li>
+            </ul>
+        </div>
+
+        <h4>1.2.2 Normes intégrales usuelles sur $\mathcal{C}([a,b], \mathbb{K})$</h4>
+        <p>On considère deux réels $a$ et $b$ tels que $a < b$.</p>
+
+        <div class="box definition">
+            <h3>Définition 7</h3>
+            <p>On définit sur $E = \mathcal{C}([a,b], \mathbb{K})$ les normes intégrales $\|\cdot\|_1$ et $\|\cdot\|_2$ en posant, pour tout $f \in E$ :</p>
+            <ul>
+                <li><strong>i.</strong> $\|f\|_1 = \int_{a}^{b} |f(t)| \, dt$ ;</li>
+                <li><strong>ii.</strong> $\|f\|_2 = \sqrt{\int_{a}^{b} |f(t)|^2 \, dt}$.</li>
+            </ul>
+        </div>
+
+        <h4>1.2.3 Norme de la convergence uniforme sur $\mathcal{B}(A, \mathbb{K})$</h4>
+        <p>On considère ici un ensemble $A$ et on note $\mathcal{B}(A, \mathbb{K})$ le $\mathbb{K}$-espace vectoriel des fonctions bornées de $A$ dans $\mathbb{K}$.</p>
+
+        <div class="box definition">
+            <h3>Définition 8</h3>
+            <p>On définit sur $\mathcal{B}(A, \mathbb{K})$ la norme de la convergence uniforme notée $\|\cdot\|_\infty$ par :</p>
+            $$\forall f \in \mathcal{B}(A, \mathbb{K}), \quad \|f\|_\infty = \sup_{t \in A} (|f(t)|)$$
+        </div>
+
+        <h2>1.3 Boules et sphères</h2>
+        <h3>1.3.1 Définition</h3>
+        <p>Dans toute cette section, $(E, \|\cdot\|)$ est un $\mathbb{K}$-espace vectoriel normé quelconque.</p>
+
+        <div class="box definition">
+            <h3>Définition 9. Boules et sphères</h3>
+            <p>Soit $a \in E$ et soit $r \in \mathbb{R}_+^*$, on définit alors sur $(E, \|\cdot\|)$ :</p>
+            <ul>
+                <li>La <strong>boule ouverte</strong> de centre $a$ et de rayon $r$ notée $\mathcal{B}_o(a,r)$ par : $\mathcal{B}_o(a,r) = \{x \in E \mid \|x - a\| < r\}$ ;</li>
+                <li>La <strong>boule fermée</strong> de centre $a$ et de rayon $r$ notée $\mathcal{B}_f(a,r)$ par : $\mathcal{B}_f(a,r) = \{x \in E \mid \|x - a\| \le r\}$ ;</li>
+                <li>La <strong>sphère</strong> de centre $a$ et de rayon $r$ notée $\mathcal{S}(a,r)$ par : $\mathcal{S}(a,r) = \{x \in E \mid \|x - a\| = r\}$.</li>
+            </ul>
+        </div>
+
+        <h3>1.3.2 Convexité</h3>
+
+        <div class="box definition">
+            <h3>Définition 10. Segment</h3>
+            <p>Soient deux éléments distincts $x$ et $y$ de $E$, on appelle segment joignant $x$ et $y$ et on note $[x, y]$ l'ensemble des barycentres à coefficients positifs de $x$ et de $y$, i.e. :</p>
+            $$[x,y] = \{\lambda x + (1-\lambda)y \mid \lambda \in [0,1]\}$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 11. Partie convexe d'un espace vectoriel</h3>
+            <p>Une partie $A$ de $E$ est dite convexe si, pour tout couple $(x,y) \in A^2$, le segment $[x, y]$ est inclus dans $A$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Convexité des boules</h3>
+            <p>Toute boule de $E$ est une partie convexe de $E$.</p>
+        </div>
+
+        <h3>1.4 Partie bornée et fonction bornée</h3>
+        <p>Dans toute cette section, $(E, \|\cdot\|)$ est un $\mathbb{K}$-espace vectoriel normé quelconque.</p>
+
+        <div class="box definition">
+            <h3>Définition 12. Partie bornée</h3>
+            <p>Une partie $A$ de $E$ est dite bornée (pour $\|\cdot\|$) s'il existe $r \in \mathbb{R}_+$ tel que : $\forall x \in A, \|x\| \le r$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 13. Fonction bornée</h3>
+            <p>Soit un ensemble $\Omega$, une fonction $f$ de $\Omega$ dans $E$ est dite bornée sur $\Omega$ (pour $\|\cdot\|$) si $f(\Omega)$ est une partie bornée de $E$ (pour $\|\cdot\|$).</p>
+        </div>
+
+        <h3>1.5 Produit d'espaces vectoriels normés</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Norme produit</h3>
+            <p>Soient $(E_1, \|\cdot\|_1), \dots, (E_p, \|\cdot\|_p)$ des $\mathbb{K}$-espaces vectoriels normés et soit l'application $\|\cdot\|$ définie sur $E_1 \times \dots \times E_p$ par :</p>
+            $$\forall X = (x_1, \dots, x_p) \in E_1 \times \dots \times E_p, \quad \|X\| = \max_{1 \le k \le p}(\|x_k\|_k)$$
+            <p>L'application $\|\cdot\|$ est alors une norme sur $E_1 \times \dots \times E_p$ dite norme produit des normes $\|\cdot\|_k$.</p>
+        </div>
+
+        <h2>2. Comparaison de normes sur un même espace</h2>
+        <h3>2.1 Norme dominée par une autre norme (Hors programme)</h3>
+
+        <div class="box definition">
+            <h3>Définition 14. Norme dominée par une autre (H.P.)</h3>
+            <p>Soient $N_1$ et $N_2$ deux normes sur $E$, on dit que $N_1$ est dominée par $N_2$ s'il existe $\lambda \in \mathbb{R}_+^*$ tel que : $\forall x \in E, N_1(x) \le \lambda N_2(x)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4 (H.P.)</h3>
+            <p>Soient $N_1$ et $N_2$ deux normes sur $E telles que $N_1$ soit dominée par $N_2$, alors :</p>
+            <ul>
+                <li><strong>i.</strong> Toute partie de $E$ bornée pour la norme $N_2$ est également bornée pour la norme $N_1$.</li>
+                <li><strong>ii.</strong> Soit $a \in E$, toute boule de centre $a$ pour $N_2$ est incluse dans une boule de centre $a$ pour $N_1$.</li>
+                <li><strong>iii.</strong> Soit $a \in E$, toute boule de centre $a$ pour $N_1$ contient une boule de centre $a$ pour $N_2$.</li>
+            </ul>
+        </div>
+
+        <h3>2.2 Normes équivalentes</h3>
+
+        <div class="box definition">
+            <h3>Définition 15. Normes équivalentes</h3>
+            <p>Deux normes $N_1$ et $N_2$ sur $E$ sont dites équivalentes si chacune est dominée par l'autre, i.e. s'il existe $(\lambda, \mu) \in (\mathbb{R}_+^*)^2$ tel que :</p>
+            $$\forall x \in E, \quad \lambda N_2(x) \le N_1(x) \le \mu N_2(x)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5</h3>
+            <p>Soient $N_1$ et $N_2$ deux normes équivalentes sur $E$.</p>
+            <ul>
+                <li><strong>i.</strong> Une partie de $E$ est bornée pour la norme $N_1$ si, et seulement si, elle est bornée pour la norme $N_2$.</li>
+                <li><strong>ii.</strong> Soit $a \in E$, toute boule de centre $a$ pour l'une des normes contient une boule de centre $a$ pour l'autre norme.</li>
+            </ul>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Équivalence des normes en dimension finie</h3>
+            <p>Dans un espace vectoriel de dimension finie, toutes les normes sont équivalentes.</p>
+        </div>
+
+        <h2>3. Suites à valeurs dans un espace vectoriel normé</h2>
+        <p>Dans toute cette partie 3, $(E, \|\cdot\|)$ est un $\mathbb{K}$-espace vectoriel normé quelconque.</p>
+
+        <h3>3.1 Convergence</h3>
+        <h4>3.1.1 Définition et unicité de la limite</h4>
+
+        <div class="box definition">
+            <h3>Définition 16. Convergence d'une suite vectorielle</h3>
+            <p>Soit $(u_n)_{n \in \mathbb{N}} \in E^{\mathbb{N}}$ et soit $L \in E$, on dit que la suite $(u_n)_{n \in \mathbb{N}}$ converge vers $L$ dans $(E, \|\cdot\|)$ si :</p>
+            $$\forall \epsilon > 0, \quad \exists n_0 \in \mathbb{N} \quad \text{tel que} \quad \forall n \ge n_0, \quad \|u_n - L\| \le \epsilon$$
+            <p>Dans un tel cas on note $\lim_{n \to +\infty}(u_n) = L$ ou $u_n \xrightarrow[n \to +\infty]{} L$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Unicité de la limite</h3>
+            <p>Une suite convergente de $(E, \|\cdot\|)$ admet une unique limite dans $E$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7</h3>
+            <p>Toute suite convergente de $(E, \|\cdot\|)$ est bornée.</p>
+        </div>
+
+        <h4>3.1.2 Combinaison linéaire de suites convergentes</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Linéarité du passage à la limite</h3>
+            <p>Soient $(u_n)_{n \in \mathbb{N}}$ et $(v_n)_{n \in \mathbb{N}}$ deux suites à termes dans $E$ convergeant respectivement dans $(E, \|\cdot\|)$ vers $L$ et vers $L'$.</p>
+            <p>Pour tous scalaires $\lambda$ et $\mu$, la suite $(\lambda u_n + \mu v_n)_{n \in \mathbb{N}}$ converge vers $\lambda L + \mu L'$ dans $(E, \|\cdot\|)$.</p>
+        </div>
+
+        <h4>3.1.3 Suites à valeurs dans un espace produit</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 9</h3>
+            <p>Soient $(E_1, \|\cdot\|_1), \dots, (E_p, \|\cdot\|_p)$ des $\mathbb{K}$-espaces vectoriels normés et soit $\|\cdot\|$ la norme produit des normes $\|\cdot\|_1, \dots, \|\cdot\|_p.</p>
+            <p>Soit $(u_n)_{n \in \mathbb{N}}$ une suite à valeurs dans $E = E_1 \times \dots \times E_p$. On note, pour tout $n \in \mathbb{N}$, $u_n = (u_n^{(1)}, \dots, u_n^{(p)})$.</p>
+            <p>Soit $L = (L_1, \dots, L_p) \in E$, la suite $(u_n)_{n \in \mathbb{N}}$ converge vers $L$ dans $(E, \|\cdot\|)$ si, et seulement si, pour tout $k \in \llbracket 1, p \rrbracket$, la suite $(u_n^{(k)})_{n \in \mathbb{N}}$ converge vers $L_k$ dans $(E_k, \|\cdot\|_k)$.</p>
+        </div>
+
+        <h3>3.2 Suite extraite et valeur d'adhérence</h3>
+
+        <div class="box definition">
+            <h3>Définition 17. Suite extraite</h3>
+            <p>Soit $(u_n)_{n \in \mathbb{N}} \in E^{\mathbb{N}}$, on appelle suite extraite de $(u_n)_{n \in \mathbb{N}}$ toute suite de la forme $(u_{\varphi(n)})_{n \in \mathbb{N}}$ où $\varphi$ est une fonction strictement croissante de $\mathbb{N}$ dans $\mathbb{N}$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Suite extraite d'une suite convergente</h3>
+            <p>Soit $(u_n)_{n \in \mathbb{N}} \in E^{\mathbb{N}}$, si $(u_n)_{n \in \mathbb{N}}$ converge vers $L$ dans $(E, \|\cdot\|)$ alors toute suite extraite de $(u_n)_{n \in \mathbb{N}}$ converge également vers $L$ dans $(E, \|\cdot\|)$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 18. Valeur d'adhérence</h3>
+            <p>On appelle valeur d'adhérence (dans $(E, \|\cdot\|)$) d'une suite $(u_n)_{n \in \mathbb{N}} \in E^{\mathbb{N}}$ toute limite (dans $(E, \|\cdot\|)$) d'une suite extraite de $(u_n)_{n \in \mathbb{N}}$.</p>
+        </div>
+
+        <h3>3.3 Convergences d'une même suite pour des normes distinctes</h3>
+        <h4>3.3.1 Norme dominée par une autre</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 11</h3>
+            <p>Soient $N_1$ et $N_2$ deux normes sur $E$ telles que $N_1$ soit dominée par $N_2$.</p>
+            <p>Toute suite à termes dans $E$ convergente et de limite $L$ pour la norme $N_2$ est également convergente et de limite $L$ pour la norme $N_1$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1</h3>
+            <p>Soient $N_1$ et $N_2$ deux normes sur $E$ telles que $N_1$ soit dominée par $N_2$ et soit une suite $(u_n)_{n \in \mathbb{N}} \in E^{\mathbb{N}}$.</p>
+            <p>Toute valeur d'adhérence de $(u_n)_{n \in \mathbb{N}}$ pour la norme $N_2$ est également valeur d'adhérence pour la norme $N_1$.</p>
+        </div>
+
+        <h4>3.3.2 Normes équivalentes</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Invariance de la convergence pour deux normes équivalentes</h3>
+            <p>Soient $N_1$ et $N_2$ deux normes équivalentes sur $E$.</p>
+            <p>Une suite à termes dans $E$ est convergente et de limite $L$ pour la norme $N_1$ si, et seulement si, elle est convergente et de limite $L$ pour la norme $N_2$.</p>
+        </div>
+
+        <h2>4. Topologie d'un espace vectoriel normé</h2>
+        <p>Dans cette partie 4, $(E, \|\cdot\|)$ est un $\mathbb{K}$-espace vectoriel normé, ses éléments sont appelés des points.</p>
+        <p>Toutes les notions considérées sont dépendantes de la norme $\|\cdot\|$ considérée.</p>
+
+        <h3>4.1 Ouvert et intérieur</h3>
+        <h4>4.1.1 Intérieur et voisinage</h4>
+
+        <div class="box definition">
+            <h3>Définition 19. Point intérieur à une partie</h3>
+            <p>Soit $a \in E$ et soit $A$ une partie de $E$.</p>
+            <p>On dit que $a$ est intérieur à $A$ si $A$ contient une boule de centre $a$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 20. Intérieur d'une partie</h3>
+            <p>On appelle intérieur d'une partie $A$ de $E$ (pour $\|\cdot\|$) et on note $\mathring{A}$ l'ensemble des points de $E$ intérieurs à $A$ (pour $\|\cdot\|$).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 21. Voisinage</h3>
+            <p>Soit $a \in E$ et soit $V$ une partie de $E$.</p>
+            <p>On dit que $V$ est un voisinage de $a$ si $V$ contient une boule de centre $a$ (i.e. si $a$ est intérieur à $V$).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 22. Cas des réels (extension à $+\infty$ et $-\infty$)</h3>
+            <p>Soit $V$ une partie de $\mathbb{R}$, on dit que :</p>
+            <ul>
+                <li>$V$ est un voisinage de $+\infty$ s'il existe $a \in \mathbb{R}$ tel que $]a, +\infty[ \subset V$ ;</li>
+                <li>$V$ est un voisinage de $-\infty$ s'il existe $a \in \mathbb{R}$ tel que $]-\infty, a[ \subset V$.</li>
+            </ul>
+        </div>
+
+        <h4>4.1.2 Ouvert</h4>
+
+        <div class="box definition">
+            <h3>Définition 23. Ouvert</h3>
+            <p>Une partie $\Omega$ de $E$ est dite être un ouvert de $(E, \|\cdot\|)$ si elle est un voisinage de chacun de ses points.</p>
+            <p>(i.e. : $\forall a \in \Omega, \exists r > 0$ tel que $\mathcal{B}_o(a,r) \subset \Omega$).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13</h3>
+            <p>Toute boule ouverte de $(E, \|\cdot\|)$ est un ouvert de $(E, \|\cdot\|)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Union et intersection d'ouverts</h3>
+            <ul>
+                <li>Toute réunion d'ouverts de $(E, \|\cdot\|)$ est un ouvert de $(E, \|\cdot\|)$.</li>
+                <li>Toute intersection finie d'ouverts de $(E, \|\cdot\|)$ est un ouvert de $(E, \|\cdot\|)$.</li>
+            </ul>
+        </div>
+
+        <h4>4.1.3 Intérieur et ouvert</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Intérieur et ouvert</h3>
+            <p>Soit une partie $A$ de $E$ dont on note $\mathring{A}$ l'intérieur (pour $\|\cdot\|$), alors :</p>
+            <ul>
+                <li><strong>i.</strong> $\mathring{A}$ est le plus grand ouvert de $(E, \|\cdot\|)$ inclus dans $A$.</li>
+                <li><strong>ii.</strong> $A$ est un ouvert de $(E, \|\cdot\|)$ si, et seulement si, $A = \mathring{A}$.</li>
+            </ul>
+        </div>
+
+        <h3>4.2 Fermé et adhérence</h3>
+        <h4>4.2.1 Fermé</h4>
+
+        <div class="box definition">
+            <h3>Définition 24. Fermé</h3>
+            <p>Une partie $A$ de $E$ est dite être un fermé de $(E, \|\cdot\|)$ si son complémentaire dans $E$ (i.e. $E \setminus A$) est un ouvert de $(E, \|\cdot\|)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16</h3>
+            <ul>
+                <li>Toute boule fermée de $(E, \|\cdot\|)$ est un fermé de $(E, \|\cdot\|)$.</li>
+                <li>Toute sphère de $(E, \|\cdot\|)$ est un fermé de $(E, \|\cdot\|)$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 17. Réunion et intersection de fermés</h3>
+            <ul>
+                <li>Toute réunion finie de fermés de $(E, \|\cdot\|)$ est un fermé de $(E, \|\cdot\|)$.</li>
+                <li>Toute intersection de fermés de $(E, \|\cdot\|)$ est un fermé de $(E, \|\cdot\|)$.</li>
+            </ul>
+        </div>
+
+        <h4>4.2.2 Adhérence</h4>
+
+        <div class="box definition">
+            <h3>Définition 25. Point adhérent à une partie</h3>
+            <p>Soit $A$ une partie de $E$ et soit $a \in E$, $a$ est dit adhérent à $A$ (pour $\|\cdot\|$) si toute boule de centre $a$ (pour $\|\cdot\|$) est d'intersection non vide avec $A$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 18. Caractérisation séquentielle des points adhérents</h3>
+            <p>Soit $A$ une partie de $E$ et soit $a$ un point de $E$, $a$ est adhérent à $A$ (pour $\|\cdot\|$) si, et seulement si, il existe une suite d'éléments de $A$ qui converge vers $a$ (pour $\|\cdot\|$).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 26. Adhérence d'une partie</h3>
+            <p>Soit $A$ une partie de $E$, on appelle adhérence de $A$ (pour $\|\cdot\|$) et on note $\overline{A}$ l'ensemble des points de $E$ adhérents à $A$ (pour $\|\cdot\|$).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 19. Adhérence et fermé</h3>
+            <p>Soit $A$ une partie de $E$ dont on note $\overline{A}$ l'adhérence (pour $\|\cdot\|$), alors :</p>
+            <ul>
+                <li><strong>i.</strong> $\overline{A}$ est le plus petit fermé de $(E, \|\cdot\|)$ contenant $A$ ;</li>
+                <li><strong>ii.</strong> $A$ est un fermé de $(E, \|\cdot\|)$ si, et seulement si, $A = \overline{A}$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Caractérisation séquentielle des fermés</h3>
+            <p>Une partie $A$ de $E$ est un fermé de $(E, \|\cdot\|)$ si, et seulement si, toute suite convergente (dans $(E, \|\cdot\|)$) d'éléments de $A$ a pour limite un élément de $A$.</p>
+        </div>
+
+        <h4>4.2.3 Quelques règles de manipulation</h4>
+        <p>Les règles suivantes ne sont pas explicitement au programme mais elles sont d'usage très courant ($A$ et $B$ désignent des parties de $E$) :</p>
+        <ul>
+            <li>Si $A \subset B$ alors $\overline{A} \subset \overline{B}$ (croissance du passage à l'adhérence) ;</li>
+            <li>Si $A \subset B$ alors $\mathring{A} \subset \mathring{B}$ (croissance du passage à l'intérieur) ;</li>
+            <li>$E \setminus \overline{A} = \mathring{(E \setminus A)}$ et $E \setminus \mathring{A} = \overline{E \setminus A}$ (passage au complémentaire).</li>
+        </ul>
+
+        <h4>4.2.4 Partie dense de $E$</h4>
+
+        <div class="box definition">
+            <h3>Définition 27. Partie dense</h3>
+            <p>Une partie $A$ de $E$ est dite dense dans $(E, \|\cdot\|)$ si son adhérence (pour $\|\cdot\|$) est égale à $E$.</p>
+        </div>
+
+        <h3>4.3 Frontière</h3>
+
+        <div class="box definition">
+            <h3>Définition 28</h3>
+            <p>Soit $A$ une partie de $E$, on appelle frontière de $A$ (pour $\|\cdot\|$) et on note $\text{Fr}(A)$ l'ensemble :</p>
+            $$\text{Fr}(A) = \overline{A} \setminus \mathring{A}$$
+        </div>
+
+        <h3>4.4 Ouvert relatif, fermé relatif, voisinage relatif</h3>
+
+        <div class="box definition">
+            <h3>Définition 29</h3>
+            <p>Soit $A$ une partie de $E$ et soit $V$ une partie de $A$.</p>
+            <ul>
+                <li>Soit $a \in A$, on dit que $V$ est un <strong>voisinage relatif</strong> de $a$ dans $A$ s'il existe une boule ouverte $\mathcal{B}$ de centre $a$ telle que $\mathcal{B} \cap A \subset V$.</li>
+                <li>On dit que $V$ est un <strong>ouvert relatif</strong> de $A$ si pour tout $a \in V$, $V$ est un voisinage relatif de $a$ dans $A$.</li>
+                <li>On dit que $V$ est un <strong>fermé relatif</strong> de $A$ si $A \setminus V$ est un ouvert relatif de $A$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 20</h3>
+            <p>Soit $A$ une partie de $E$, soit $V$ une partie de $A$ et soit $a \in A$ alors :</p>
+            <ul>
+                <li><strong>i.</strong> $V$ est un voisinage relatif de $a$ dans $A$ si, et seulement si, $V$ est l'intersection de $A$ avec un voisinage de $a$ ;</li>
+                <li><strong>ii.</strong> $V$ est un ouvert relatif de $A$ si, et seulement si, $V$ est l'intersection de $A$ avec un ouvert de $E$ ;</li>
+                <li><strong>iii.</strong> $V$ est un fermé relatif de $A$ si, et seulement si, $V$ est l'intersection de $A$ avec un fermé de $E$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 21. Caractérisation séquentielle des fermés relatifs</h3>
+            <p>Soit $A$ une partie de $E$ et soit $V$ une partie de $A$.</p>
+            <p>$V$ est un fermé relatif de $A$ si, et seulement si, toute suite d'éléments de $V$ qui converge dans $A$ a pour limite un élément de $V$.</p>
+        </div>
+
+        <h3>4.5 Topologies obtenues pour des normes distinctes sur un même espace</h3>
+        <h4>4.5.1 Norme dominée par une autre norme</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 22 (H.P.)</h3>
+            <p>Soient $N_1$ et $N_2$ deux normes sur $E$ telles que $N_1$ soit dominée par $N_2$, alors :</p>
+            <ul>
+                <li><strong>i.</strong> Tout ouvert (resp. fermé) de $(E, N_1)$ est un ouvert (resp. fermé) de $(E, N_2)$ ;</li>
+                <li><strong>ii.</strong> Pour toute partie $A$ de $E$, l'adhérence de $A$ pour $N_2$ est incluse dans l'adhérence de $A$ pour $N_1$ ;</li>
+                <li><strong>iii.</strong> Pour toute partie $A$ de $E$, l'intérieur de $A$ pour $N_1$ est inclus dans l'intérieur de $A$ pour $N_2$.</li>
+            </ul>
+        </div>
+
+        <h4>4.5.2 Normes équivalentes</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 23. Invariance de la topologie de $E$ pour deux normes équivalentes</h3>
+            <p>Soient $N_1$ et $N_2$ deux normes équivalentes sur $E$ et soit $A$ une partie de $E$.</p>
+            <ul>
+                <li><strong>i.</strong> L'adhérence de $A$ pour $N_1$ est égale à l'adhérence de $A$ pour $N_2$ ;</li>
+                <li><strong>ii.</strong> L'intérieur de $A$ pour $N_1$ est égal à l'intérieur de $A$ pour $N_2$ ;</li>
+                <li><strong>iii.</strong> $A$ est un ouvert de $(E, N_1)$ si, et seulement si, $A$ est un ouvert de $(E, N_2)$ ;</li>
+                <li><strong>iv.</strong> $A$ est un fermé de $(E, N_1)$ si, et seulement si, $A$ est un fermé de $(E, N_2)$.</li>
+            </ul>
+        </div>
+    </main>
+
+</body>
+</html>

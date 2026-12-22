@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 9 : Suites et séries de fonctions</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 9 : Suites et séries de fonctions</h1>
+            <p>Cours élève complet : Convergence simple, uniforme, normale, théorèmes de régularité, intégration et approximations</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+        
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> $\mathbb{K}$ désigne le corps $\mathbb{R}$ ou le corps $\mathbb{C}$.</p>
+            <p>Sans autre précision, $E$ et $F$ désignent des $\mathbb{K}$-espaces vectoriels normés de dimension finie sur chacun desquels la norme est notée $\|\cdot\|$.</p>
+            <p>$I$ désigne un intervalle quelconque de $\mathbb{R}$.</p>
+            <p>Pour une partie $A$ de $E$, l'ensemble $\mathcal{B}(A,F)$ des fonctions bornées de $A$ dans $F$ est muni de la norme de la convergence uniforme associée à $\|\cdot\|$ et notée $\|\cdot\|_{\infty}$, i.e. pour tout $f\in\mathcal{B}(A,F)$, $\|f\|_{\infty}=\sup_{t\in A}(\|f(t)\|)$.</p>
+        </div>
+
+        <h2>1. Suites de fonctions</h2>
+        <h3>1.1 Définition et modes de convergence</h3>
+        <h4>1.1.1 Définition</h4>
+
+        <div class="box definition">
+            <h3>Définition 1. Suite de fonctions</h3>
+            <p>Soit une partie $A$ de $E$, on appelle suite de fonctions définies de $A$ dans $F$ toute suite $(f_{n})_{n\in\mathbb{N}}$ où, pour tout $n\in\mathbb{N}$, $f_n$ est une fonction définie sur $A$ et à valeurs dans $F$.</p>
+        </div>
+
+        <h4>1.1.2 Convergence simple d'une suite de fonctions</h4>
+
+        <div class="box definition">
+            <h3>Définition 2. Convergence simple</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$.</p>
+            <p>On dit que cette suite converge simplement sur $A$ si, pour tout $x$ dans $A$, la suite $(f_{n}(x))_{n\in\mathbb{N}}$ converge ;</p>
+            <p>si $(f_{n})_{n\in\mathbb{N}}$ converge simplement sur $A$, on peut définir sur $A$ la fonction $f:x\mapsto \lim_{n\rightarrow\infty}(f_{n}(x))$, cette fonction $f$ est dite limite de la suite $(f_{n})_{n\in\mathbb{N}}$ pour la convergence simple.</p>
+        </div>
+
+        <h4>1.1.3 Convergence uniforme d'une suite de fonctions</h4>
+
+        <div class="box definition">
+            <h3>Définition 3. Convergence uniforme vers une fonction donnée</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$ et soit une fonction $f$ définie de $A$ dans $F$.</p>
+            <p>On dit que la suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers $f$ sur $A$ si la suite $(f_{n}-f)_{n\in\mathbb{N}}$ converge vers $0$ pour la norme de la convergence uniforme sur $\mathcal{B}(A,F)$ i.e. s'il existe un rang $n_0$ à partir duquel les fonctions $f_{n}-f$ sont bornées et si $\lim_{n\rightarrow+\infty}(\|f_{n}-f\|_{\infty})=0$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Traduction à l'aide de quantificateurs</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$ et soit une fonction $f$ définie de $A$ dans $F$.</p>
+            <p>La suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers $f$ sur $A$ si, et seulement si :</p>
+            $$\forall\epsilon>0, \quad \exists n_{0}\in\mathbb{N} \quad \text{tel que} \quad \forall n\ge n_{0}, \quad \forall x\in A, \quad \|f_{n}(x)-f(x)\|\le\epsilon$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 4. Convergence uniforme</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$.</p>
+            <p>On dit que $(f_{n})_{n\in\mathbb{N}}$ converge uniformément sur $A$ s'il existe une fonction $f$ telle que $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers $f$ sur $A$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Lien entre les modes de convergence</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$, si $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers une fonction $f$ sur $A$ alors $(f_{n})_{n\in\mathbb{N}}$ converge simplement sur $A$ vers cette même fonction $f$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Linéarité de la limite uniforme</h3>
+            <p>Soient $(f_{n})_{n\in\mathbb{N}}$ et $(g_{n})_{n\in\mathbb{N}}$ deux suites de fonctions définies de $A\subset E$ dans $F$. Si ces suites convergent uniformément vers $f$ et $g$ sur $A$ alors, pour tout $(\lambda,\mu)\in\mathbb{K}^{2}$ la suite $(\lambda f_{n}+\mu g_{n})_{n\in\mathbb{N}}$ converge uniformément vers la fonction $\lambda f+\mu g$ sur $A$.</p>
+        </div>
+
+        <h3>1.2 Propriétés de la limite d'une suite de fonctions</h3>
+        <h4>1.2.1 Continuité</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Continuité ponctuelle de la limite d'une suite de fonctions</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$ et soit $a\in A$.</p>
+            <p>On suppose que les deux conditions suivantes sont vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> la suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers une fonction $f$ sur un voisinage de $a$ ;</li>
+                <li><strong>ii.</strong> pour tout $n\in\mathbb{N}$, la fonction $f_{n}$ est continue en $a$.</li>
+            </ul>
+            <p>La fonction $f$ est alors continue en $a$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Utilisation de la convergence uniforme au voisinage d'un point</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$ telle que les trois conditions suivantes soient vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> la suite $(f_{n})_{n\in\mathbb{N}}$ converge simplement vers une fonction $f$ sur $A$ ;</li>
+                <li><strong>ii.</strong> pour tout $a\in A$ la suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers $f$ sur un voisinage de $a$ ;</li>
+                <li><strong>iii.</strong> pour tout $n\in\mathbb{N}$, la fonction $f_{n}$ est continue sur $A$.</li>
+            </ul>
+            <p>La fonction $f$ est alors continue sur $A$.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Continuité de la limite uniforme d'une suite de fonctions continues</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F telle que les deux conditions suivantes soient vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> la suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers une fonction $f$ sur $A$ ;</li>
+                <li><strong>ii.</strong> pour tout $n\in\mathbb{N}$ la fonction $f_{n}$ est continue sur $A$.</li>
+            </ul>
+            <p>La fonction $f$ est alors continue sur $A$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Énoncé pratique dans le cas réel</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies sur un intervalle réel $I$ et à valeurs dans $F$ telle que les deux conditions suivantes soient vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> la suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers une fonction $f$ sur tout segment inclus dans $I$ ;</li>
+                <li><strong>ii.</strong> pour tout $n\in\mathbb{N}$ la fonction $f_{n}$ est continue sur $I$.</li>
+            </ul>
+            <p>La fonction $f$ est alors continue sur $I$.</p>
+        </div>
+
+        <h4>1.2.2 Passage à la limite</h4>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Théorème de la double limite</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$ et soit $a\in\overline{A}\backslash A$.</p>
+            <p>On suppose que les deux conditions suivantes sont vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> la suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers une fonction $f$ sur $A$ ;</li>
+                <li><strong>ii.</strong> pour tout $n\in\mathbb{N}$ la fonction $f_{n}$ admet une limite $L_{n}\in F$ en $a$.</li>
+            </ul>
+            <p>La suite $(L_{n})_{n\in\mathbb{N}}$ converge alors vers une limite $L$ et on a $\lim_{x\rightarrow a}(f(x))=L$.</p>
+        </div>
+
+        <h3>1.3 Intégration et dérivation pour des fonctions de la variable réelle</h3>
+        <h4>1.3.1 Intégrale sur un segment d'une limite uniforme</h4>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Primitivation de la limite uniforme d'une suite de fonctions</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions continues de $I$ dans $F$ qui converge uniformément vers une fonction $f$ sur tout segment inclus dans $I$, et soit $a\in I$.</p>
+            <p>Posons, pour tout $x\in I$, $H(x)=\int_{a}^{x}f(t)dt$ et, pour tout $n\in\mathbb{N}$, $H_{n}(x)=\int_{a}^{x}f_{n}(t)dt$.</p>
+            <p>La suite $(H_{n})_{n\in\mathbb{N}}$ converge alors uniformément vers $H$ sur tout segment inclus dans $I$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Interversion limite et $\int_{a}^{b}$ (sur un segment $[a, b]$)</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions continues de $[a,b]\subset\mathbb{R}$ dans $F$ telle que cette suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers une fonction $f$ sur $[a, b]$.</p>
+            <p>On a alors :</p>
+            $$\lim_{n\rightarrow+\infty}\left(\int_{a}^{b}f_{n}(t)dt\right)=\int_{a}^{b}f(t)dt$$
+        </div>
+
+        <h4>1.3.2 Dérivation d'une limite</h4>
+
+        <div class="box theoreme">
+            <h3>Théorème 4. Dérivation de la limite d'une suite de fonctions</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions de $I$ dans $F$ telle que les trois conditions suivantes soient vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $n\in\mathbb{N}$, la fonction $f_{n}$ est de classe $\mathcal{C}^{1}$ sur $I$ ;</li>
+                <li><strong>ii.</strong> la suite $(f_{n})_{n\in\mathbb{N}}$ converge simplement vers une fonction $f$ sur $I$ ;</li>
+                <li><strong>iii.</strong> la suite $(f_{n}^{\prime})_{n\in\mathbb{N}}$ converge uniformément vers une fonction $\varphi$ sur tout segment inclus dans $I$.</li>
+            </ul>
+            <p>On en déduit alors les points suivants :</p>
+            <ul>
+                <li>la fonction $f$ est de classe $\mathcal{C}^{1}$ sur $I$ et $f^{\prime}=\varphi$ ;</li>
+                <li>la suite $(f_{n})_{n\in\mathbb{N}}$ converge uniformément vers $f$ sur tout segment inclus dans $I$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 4. Dérivation itérée de la limite d'une suite de fonctions</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions de $I$ dans $F$ telle que les trois conditions suivantes soient vérifiées (où $p\in\mathbb{N}^{*}$) :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $n\in\mathbb{N}$ la fonction $f_{n}$ est de classe $\mathcal{C}^p$ sur $I$ ;</li>
+                <li><strong>ii.</strong> pour tout $k\in\llbracket0,p-1\rrbracket$ la suite $(f_{n}^{(k)})_{n\in\mathbb{N}}$ converge simplement sur $I$ ;</li>
+                <li><strong>iii.</strong> la suite $(f_{n}^{(p)})_{n\in\mathbb{N}}$ converge uniformément sur tout segment inclus dans $I$.</li>
+            </ul>
+            <p>La limite simple $f$ de la suite $(f_{n})_{n\in\mathbb{N}}$ est alors de classe $\mathcal{C}^p$ sur $I$ et :</p>
+            $$\forall k\in\llbracket1,p\rrbracket, \quad \forall x\in I, \quad \lim_{n\rightarrow+\infty}(f_{n}^{(k)}(x))=f^{(k)}(x)$$
+        </div>
+
+        <h3>1.4 Intégrale généralisée d'une suite de fonctions scalaires</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 5. Théorème de convergence dominée : Interversion limite et $\int_{I}$</h3>
+            <p>Soit $(f_{n})_{n\in\mathbb{N}}$ une suite de fonctions continues par morceaux de $I$ dans $\mathbb{K}$ telle que les trois conditions suivantes soient vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> la suite $(f_{n})_{n\in\mathbb{N}}$ converge simplement vers une fonction $f$ sur $I$ ;</li>
+                <li><strong>ii.</strong> la fonction $f$ est continue par morceaux sur $I$ ;</li>
+                <li><strong>iii.</strong> il existe une fonction réelle $\varphi$ continue par morceaux et intégrable sur $I$ telle que : $\forall n\in\mathbb{N}, \forall t\in I, \|f_n(t)\|\le\varphi(t)$.</li>
+            </ul>
+            <p>Les fonctions $f_{n}$ et la fonction $f$ sont alors intégrables sur $I$ et $\lim_{n\rightarrow+\infty}(\int_{I}f_{n}(t)dt)=\int_{I}f(t)dt$.</p>
+        </div>
+
+        <h2>2. Séries de fonctions</h2>
+        <h3>2.1 Notations et modes de convergence</h3>
+        <h4>2.1.1 Une série de fonctions est une suite de fonctions</h4>
+        <p>Pour $(u_{n})_{n\in\mathbb{N}}$ une suite de fonctions définies de $A\subset E$ dans $F$, on peut définir la série de fonctions $\sum u_n$ qui est la suite des sommes partielles $\left(\sum_{k=0}^{n}u_{k}\right)_{n\in\mathbb{N}}$.</p>
+        <p>Une série de fonctions étant une suite de fonctions, tous les résultats de la partie 1 vont être applicables à une série de fonctions, à commencer par les notions de convergence simple et uniforme.</p>
+        <p>On dispose de plus d'une notation usuelle de la limite d'une série que l'on va naturellement étendre aux séries de fonctions : si la série $\sum u_{n}$ converge simplement sur $A$, sa limite (simple) est notée $\sum_{k=0}^{+\infty}u_{k}$.</p>
+        <p>Pour une telle série $\sum u_{n}$ simplement convergente sur $A$ on définit alors :</p>
+        $$\forall n\in\mathbb{N}, \quad R_{n}=\sum_{k=0}^{+\infty}u_{k}-\sum_{k=0}^{n}u_{k}=\sum_{k=n+1}^{+\infty}u_{k}$$
+        <p>Enfin, pour une série de fonctions simplement convergente sur $A$, il est fondamental de comprendre que : étudier la convergence uniforme sur $A$ de la série $\sum u_{n}$ revient à étudier si la suite $(R_{n})_{n\in\mathbb{N}}$ est bornée sur $A$ (au moins à partir d'un certain rang) et si $\lim_{n\rightarrow+\infty}(\|R_{n}\|_{\infty})=0$.</p>
+
+        <h4>2.1.2 Convergence normale</h4>
+
+        <div class="box definition">
+            <h3>Définition 5. Convergence normale</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions définies de $A$ dans $F$, cette série est dite normalement convergente sur $A$ si les deux conditions suivantes sont vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> à partir d'un certain rang, les fonctions $u_{n}$ sont toutes bornées sur $A$ ;</li>
+                <li><strong>ii.</strong> la série $\sum\|u_{n}\|_{\infty}$ est convergente.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Lien aux autres formes de convergence</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions définies de $A$ dans $F$ et normalement convergente sur $A$ alors :</p>
+            <ul>
+                <li>cette série $\sum u_{n}$ est uniformément convergente sur $A$ ;</li>
+                <li>pour tout $x\in $A$, la série $\sum u_{n}(x)$ est absolument convergente.</li>
+            </ul>
+        </div>
+
+        <h3>2.2 Propriétés de la somme d'une série de fonctions</h3>
+        <p>Une série de fonctions $\sum u_{n}$ de $A$ dans $F$ est une suite de fonctions (la suite $\left(\sum_{k=0}^{n}u_{k}\right)_{n\in\mathbb{N}}$) dont la limite simple (si elle existe) est notée $\sum_{k=0}^{+\infty}u_{k}$.</p>
+        <p>Tous les résultats des 1.2 et 1.3 sont donc applicables à la somme d'une série de fonctions.</p>
+        <p>On notera de plus que les hypothèses demandant une convergence uniforme sont notamment satisfaites pour une convergence normale, laquelle est souvent plus facile à démontrer.</p>
+        
+        <h4>2.2.1 Adaptation des résultats sur les séries de fonctions</h4>
+
+        <div class="box theoreme">
+            <h3>Théorème 6. Continuité de la somme d'une série de fonctions</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions définies de $A\subset E$ dans $F$ telle que les deux conditions suivantes sont vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> la série $\sum u_{n}$ converge uniformément sur $A$ ;</li>
+                <li><strong>ii.</strong> pour tout $n\in\mathbb{N}$ la fonction $u_{n}$ est continue sur $A$.</li>
+            </ul>
+            <p>La fonction $\sum_{n=0}^{+\infty}u_{n}$ est alors définie et continue sur $A$.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 7. Interversion limite et $\sum_{n=0}^{+\infty}$</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions définies de $A\subset E$ dans $F$ et soit $a\in\overline{A}\backslash A$.</p>
+            <p>On suppose que les deux conditions suivantes sont vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> la série $\sum u_{n}$ converge uniformément vers une fonction $f$ sur $A$ ;</li>
+                <li><strong>ii.</strong> pour tout $n\in\mathbb{N}$ la fonction $u_{n}$ admet une limite $L_{n}\in F$ en $a$.</li>
+            </ul>
+            <p>La série $\sum L_{n}$ est alors convergente et on a $\lim_{x\rightarrow a}\left(\sum_{n=0}^{+\infty}u_{n}\right)=\sum_{n=0}^{+\infty}L_{n}$.</p>
+        </div>
+
+        <p>Les résultats suivants concernent uniquement les fonctions de la variable réelle :</p>
+
+        <div class="box theoreme">
+            <h3>Théorème 8. Primitivation de la somme d'une série de fonctions</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions continues de $I$ dans $F$ qui converge uniformément sur tout segment inclus dans $I$, et soit $a\in I$.</p>
+            <p>Posons, pour tout $x\in I$, $H(x)=\int_{a}^{x}\sum_{n=0}^{+\infty}u_{n}(t)dt$ et, pour tout $n\in\mathbb{N}$, $H_n(x)=\int_{a}^{x}u_n(t)dt$.</p>
+            <p>La série $\sum H_{n}$ converge alors uniformément vers $H$ sur tout segment inclus dans $I$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 5. Interversion $\sum_{n=0}^{+\infty}$ et $\int_{a}^{b}$ (sur un segment $[a, b]$)</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions continues de $[a,b]\subset\mathbb{R}$ dans $F$ qui converge uniformément sur $[a, b]$.</p>
+            <p>On a alors :</p>
+            $$\int_{a}^{b}\sum_{n=0}^{+\infty}u_{n}(t)dt=\sum_{n=0}^{+\infty}\int_{a}^{b}u_{n}(t)dt$$
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 9. Dérivation de la somme d'une série de fonctions</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions de $I$ dans $F$ telle que les trois conditions suivantes soient vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $n\in\mathbb{N}$, la fonction $u_{n}$ est de classe $\mathcal{C}^{1}$ sur $I$ ;</li>
+                <li><strong>ii.</strong> la série $\sum u_{n}$ converge simplement sur $I$ ;</li>
+                <li><strong>iii.</strong> la série $\sum u_{n}^{\prime}$ converge uniformément sur tout segment inclus dans $I$.</li>
+            </ul>
+            <p>On en déduit alors les points suivants :</p>
+            <ul>
+                <li>la fonction $\sum_{n=0}^{+\infty}u_{n}$ est de classe $\mathcal{C}^{1}$ sur $I$ et $\left(\sum_{n=0}^{+\infty}u_{n}\right)^{\prime}=\sum_{n=0}^{+\infty}u_{n}^{\prime}$ ;</li>
+                <li>la série $\sum u_{n}$ converge uniformément sur tout segment inclus dans $I$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 6. Dérivation itérée de la somme d'une série de fonctions</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions de $I$ dans $F$ telle que les trois conditions suivantes soient vérifiées (où $p\in\mathbb{N}^{*}$) :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $n\in\mathbb{N}$, la fonction $u_{n}$ est de classe $\mathcal{C}^{p}$ sur $I$ ;</li>
+                <li><strong>ii.</strong> pour tout $k\in\llbracket0,p-1\rrbracket$, la série $\sum u_{n}^{(k)}$ converge simplement sur $I$ ;</li>
+                <li><strong>iii.</strong> la série $\sum u_{n}^{(p)}$ converge uniformément sur tout segment inclus dans $I$.</li>
+            </ul>
+            <p>La fonction $\sum_{n=0}^{+\infty}u_{n}$ est alors de classe $\mathcal{C}^p$ sur $I$ et, pour tout $k\in\llbracket0,p\rrbracket$ on a $\left(\sum_{n=0}^{+\infty}u_{n}\right)^{(k)}=\sum_{n=0}^{+\infty}u_{n}^{(k)}$.</p>
+        </div>
+
+        <h4>2.2.2 Intégrale généralisée de la somme d'une série de fonctions</h4>
+        <p>Pour intégrer sur un intervalle quelconque $I$ la somme d'une série de fonctions $\sum u_{n}$, il est envisageable d'appliquer le théorème de convergence dominée à cette série (i.e. à la suite des sommes partielles), la difficulté consiste alors à dominer les sommes partielles de cette série, i.e. déterminer une fonction $\varphi$ continue par morceaux et intégrable sur $I$ telle que : $\forall n\in\mathbb{N},\forall t\in I,\|\sum_{k=0}^{n}u_{k}(t)\|\le\varphi(t)$.</p>
+        <p>Pour éviter d'avoir à faire cette domination qui est souvent difficile, il existe un théorème spécifique aux séries de fonctions :</p>
+
+        <div class="box theoreme">
+            <h3>Théorème 10. Théorème d'intégration terme à terme</h3>
+            <p>Soit $\sum u_{n}$ une série de fonctions de $I$ dans $\mathbb{K}$ telle que les trois conditions suivantes soient vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $n\in\mathbb{N}$ la fonction $u_{n}$ est continue par morceaux et intégrable sur $I$ ;</li>
+                <li><strong>ii.</strong> la série $\sum u_{n}$ converge simplement sur $I$ et la fonction $\sum_{n=0}^{+\infty}u_{n}$ est continue par morceaux sur $I$ ;</li>
+                <li><strong>iii.</strong> la série $\sum\int_{I}|u_{n}(t)|dt$ converge.</li>
+            </ul>
+            <p>La fonction $\sum_{n=0}^{+\infty}u_{n}$ est alors intégrable sur $I$ et on a :</p>
+            $$\int_{I}\left(\sum_{n=0}^{+\infty}u_{n}(t)\right)dt=\sum_{n=0}^{+\infty}\left(\int_{I}u_{n}(t)dt\right)$$
+        </div>
+
+        <h2>3. Approximations uniformes</h2>
+        <p>Dans cette section, $[a, b]$ est un segment de $\mathbb{R}$.</p>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Approximation uniforme par des fonctions en escalier</h3>
+            <p>Toute fonction $f$ continue par morceaux de $[a, b]$ dans $F$ est la limite uniforme d'une suite de fonctions en escalier sur $[a, b]$.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 11. Théorème de Weierstrass</h3>
+            <p>Toute fonction $f$ continue de $[a, b]$ dans $\mathbb{K}$ est la limite uniforme d'une suite de fonctions polynomiales sur $[a, b]$.</p>
+        </div>
+    </main>
+
+</body>
+</html>

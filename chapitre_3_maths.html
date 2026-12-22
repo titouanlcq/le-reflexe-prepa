@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths - Chapitre 3 : Réduction des endomorphismes</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 3 : Réduction des endomorphismes</h1>
+            <p>Cours complet : Éléments propres, diagonalisation, trigonalisation et applications</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: 600;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> \(\mathbb{K}\) désigne un sous-corps de \(\mathbb{C}\) (le plus souvent \(\mathbb{R}\) ou \(\mathbb{C}\)). Sans autre précision, \(E\), \(F\) et \(G\) désignent des \(\mathbb{K}\)–espaces vectoriels et \(n, p, q\) désignent des entiers non nuls.</p>
+        </div>
+
+        <h2>1. Éléments propres d'un endomorphisme ou d'une matrice carrée</h2>
+
+        <h3>1.1 Valeurs propres et vecteurs propres d'un endomorphisme</h3>
+
+        <div class="box definition">
+            <h3>Définition 1. Valeur propre et vecteur propre d'un endomorphisme</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) et soit \(\lambda \in \mathbb{K}\). On dit que \(\lambda\) est une valeur propre de \(u\) s'il existe un vecteur \(x\) de \(E\) non nul tel que \(u(x) = \lambda x\) ;</p>
+            <p>un tel vecteur \(x\) est alors dit vecteur propre de \(u\) relatif à la valeur propre \(\lambda\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Vecteurs propres et droites stables</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) et soit \(x \in E \setminus \{0\}\), \(x\) est un vecteur propre de \(u\) si, et seulement si, la droite engendrée par \(x\) (i.e. \(\text{Vect}(x)\)) est stable par \(u\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Caractérisation des valeurs propres</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) et soit \(\lambda \in \mathbb{K}\), il y a alors équivalence entre les trois propriétés suivantes :</p>
+            <ol>
+                <li>\(\lambda\) est valeur propre de \(u\) ;</li>
+                <li>\(u - \lambda \text{Id}_E\) n'est pas injectif ;</li>
+                <li>\(\ker(u - \lambda \text{Id}_E) \neq \{0\}\).</li>
+            </ol>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 2. Spectre d'un endomorphisme</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\). L'ensemble des valeurs propres de \(u\) est appelé spectre de \(u\) et est noté \(\text{Sp}(u)\).</p>
+        </div>
+
+        <h4>1.1.2 Sous-espaces propres d'un endomorphisme</h4>
+
+        <div class="box definition">
+            <h3>Définition 3. Sous-espaces propres d'un endomorphisme</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) et soit \(\lambda\) une valeur propre de \(u\), l'ensemble \(\ker(u - \lambda \text{Id}_E)\) est appelé sous-espace propre de \(u\) relatif à \(\lambda\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Indépendance linéaire des vecteurs propres</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\), alors :</p>
+            <ol type="i">
+                <li>toute famille de vecteurs propres relatifs à des valeurs propres distinctes est libre ;</li>
+                <li>les sous-espaces propres de \(u\) sont en somme directe.</li>
+            </ol>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Commutation et stabilité</h3>
+            <p>Soient \(u\) et \(v\) dans \(\mathcal{L}(E)\) tels que \(u \circ v = v \circ u\), les sous-espaces propres de \(u\) sont alors stables par \(v\).</p>
+        </div>
+
+        <h3>1.2 Cas de la dimension finie</h3>
+
+        <h4>1.2.1 Éléments propres d'une matrice carrée</h4>
+
+        <div class="box definition">
+            <h3>Définition 4. Éléments propres d'une matrice carrée</h3>
+            <p>Soit \(A \in \mathcal{M}_n(\mathbb{K})\), alors :</p>
+            <ul>
+                <li>soit \(\lambda \in \mathbb{K}\), on dit que \(\lambda\) est valeur propre de \(A\) s'il existe une matrice colonne \(X \in \mathcal{M}_{n,1}(\mathbb{K})\) non nulle telle que \(AX = \lambda X\) ;</li>
+                <li>une telle matrice \(X\) est dite vecteur propre de \(A\) relatif à la valeur propre \(\lambda\) ;</li>
+                <li>pour \(\lambda\) valeur propre de \(A\), l'ensemble \(\ker(A - \lambda I_n)\) est appelé sous-espace propre de \(A\) relatif à \(\lambda\) ;</li>
+                <li>l'ensemble des valeurs propres de \(A\) est appelé son spectre et est noté \(\text{Sp}(A)\).</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Lien entre les éléments propres d'une matrice carrée et d'un endomorphisme</h3>
+            <p>Soit \(E\) de dimension \(n\) muni d'une base \(\mathcal{B}\), soit \(u \in \mathcal{L}(E)\) et soit \(A = \text{mat}_{\mathcal{B}}(u)\) alors :</p>
+            <ol type="i">
+                <li>soit \(\lambda \in \mathbb{K}\), \(\lambda\) est valeur propre de \(u\) si, et seulement si, \(\lambda\) est valeur propre de \(A\) ;</li>
+                <li>soient \(x \in E\) et \(X = \text{mat}_{\mathcal{B}}(x)\), \(x\) est vecteur propre de \(u\) si, et seulement si, \(X\) est vecteur propre de \(A\) (et c'est alors relativement à la même valeur propre).</li>
+            </ol>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Matrices semblables</h3>
+            <p>Deux matrices semblables ont le même spectre et des sous-espaces propres de même dimension.</p>
+        </div>
+
+        <h4>1.2.2 Cas des matrices à coefficients dans un sous-corps</h4>
+        <p>On suppose que \(\mathbb{K}\) est un sous-corps de \(\mathbb{K}'\) et on considère \(A \in \mathcal{M}_n(\mathbb{K})\).</p>
+        <p>Par définition le spectre de \(A\), en tant que matrice de \(\mathcal{M}_n(\mathbb{K})\) est :</p>
+        <div style="text-align: center; margin: 15px 0;">
+            \(\text{Sp}_{\mathbb{K}}(A) = \{ \lambda \in \mathbb{K} \mid \exists X \in \mathcal{M}_{n,1}(\mathbb{K}) \setminus \{0\}, AX = \lambda X \}\)
+        </div>
+        <p>Puisque \(\mathbb{K} \subset \mathbb{K}'\) on peut aussi considérer \(A\) comme une matrice de \(\mathcal{M}_n(\mathbb{K}')\) de spectre \(\text{Sp}_{\mathbb{K}'}(A) = \{ \lambda \in \mathbb{K}' \mid \exists X \in \mathcal{M}_{n,1}(\mathbb{K}') \setminus \{0\}, AX = \lambda X \}\).</p>
+        <p>On a alors \(\text{Sp}_{\mathbb{K}}(A) \subset \text{Sp}_{\mathbb{K}'}(A)\) mais il n'y a pas toujours égalité.</p>
+
+        <h3>1.3 Polynôme caractéristique</h3>
+        <p>Dans tout ce 1.3, \(E\) est supposé de dimension finie égale à \(n\).</p>
+
+        <h4>1.3.1 Définition</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Caractérisation des valeurs propres en dimension finie</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) et soit \(\lambda \in \mathbb{K}\), alors : \(\lambda\) est valeur propre de \(u\) si, et seulement si, \(\det(u - \lambda \text{Id}_E) = 0\).</p>
+            <p>Soit \(A \in \mathcal{M}_n(\mathbb{K})\) et soit \(\lambda \in \mathbb{K}\), alors : \(\lambda\) est valeur propre de \(A\) si, et seulement si, \(\det(A - \lambda I_n) = 0\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 5. Polynôme caractéristique</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\), le polynôme \(\chi_u\) de \(\mathbb{K}[X]\) tel que \(\forall x \in \mathbb{K}, \chi_u(x) = \det(x\text{Id}_E - u)\) est appelé polynôme caractéristique de \(u\), ses racines sont exactement les valeurs propres de \(u\).</p>
+            <p>Soit \(A \in \mathcal{M}_n(\mathbb{K})\), le polynôme \(\chi_A\) de \(\mathbb{K}[X]\) tel que \(\forall x \in \mathbb{K}, \chi_A(x) = \det(xI_n - A)\) est appelé polynôme caractéristique de \(A\), ses racines sont exactement les valeurs propres de \(A\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Polynôme caractéristique d'une matrice triangulaire</h3>
+            <p>Le polynôme caractéristique d'une matrice triangulaire \(T \in \mathcal{M}_n(\mathbb{K})\) est \(\chi_T = \prod_{j=1}^n (X - t_{jj})\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Degré et coefficients « extrêmes » du polynôme caractéristique</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) et soit \(\chi_u\) son polynôme caractéristique alors : \(\chi_u\) est de degré \(n\), unitaire et son coefficient constant est \((-1)^n \det(u)\).</p>
+        </div>
+
+        <h4>1.3.2 Ordre de multiplicité d'une valeur propre</h4>
+
+        <div class="box definition">
+            <h3>Définition 6. Multiplicité d'une valeur propre</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) et soit \(\chi_u\) son polynôme caractéristique. On appelle ordre de multiplicité d'une valeur propre \(\lambda\) de \(u\) son ordre de multiplicité en tant que racine de \(\chi_u\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Multiplicité et dimension du sous-espace propre</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\), l'ordre de multiplicité de toute valeur propre \(\lambda\) de \(u\) est supérieur ou égal à la dimension du sous-espace propre de \(u\) associé à cette valeur propre \(\lambda\).</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Sous-espace propre associé à une valeur propre simple</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) et soit \(\lambda\) une valeur propre simple de \(u\), le sous-espace propre de \(u\) associé à \(\lambda\) est de dimension 1.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Éléments propres d'un endomorphisme induit</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\), soit \(F\) un sous-espace vectoriel de \(E\) stable par \(u\) et soit \(\tilde{u}_F\) l'endomorphisme de \(F\) induit par \(u\) alors :</p>
+            <ul>
+                <li>le polynôme caractéristique de \(\tilde{u}_F\) divise celui de \(u\) ;</li>
+                <li>toute valeur propre \(\lambda\) de \(\tilde{u}_F\) est valeur propre de \(u\), l'ordre de \(\lambda\) en tant que valeur propre de \(\tilde{u}_F\) est inférieur à son ordre en tant que valeur propre de \(u\) et le sous-espace propre de \(\tilde{u}_F\) associé à \(\lambda\) est inclus dans le sous-espace propre de \(u\) associé à \(\lambda\).</li>
+            </ul>
+        </div>
+
+        <h2>2. Diagonalisation d'un endomorphisme d'un espace de dimension finie</h2>
+        <p>Dans toute cette partie 2, \(E\) est supposé de dimension finie égale à \(n\).</p>
+
+        <h3>2.1 Notion de diagonalisabilité d'un endomorphisme</h3>
+
+        <div class="box definition">
+            <h3>Définition 7. Endomorphisme diagonalisable</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\), \(u\) est dit diagonalisable s'il existe une base \(\mathcal{B}\) de \(E\) telle que la matrice de \(u\) dans \(\mathcal{B}\) soit diagonale.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Caractérisation par les bases de vecteurs propres</h3>
+            <p>Un endomorphisme \(u \in \mathcal{L}(E)\) est diagonalisable si, et seulement si, il existe une base de \(E\) formée de vecteurs propres de \(u\) (et dans une telle base, la matrice de \(u\) est diagonale).</p>
+            <p>Si \(u \in \mathcal{L}(E)\) est diagonalisable, toute matrice diagonale représentant \(u\) porte sur sa diagonale les valeurs propres de \(u\) apparaissant autant de fois que leur ordre de multiplicité.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Condition suffisante de diagonalisabilité</h3>
+            <p>Si \(u \in \mathcal{L}(E)\) admet \(n\) valeurs propres distinctes, alors \(u\) est diagonalisable.</p>
+        </div>
+
+        <h3>2.2 Caractérisation par les sous-espaces propres</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Condition nécessaire et suffisante de diagonalisabilité</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) les trois propriétés suivantes sont alors équivalentes :</p>
+            <ol type="i">
+                <li>l'endomorphisme \(u\) est diagonalisable ;</li>
+                <li>la somme (directe) des sous-espaces propres de \(u\) est égale à \(E\) ;</li>
+                <li>la somme des dimensions des sous-espaces propres de \(u\) est égale à \(n\) (où \(n = \text{dim}(E)\)).</li>
+            </ol>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Formulation alternative</h3>
+            <p>Un endomorphisme \(u \in \mathcal{L}(E)\) est diagonalisable si, et seulement si, son polynôme caractéristique est scindé sur \(\mathbb{K}\) et si la dimension de chaque sous-espace propre de \(u\) est égale à l'ordre de multiplicité de la valeur propre correspondante.</p>
+        </div>
+
+        <h2>3. Diagonalisation d'une matrice carrée</h2>
+
+        <h3>3.1 Notion de diagonalisabilité d'une matrice carrée</h3>
+
+        <div class="box definition">
+            <h3>Définition 8. Matrice diagonalisable</h3>
+            <p>Une matrice \(A \in \mathcal{M}_n(\mathbb{K})\) est dite diagonalisable si elle est semblable à une matrice diagonale.</p>
+            <p>Si on associe à \(A\) un endomorphisme \(u\) d'un espace de dimension \(n\) muni d'une base \(\mathcal{B}\) donnée on a donc \(A = \text{mat}_{\mathcal{B}}(u)\).</p>
+            <p>Déterminer \(P \in \mathcal{GL}_n(\mathbb{K})\) et \(D \in \mathcal{M}_n(\mathbb{K})\) diagonale telles que \(D = P^{-1}AP\) revient à déterminer une base \(\mathcal{B}'\) de \(E\) telle que \(D = \text{mat}_{\mathcal{B}'}(u)\), on aura alors bien \(D = P^{-1}AP\) où \(P = \mathcal{P}_{\mathcal{B}}^{\mathcal{B}'}\).</p>
+            <p>Autrement dit diagonaliser \(A\) consiste à diagonaliser un endomorphisme associé à \(A\).</p>
+        </div>
+
+        <h3>3.2 Caractérisation par la dimension des sous-espaces propres</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Condition nécessaire et suffisante de diagonalisabilité pour une matrice</h3>
+            <p>Soit \(A \in \mathcal{M}_n(\mathbb{K})\), les quatre propriétés suivantes sont alors équivalentes :</p>
+            <ol type="i">
+                <li>la matrice \(A\) est diagonalisable ;</li>
+                <li>la somme (directe) des sous-espaces propres de \(A\) est égale à \(\mathcal{M}_{n,1}(\mathbb{K})\) ;</li>
+                <li>la somme des dimensions des sous-espaces propres de \(A\) est égale à \(n\) ;</li>
+                <li>le polynôme caractéristique de \(A\) est scindé sur \(\mathbb{K}\) et la dimension de chaque sous-espace propre de \(A\) est égale à l'ordre de multiplicité de la valeur propre correspondante.</li>
+            </ol>
+        </div>
+
+        <h2>4. Trigonalisation d'un endomorphisme ou d'une matrice carrée</h2>
+        <p>Dans toute cette partie 4, \(E\) est supposé de dimension finie égale à \(n\).</p>
+
+        <h3>4.1 Définition</h3>
+
+        <div class="box definition">
+            <h3>Définition 9. Endomorphisme trigonalisable</h3>
+            <p>Un endomorphisme \(u \in \mathcal{L}(E)\) est dit trigonalisable s'il existe une base \(\mathcal{B}\) de \(E\) dans laquelle la matrice de \(u\) est triangulaire supérieure.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Valeurs propres et diagonale</h3>
+            <p>Si \(u \in \mathcal{L}(E)\) est trigonalisable, toute matrice triangulaire supérieure représentant \(u\) porte sur sa diagonale les valeurs propres de \(u\) apparaissant autant de fois que leur ordre de multiplicité.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 10. Matrice trigonalisable</h3>
+            <p>Une matrice \(A \in \mathcal{M}_n(\mathbb{K})\) est dite trigonalisable si elle est semblable à une matrice triangulaire supérieure.</p>
+        </div>
+
+        <h3>4.2 Condition nécessaire et suffisante de trigonalisabilité</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Théorème de trigonalisabilité</h3>
+            <p>Un endomorphisme \(u \in \mathcal{L}(E)\) est trigonalisable si, et seulement si, son polynôme caractéristique est scindé sur \(\mathbb{K}\).</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 4. Trace et déterminant via les valeurs propres</h3>
+            <p>Soit \(u \in \mathcal{L}(E)\) de polynôme caractéristique \(\chi_u\), alors :</p>
+            <ul>
+                <li>si \(\chi_u\) est scindé sur \(\mathbb{K}\), la trace de \(u\) est égale à la somme de ses valeurs propres comptées avec multiplicité ;</li>
+                <li>le coefficient de degré \(n-1\) de \(\chi_u\) est \(-\text{tr}(u)\), i.e :</li>
+            </ul>
+            <div style="text-align: center; margin: 15px 0;">
+                \(\chi_u = X^n - \text{tr}(u)X^{n-1} + \dots + (-1)^n \det(u)\)
+            </div>
+        </div>
+
+        <h2>5. Applications aux endomorphismes nilpotents et aux matrices nilpotentes</h2>
+
+        <h3>5.1 Définition de la nilpotence</h3>
+
+        <div class="box definition">
+            <h3>Définition 11. Endomorphisme nilpotent et indice de nilpotence</h3>
+            <p>Un endomorphisme \(u \in \mathcal{L}(E)\) est dit nilpotent s'il existe un entier \(p\) tel que \(u^p = 0\).</p>
+            <p>Si \(u\) est nilpotent, on appelle indice de nilpotence de \(u\) le plus petit entier \(p\) tel que \(u^p = 0\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 12. Matrice nilpotente et indice de nilpotence</h3>
+            <p>Une matrice \(A \in \mathcal{M}_n(\mathbb{K})\) est dite nilpotente s'il existe un entier \(p\) tel que \(A^p = 0\).</p>
+            <p>Si \(A\) est nilpotente, on appelle indice de nilpotence de \(A\) le plus petit entier \(p\) tel que \(A^p = 0\).</p>
+        </div>
+
+        <h3>5.2 Réduction d'un endomorphisme nilpotent ou d'une matrice nilpotente</h3>
+        <p>On suppose que \(E\) est de dimension finie égale à \(n\).</p>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Spectre d'un endomorphisme nilpotent</h3>
+            <p>Soit un endomorphisme nilpotent \(u \in \mathcal{L}(E)\), son spectre est égal à \(\{0\}\).</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 5. Diagonalisabilité d'un nilpotent</h3>
+            <p>Un endomorphisme nilpotent \(u \in \mathcal{L}(E)\) est diagonalisable si, et seulement si, il est nul.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Caractérisation des endomorphismes nilpotents</h3>
+            <p>Un endomorphisme \(u \in \mathcal{L}(E)\) est nilpotent si, et seulement si, il est trigonalisable et \(\text{Sp}(u) = \{0\}\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Borne supérieure de l'indice de nilpotence</h3>
+            <p>Soit un endomorphisme nilpotent \(u \in \mathcal{L}(E)\), son indice de nilpotence est alors inférieur ou égal à \(n\) (où \(n = \text{dim}(E)\)).</p>
+        </div>
+
+        <h2>6. Théorème spectral</h2>
+
+        <div class="box theoreme">
+            <h3>Théorème 4. Théorème spectral</h3>
+            <p>Dans \(\mathcal{M}_n(\mathbb{R})\), toute matrice symétrique est diagonalisable.</p>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ],
+                throwOnError : false
+            });
+        });
+    </script>
+</body>
+</html>

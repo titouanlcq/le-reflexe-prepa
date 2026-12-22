@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 16 : Équations différentielles linéaires</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 16 : Équations différentielles linéaires</h1>
+            <p>Cours élève complet : Ordre 1, systèmes linéaires, exponentielle d'endomorphisme/matrice et équations scalaires d'ordre n</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <div class="box cadre" style="background-color: #f8fafc; border-left: 4px solid #64748b; padding: 15px; margin-bottom: 30px;">
+            <p><strong>Cadre :</strong> Sans autre précision, $E$ désigne un $\mathbb{K}$-espace vectoriel normé de dimension finie et $I$ désigne un intervalle de $\mathbb{R}$ d'intérieur non vide.</p>
+        </div>
+
+        <h2>1. Équations différentielles linéaires d'ordre 1</h2>
+
+        <h3>1.1 Définitions</h3>
+
+        <div class="box definition">
+            <h3>Définition 1. Équation différentielle linéaire d'ordre 1</h3>
+            <p>On appelle <strong>équation différentielle linéaire d'ordre 1</strong> (sous forme résolue) toute équation $(E)$ de la forme suivante :</p>
+            $$(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$$
+            <p>où :</p>
+            <ul>
+                <li>L'inconnue $x$ est une fonction dérivable de $I$ dans $E$ ;</li>
+                <li>La fonction $a$ est une fonction continue de $I$ dans $\mathcal{L}(E)$ ;</li>
+                <li>La fonction $b$ est une fonction continue de $I$ dans $E$.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 2. Équation homogène associée</h3>
+            <p>Soit l'équation différentielle $(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$, on appelle <strong>équation homogène associée</strong> à $(E)$ l'équation :</p>
+            $$(E_{0}) : x^{\prime}(t) = a(t)(x(t))$$
+        </div>
+
+        <h3>1.2 Traduction en terme de système linéaire</h3>
+        <p>On considère l'équation $(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$.</p>
+        <p>Soit $\mathcal{B} = (e_{1}, \dots, e_{n})$ une base de $E$, on associe à $x$, $a$ et $b$ leurs matrices dans $\mathcal{B}$ notées respectivement :</p>
+        $$X = \begin{pmatrix} x_{1} \\ \vdots \\ x_{n} \end{pmatrix}, \quad A = (a_{ij})_{1 \le i, j \le n} \quad \text{et} \quad B = \begin{pmatrix} b_{1} \\ \vdots \\ b_{n} \end{pmatrix}$$
+        <p>L'équation $(E)$ s'écrit alors matriciellement $X^{\prime}(t) = A(t)X(t) + B(t)$, ce qui se développe en le système suivant :</p>
+        $$\begin{cases} x_{1}^{\prime}(t) &= a_{1,1}(t)x_{1}(t) + \dots + a_{1,n}(t)x_{n}(t) + b_{1}(t) \\ &\vdots \\ x_{n}^{\prime}(t) &= a_{n,1}(t)x_{1}(t) + \dots + a_{n,n}(t)x_{n}(t) + b_{n}(t) \end{cases}$$
+
+        <h3>1.3 Structure des espaces de solution</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Espaces de solutions</h3>
+            <p>On considère l'équation $(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$ et son équation homogène associée $(E_{0})$. Notons $\mathcal{S}$ et $\mathcal{S}_{0}$ les ensembles de solutions de ces équations, alors :</p>
+            <ul>
+                <li>$\mathcal{S}_{0}$ est un sous-espace vectoriel de $\mathcal{C}^{1}(I, E)$ ;</li>
+                <li>Si $f_{p}$ est une solution « particulière » de $(E)$, alors $\mathcal{S}$ est un sous-espace affine de $\mathcal{C}^{1}(I, E)$, donné par : $\mathcal{S} = \{f_{p}\} + \mathcal{S}_{0}$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Principe de superposition des solutions</h3>
+            <p>On considère l'équation $(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$. Soient $b_{1}$ et $b_{2}$ dans $\mathcal{C}(I, E)$ telles que $b = b_{1} + b_{2}$.</p>
+            <p>Si $f_{1}$ et $f_{2}$ sont solutions des équations $x^{\prime}(t) = a(t)(x(t)) + b_{1}(t)$ et $x^{\prime}(t) = a(t)(x(t)) + b_{2}(t)$, alors $f = f_{1} + f_{2}$ est solution de $(E)$.</p>
+        </div>
+
+        <h3>1.4 Problème de Cauchy et Théorème de Cauchy</h3>
+
+        <div class="box definition">
+            <h3>Définition 3. Problème de Cauchy</h3>
+            <p>On appelle <strong>problème de Cauchy</strong> la recherche des solutions $x$ d'une équation $(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$ vérifiant de plus une condition initiale du type $x(t_{0}) = x_{0}$ où on a fixé $t_{0} \in I$ et $x_{0} \in E$.</p>
+            <p>Un tel problème de Cauchy se note usuellement :</p>
+            $$\begin{cases} x^{\prime}(t) = a(t)(x(t)) + b(t) \\ x(t_{0}) = x_{0} \end{cases}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Mise sous forme intégrale d'un problème de Cauchy</h3>
+            <p>On considère le problème de Cauchy :</p>
+            $$\begin{cases} x^{\prime}(t) = a(t)(x(t)) + b(t) \\ x(t_{0}) = x_{0} \end{cases}$$
+            <p>Une application $f \in \mathcal{C}(I, E)$ est alors solution de ce problème de Cauchy si, et seulement si, elle vérifie la relation suivante :</p>
+            $$\forall t \in I, \quad f(t) = x_{0} + \int_{t_{0}}^{t} a(u)(f(u))\,\mathrm{d}u + \int_{t_{0}}^{t} b(u)\,\mathrm{d}u$$
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Théorème de Cauchy linéaire</h3>
+            <p>Soit l'équation $(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$ (où les fonctions $a$ et $b$ sont continues sur $I$) et soient $t_{0} \in I$ et $x_{0} \in E$.</p>
+            <p>Le problème de Cauchy :</p>
+            $$\begin{cases} x^{\prime}(t) = a(t)(x(t)) + b(t) \\ x(t_{0}) = x_{0} \end{cases}$$
+            <p>admet alors une <strong>unique solution</strong> sur $I$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Isomorphisme de Cauchy</h3>
+            <p>On considère $(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$ et $(E_{0}) : x^{\prime}(t) = a(t)(x(t))$ dont on note $\mathcal{S}$ et $\mathcal{S}_{0}$ les espaces de solutions. Soit $t_{0} \in I$, on définit les deux fonctions suivantes :</p>
+            <div style="display: flex; justify-content: space-around; margin: 20px 0;">
+                <div>
+                    $$\begin{aligned} \chi_{t_{0}} : \mathcal{S} &\rightarrow E \\ \varphi &\mapsto \varphi(t_{0}) \end{aligned}$$
+                </div>
+                <div>
+                    $$\begin{aligned} \beta_{t_{0}} : \mathcal{S}_{0} &\rightarrow E \\ \varphi &\mapsto \varphi(t_{0}) \end{aligned}$$
+                </div>
+            </div>
+            <p>On a alors les résultats suivants :</p>
+            <ul>
+                <li><strong>i.</strong> Les fonctions $\chi_{t_{0}}$ et $\beta_{t_{0}}$ sont bijectives ;</li>
+                <li><strong>ii.</strong> La fonction $\beta_{t_{0}}$ est un isomorphisme d'espaces vectoriels de $\mathcal{S}_{0}$ dans $E$ ;</li>
+                <li><strong>iii.</strong> $\dim(\mathcal{S}_{0}) = \dim(E)$.</li>
+            </ul>
+        </div>
+
+        <h3>1.5 Résolution pratique d'une équation à coefficients constants</h3>
+        <p>L'équation $(E) : x^{\prime}(t) = a(t)(x(t)) + b(t)$ est dite à coefficients constants si la fonction $a$ est constante. On écrira dans ce cas $(E) : x^{\prime}(t) = a(x(t)) + b(t)$.</p>
+        <p>En passant au système associé dans une base de $E$, avec les mêmes notations qu'au 1.2, on obtient le système matriciel : $X^{\prime}(t) = AX(t) + B(t)$ où $A$ est une matrice constante.</p>
+        <p>Notamment, l'équation homogène associée s'écrit matriciellement $X^{\prime} = AX$ que l'on résout alors grâce à une réduction de la matrice $A$ qui permet d'obtenir un système plus simple via un changement d'inconnue.</p>
+        <p>Supposons en effet que $\Delta = P^{-1}AP$ soit diagonale ou triangulaire, on peut écrire, en posant $Y = P^{-1}X$ :</p>
+        $$X^{\prime}(t) = AX(t) \Leftrightarrow P^{-1}X^{\prime}(t) = P^{-1}APP^{-1}X(t) \Leftrightarrow Y^{\prime}(t) = \Delta Y(t)$$
+        <p>On résout donc l'équation $Y^{\prime}(t) = \Delta Y(t)$ puis on en déduit $X$ solution de $X^{\prime}(t) = AX(t)$ à l'aide de la relation $X = PY$.</p>
+
+        <h2>2. Exponentielle d'un endomorphisme ou d'une matrice</h2>
+
+        <h3>2.1 Cas des endomorphismes</h3>
+
+        <div class="box definition">
+            <h3>Définition 4. Rappel : Exponentielle d'un endomorphisme en dimension finie</h3>
+            <p>Soit $u \in \mathcal{L}(E)$, on appelle exponentielle de $u$ et on note $\exp(u)$ l'endomorphisme de $E$ défini par :</p>
+            $$\exp(u) = \sum_{n=0}^{+\infty} \frac{u^{n}}{n!}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Continuité</h3>
+            <p>L'application $\exp$ est continue sur $\mathcal{L}(E)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Dérivabilité</h3>
+            <p>Soit $u \in \mathcal{L}(E)$, alors l'application $\Psi : t \mapsto \exp(tu)$ est de classe $\mathcal{C}^{1}$ sur $\mathbb{R}$ et de plus :</p>
+            $$\forall t \in \mathbb{R}, \quad \Psi^{\prime}(t) = u \circ \exp(tu) = \exp(tu) \circ u$$
+        </div>
+
+        <h3>2.2 Cas des matrices</h3>
+
+        <div class="box definition">
+            <h3>Définition 5. Rappel : Exponentielle d'une matrice carrée</h3>
+            <p>Soit $A \in \mathcal{M}_{n}(\mathbb{K})$, on appelle exponentielle de $A$ et on note $\exp(A)$ la matrice de $\mathcal{M}_{n}(\mathbb{K})$ définie par :</p>
+            $$\exp(A) = \sum_{n=0}^{+\infty} \frac{A^{n}}{n!}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Exponentielle d'une matrice diagonale</h3>
+            <p>Soit $A$ une matrice diagonale qu'on note $A = \mathrm{diag}(\lambda_{1}, \dots, \lambda_{n})$. On a alors :</p>
+            $$\exp(A) = \mathrm{diag}(\exp(\lambda_{1}), \dots, \exp(\lambda_{n}))$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Exponentielle d'une matrice triangulaire</h3>
+            <p>Soit $T$ une matrice triangulaire supérieure de coefficients diagonaux $(\lambda_{1}, \dots, \lambda_{n})$. La matrice $\exp(T)$ est alors une matrice triangulaire supérieure de coefficients diagonaux $(\exp(\lambda_{1}), \dots, \exp(\lambda_{n}))$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Continuité</h3>
+            <p>L'application $\exp$ est continue sur $\mathcal{M}_{n}(\mathbb{K})$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Dérivabilité matricielle</h3>
+            <p>Soit $A \in \mathcal{M}_{n}(\mathbb{K})$, alors l'application $\Psi : t \mapsto \exp(tA)$ est de classe $\mathcal{C}^{1}$ sur $\mathbb{R}$ et de plus :</p>
+            $$\forall t \in \mathbb{R}, \quad \Psi^{\prime}(t) = A \exp(tA) = \exp(tA) A$$
+        </div>
+
+        <h3>2.3 Spectre</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Exponentielles de matrices semblables</h3>
+            <p>Soient $A$ et $B$ dans $\mathcal{M}_{n}(\mathbb{K})$. Si $A$ et $B$ sont semblables, alors $\exp(A)$ et $\exp(B)$ sont semblables.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Spectre de l'exponentielle d'une matrice</h3>
+            <p>Soit $A$ dans $\mathcal{M}_{n}(\mathbb{C})$, le spectre de $\exp(A)$ est exactement $\{\exp(\lambda) \mid \lambda \in \mathrm{Sp}(A)\}$.</p>
+        </div>
+
+        <h3>2.4 Lien aux systèmes linéaires à coefficients constants</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Résolution dans l'espace des endomorphismes</h3>
+            <p>Soit $a \in \mathcal{L}(E)$, $t_{0} \in \mathbb{R}$ et $x_{0} \in E$, l'unique solution sur $\mathbb{R}$ du problème de Cauchy :</p>
+            $$\begin{cases} x^{\prime}(t) = a(x(t)) \\ x(t_{0}) = x_{0} \end{cases}$$
+            <p>est la fonction $\varphi : t \mapsto \exp((t-t_{0})a)(x_{0})$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Résolution sous forme matricielle</h3>
+            <p>Soit $A \in \mathcal{M}_{n}(\mathbb{K})$, $t_{0} \in \mathbb{R}$ et $X_{0} \in \mathcal{M}_{n,1}(\mathbb{K})$, l'unique solution sur $\mathbb{R}$ du problème de Cauchy :</p>
+            $$\begin{cases} X^{\prime}(t) = AX(t) \\ X(t_{0}) = X_{0} \end{cases}$$
+            <p>est la fonction $\varphi : t \mapsto \exp((t-t_{0})A)X_{0}$.</p>
+        </div>
+
+        <h3>2.5 Exponentielle de la somme de deux endomorphismes (ou matrices) qui commutent</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Cas des endomorphismes</h3>
+            <p>Soient $u$ et $v$ dans $\mathcal{L}(E)$ tels que $u \circ v = v \circ u$, alors :</p>
+            $$\exp(u) \circ \exp(v) = \exp(u+v) = \exp(v) \circ \exp(u)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Cas des matrices</h3>
+            <p>Soient $A$ et $B$ dans $\mathcal{M}_{n}(\mathbb{K})$ tels que $AB = BA$, alors :</p>
+            $$\exp(A)\exp(B) = \exp(A+B) = \exp(B)\exp(A)$$
+        </div>
+
+        <h2>3. Équations différentielles linéaires scalaires d'ordre n</h2>
+
+        <h3>3.1 Définition et structure des espaces de solutions</h3>
+
+        <div class="box definition">
+            <h3>Définition 6. Équation linéaire scalaire d'ordre n</h3>
+            <p>On appelle <strong>équation différentielle linéaire scalaire d'ordre n</strong> (sous forme résolue) toute équation $(E)$ de la forme :</p>
+            $$(E) : x^{(n)}(t) + \sum_{k=0}^{n-1} a_{k}(t)x^{(k)}(t) = b(t)$$
+            <p>où :</p>
+            <ul>
+                <li>L'inconnue $x$ est une fonction $n$ fois dérivable de $I$ dans $\mathbb{K}$ ;</li>
+                <li>Les fonctions $a_{0}, \dots, a_{n-1}$ et $b$ sont continues de $I$ dans $\mathbb{K}$.</li>
+            </ul>
+            <p>L'équation :</p>
+            $$(E_{0}) : x^{(n)}(t) + \sum_{k=0}^{n-1} a_{k}(t)x^{(k)}(t) = 0$$
+            <p>est appelée <strong>équation homogène associée</strong> à $(E)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Structure des solutions d'ordre n</h3>
+            <p>On considère $(E)$ et $(E_{0})$ telles que définies précédemment, dont on note $\mathcal{S}$ et $\mathcal{S}_{0}$ les ensembles de solutions, alors :</p>
+            <ul>
+                <li>$\mathcal{S}_{0}$ est un sous-espace vectoriel de $\mathcal{C}^{n}(I, \mathbb{K})$ ;</li>
+                <li>Si $\varphi_{p}$ est une solution « particulière » de $(E)$, alors $\mathcal{S}$ est un sous-espace affine de $\mathcal{C}^{n}(I, \mathbb{K})$, donné par : $\mathcal{S} = \{\varphi_{p}\} + \mathcal{S}_{0}$.</li>
+            </ul>
+        </div>
+
+        <h3>3.2 Lien aux systèmes linéaires d'ordre 1 et résultats associés</h3>
+        <p>On considère $(E) : x^{(n)}(t) + \sum_{k=0}^{n-1} a_{k}(t)x^{(k)}(t) = b(t)$.</p>
+        <p>À toute application $\varphi \in \mathcal{C}^{n}(I, \mathbb{K})$, on associe l'application $V_{\varphi} \in \mathcal{C}^{1}(I, \mathbb{K}^{n})$ définie par :</p>
+        $$V_{\varphi} = \begin{pmatrix} \varphi \\ \varphi^{(1)} \\ \vdots \\ \varphi^{(n-1)} \end{pmatrix}$$
+        <p>$\varphi$ est solution de $(E)$ sur $I$ si, et seulement si, $V_{\varphi}$ est solution sur $I$ du système $X^{\prime}(t) = A(t)X(t) + B(t)$ où on a posé :</p>
+        $$A : t \mapsto \begin{pmatrix} 0 & 1 & 0 & \dots & 0 \\ \vdots & \ddots & \ddots & \ddots & \vdots \\ 0 & \dots & 0 & 1 & 0 \\ 0 & \dots & \dots & 0 & 1 \\ -a_{0}(t) & -a_{1}(t) & \dots & \dots & -a_{n-1}(t) \end{pmatrix} \quad \text{et} \quad B : t \mapsto \begin{pmatrix} 0 \\ \vdots \\ 0 \\ b(t) \end{pmatrix}$$
+        <p>On déduit alors de l'étude des systèmes d'ordre 1 les résultats correspondants pour les équations scalaires d'ordre $n$.</p>
+
+        <div class="box definition">
+            <h3>Définition 7. Problème de Cauchy d'ordre n</h3>
+            <p>On appelle problème de Cauchy la recherche des solutions $x$ de l'équation $(E) : x^{(n)} + \sum_{k=0}^{n-1} a_{k}x^{(k)} = b$ vérifiant de plus une condition initiale du type :</p>
+            $$\forall k \in [[0, n-1]], \quad x^{(k)}(t_{0}) = x_{k}$$
+            <p>où on a fixé $t_{0} \in I$ et $(x_{0}, \dots, x_{n-1}) \in \mathbb{K}^{n}$.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Théorème de Cauchy linéaire d'ordre n</h3>
+            <p>Pour tous $t_{0} \in I$ et $(x_{0}, \dots, x_{n-1}) \in \mathbb{K}^{n}$, le problème de Cauchy :</p>
+            $$\begin{cases} x^{(n)} + \sum_{k=0}^{n-1} a_{k}x^{(k)} = b \\ x(t_{0}) = x_{0}, \dots, x^{(n-1)}(t_{0}) = x_{n-1} \end{cases}$$
+            <p>admet une <strong>unique solution</strong> sur $I$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Dimension de $\mathcal{S}_{0}$</h3>
+            <p>On considère $(E_{0}) : x^{(n)} + \sum_{k=0}^{n-1} a_{k}x^{(k)} = 0$ dont on note $\mathcal{S}_{0}$ l'espace de solutions. On pose $t_{0} \in I$ et on définit la fonction suivante :</p>
+            $$\begin{aligned} \alpha_{t_{0}} : \mathcal{S}_{0} &\rightarrow \mathbb{K}^{n} \\ \varphi &\mapsto (\varphi(t_{0}), \dots, \varphi^{(n-1)}(t_{0})) \end{aligned}$$
+            <p>Cette fonction $\alpha_{t_{0}}$ est un isomorphisme d'espaces vectoriels de $\mathcal{S}_{0}$ dans $\mathbb{K}^{n}$. On a donc $\dim(\mathcal{S}_{0}) = n$.</p>
+        </div>
+
+        <h3>3.3 Équations d'ordre 2</h3>
+        <p>On s'intéresse dans toute la fin du chapitre à une équation scalaire d'ordre 2 du type $(E) : x^{\prime\prime}(t) + a_{1}(t)x^{\prime}(t) + a_{0}(t)x(t) = b(t)$ et à son équation homogène associée $(E_{0})$, les fonctions $a_{0}$, $a_{1}$ et $b$ étant continues sur $I$. Tous les résultats précédents sont applicables, on a notamment $\dim(\mathcal{S}_{0}) = 2$.</p>
+
+        <h4>3.3.1 Wronskien</h4>
+
+        <div class="box definition">
+            <h3>Définition 8. Wronskien</h3>
+            <p>Soient $\varphi_{1}$ et $\varphi_{2}$ deux fonctions dérivables de $I$ dans $\mathbb{K}$, on appelle <strong>Wronskien</strong> de $\varphi_{1}$ et $\varphi_{2}$ et on note $W_{\varphi_{1},\varphi_{2}}$ la fonction définie de $I$ dans $\mathbb{K}$ par :</p>
+            $$\forall t \in I, \quad W_{\varphi_{1},\varphi_{2}}(t) = \begin{vmatrix} \varphi_{1}(t) & \varphi_{2}(t) \\ \varphi_{1}^{\prime}(t) & \varphi_{2}^{\prime}(t) \end{vmatrix} = \varphi_{1}(t)\varphi_{2}^{\prime}(t) - \varphi_{2}(t)\varphi_{1}^{\prime}(t)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 17. Wronskien d'un couple de solutions de l'équation homogène</h3>
+            <p>Soient $\varphi_{1}$ et $\varphi_{2}$ deux solutions de $(E_{0})$ sur $I$ dont on note $W_{\varphi_{1},\varphi_{2}}$ le Wronskien, les trois propriétés suivantes sont alors équivalentes :</p>
+            <ul>
+                <li><strong>i.</strong> $(\varphi_{1},\varphi_{2})$ est une base de $\mathcal{S}_{0}$ ;</li>
+                <li><strong>ii.</strong> $\exists t \in I$ tel que $W_{\varphi_{1},\varphi_{2}}(t) \ne 0$ ;</li>
+                <li><strong>iii.</strong> $\forall t \in I$, $W_{\varphi_{1},\varphi_{2}}(t) \ne 0$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 18 (Hors Programme). Équation différentielle vérifiée par le Wronskien</h3>
+            <p>Soient $\varphi_{1}$ et $\varphi_{2}$ deux solutions de $(E_{0})$ sur $I$, alors leur Wronskien $W_{\varphi_{1},\varphi_{2}}$ est solution sur $I$ de l'équation différentielle :</p>
+            $$x^{\prime}(t) + a_{1}(t)x(t) = 0$$
+        </div>
+
+        <h4>3.3.2 Méthode de variation des constantes</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 19. Système de Cramer associé</h3>
+            <p>Soit $(\varphi_{1},\varphi_{2})$ une base de $\mathcal{S}_{0}$, les solutions de $(E)$ sont alors les fonctions de la forme $\varphi = \lambda_{1}\varphi_{1} + \lambda_{2}\varphi_{2}$ où les fonctions dérivables $\lambda_{1}$ et $\lambda_{2}$ vérifient le système de Cramer suivant :</p>
+            $$\begin{cases} \lambda_{1}^{\prime}\varphi_{1} + \lambda_{2}^{\prime}\varphi_{2} = 0 \\ \lambda_{1}^{\prime}\varphi_{1}^{\prime} + \lambda_{2}^{\prime}\varphi_{2}^{\prime} = b \end{cases}$$
+        </div>
+
+        <h4>3.3.3 Solutions développables en série entière</h4>
+        <p>Une possibilité pour déterminer certaines solutions d'une équation scalaire est de les chercher sous forme de somme d'une série entière.</p>
+
+        <h4>3.3.4 Méthode de Lagrange</h4>
+        <p><em>(Non explicitement au programme mais simple et utile)</em></p>
+        <p>Si on dispose d'une solution de $(E_{0})$ qui ne s'annule pas sur $I$, il est intéressant de chercher la solution générale de $(E_{0})$ (ou directement $(E)$) sous la forme $y(t) = z(t)\varphi(t)$ (ce qui revient donc à poser une nouvelle inconnue $z = \frac{y}{\varphi}$).</p>
+        <p>En effet, l'équation obtenue ne fera apparaître que $z^{\prime\prime}$ et $z^{\prime}$ mais pas $z$, on se ramène donc à résoudre une équation du premier ordre en posant $u = z^{\prime}$.</p>
+    </main>
+
+</body>
+</html>

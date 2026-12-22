@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 10 : Intégrales dépendant d'un paramètre</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 10 : Intégrales dépendant d'un paramètre</h1>
+            <p>Cours élève complet : Interversion limite-intégrale, continuité et dérivation (simple et multiple) sous le signe intégrale</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+        
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> $\mathbb{K}$ désigne le corps $\mathbb{R}$ ou le corps $\mathbb{C}$.</p>
+            <p>$I$ et $J$ désignent des intervalles de $\mathbb{R}$.</p>
+            <p>$E$ désigne un espace vectoriel normé de dimension finie.</p>
+        </div>
+
+        <h2>1. Extension du théorème de convergence dominée</h2>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Interversion limite et intégrale</h3>
+            <p>Soit une fonction $f$ définie de $A\times J$ dans $\mathbb{K}$ où $A$ est une partie de $E$ et soit $a\in\overline{A}$.</p>
+            <p>On suppose que $f$ vérifie les trois propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $x$ dans $A$, la fonction $t\mapsto f(x,t)$ est continue par morceaux sur $J$ ;</li>
+                <li><strong>ii.</strong> il existe une fonction $L$ continue par morceaux de $J$ dans $\mathbb{K}$ telle que, pour tout $t\in J$, $\lim_{x\rightarrow a}f(x,t)=L(t)$ ;</li>
+                <li><strong>iii.</strong> il existe une fonction réelle $\varphi$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in A\times J, |f(x,t)|\le\varphi(t)$.</li>
+            </ul>
+            <p>La fonction $F:x\mapsto\int_{J}f(x,t)dt$ est alors définie sur $A$, la fonction $L$ est intégrable sur $J$ et on a :</p>
+            $$\lim_{x\rightarrow a}\int_{J}f(x,t)dt=\int_{J}L(t)dt$$
+        </div>
+
+        <h2>2. Continuité d'une fonction définie par une intégrale dépendant d'un paramètre</h2>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Théorème de continuité « sous le signe $\int$ »</h3>
+            <p>Soit une fonction $f$ définie de $A\times J$ dans $\mathbb{K}$ où $A$ est une partie de $E$.</p>
+            <p>On suppose que $f$ vérifie les trois propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $x$ dans $A$, la fonction $t\mapsto f(x,t)$ est continue par morceaux sur $J$ ;</li>
+                <li><strong>ii.</strong> pour tout $t$ dans $J$, la fonction $x\mapsto f(x,t)$ est continue sur $A$ ;</li>
+                <li><strong>iii.</strong> il existe une fonction réelle $\varphi$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in A\times J,|f(x,t)|\le\varphi(t)$.</li>
+            </ul>
+            <p>La fonction $F:x\mapsto\int_{J}f(x,t)dt$ est alors définie et continue sur $A$.</p>
+        </div>
+
+        <div class="box rem">
+            <h3>Variante locale du Théorème 2</h3>
+            <p>Les conclusions de ce théorème sont inchangées si on remplace l'hypothèse <strong>iii.</strong> par l'hypothèse suivante :</p>
+            <p><strong>iii.bis.</strong> pour tout $a$ de $A$, il existe un voisinage $V_{a}$ de $a$ dans $A$ et une fonction réelle $\varphi_{a}$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in V_{a}\times J,|f(x,t)|\le\varphi_{a}(t)$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Cas d'une fonction de la variable réelle</h3>
+            <p>Soit une fonction $f$ définie de $I\times J$ dans $\mathbb{K}$.</p>
+            <p>On suppose que $f$ vérifie les trois propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $x$ dans $I$, la fonction $t\mapsto f(x,t)$ est continue par morceaux sur $J$ ;</li>
+                <li><strong>ii.</strong> pour tout $t$ dans $J$, la fonction $x\mapsto f(x,t)$ est continue sur $I$ ;</li>
+                <li><strong>iii.</strong> pour tout segment $S$ inclus dans $I$, il existe une fonction réelle $\varphi_{S}$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in S\times J,|f(x,t)|\le\varphi_{S}(t)$.</li>
+            </ul>
+            <p>La fonction $F:x\mapsto\int_{J}f(x,t)dt$ est alors définie et continue sur $I$.</p>
+        </div>
+
+        <h2>3. Dérivation d'une fonction définie par une intégrale dépendant d'un paramètre</h2>
+        <h3>3.1 Dérivée première</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Théorème de dérivation « sous le signe $\int$ »</h3>
+            <p>Soit une fonction $f$ définie de $I\times J$ dans $\mathbb{K}$.</p>
+            <p>On suppose que $f$ vérifie les quatre propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $x$ dans $I$, la fonction $t\mapsto f(x,t)$ est continue par morceaux et intégrable sur $J$ ;</li>
+                <li><strong>ii.</strong> pour tout $t$ dans $J$, la fonction $x\mapsto f(x,t)$ est de classe $\mathcal{C}^{1}$ sur $I$ ;</li>
+                <li><strong>iii.</strong> pour tout $x$ dans $I$, la fonction $t\mapsto \partial_{1}f(x,t)$ est continue par morceaux sur $J$ ;</li>
+                <li><strong>iv.</strong> il existe une fonction réelle $\varphi$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in I\times J,|\partial_{1}f(x,t)|\le\varphi(t)$.</li>
+            </ul>
+            <p>La fonction $F:x\mapsto\int_{J}f(x,t)dt$ est alors définie et de classe $\mathcal{C}^{1}$ sur $I$ et on a :</p>
+            $$\forall x\in I, \quad F^{\prime}(x)=\int_{J}\partial_{1}f(x,t)dt$$
+        </div>
+
+        <div class="box rem">
+            <h3>Variante locale du Théorème 3</h3>
+            <p>Les conclusions de ce théorème sont inchangées si on remplace l'hypothèse <strong>iv.</strong> par l'hypothèse suivante :</p>
+            <p><strong>iv.bis.</strong> pour tout segment $S$ inclus dans $I$, il existe une fonction réelle $\varphi_{S}$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in S\times J,|\partial_{1}f(x,t)|\le\varphi_{S}(t)$.</p>
+        </div>
+
+        <h3>3.2 Dérivée multiple</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 4. Théorème de dérivation multiple « sous le signe $\int$ »</h3>
+            <p>Soit une fonction $f$ définie de $I\times J$ dans $\mathbb{K}$ et soit $p\in\mathbb{N}^{*}$.</p>
+            <p>On suppose que $f$ vérifie les quatre propriétés suivantes :</p>
+            <ul>
+                <li><strong>i.</strong> pour tout $t$ dans $J$, la fonction $x\mapsto f(x,t)$ est de classe $\mathcal{C}^{p}$ sur $I$ ;</li>
+                <li><strong>ii.</strong> pour tous $k\in\llbracket0,p-1\rrbracket$ et $x\in I$, la fonction $t\mapsto\partial_{1}^{k}f(x,t)$ est continue par morceaux et intégrable sur $J$ ;</li>
+                <li><strong>iii.</strong> pour tout $x$ dans $I$, la fonction $t\mapsto\partial_{1}^{p}f(x,t)$ est continue par morceaux sur $J$ ;</li>
+                <li><strong>iv.</strong> il existe une fonction réelle $\varphi$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in I\times J,|\partial_{1}^{p}f(x,t)|\le\varphi(t)$.</li>
+            </ul>
+            <p>La fonction $F:x\mapsto\int_{J}f(x,t)dt$ est alors définie et de classe $\mathcal{C}^{p}$ sur $I$ et on a :</p>
+            $$\forall k\in\llbracket1,p\rrbracket, \quad \forall x\in I, \quad F^{(k)}(x)=\int_{J}\partial_{1}^{k}f(x,t)dt$$
+        </div>
+
+        <div class="box rem">
+            <h3>Variante locale du Théorème 4</h3>
+            <p>Les conclusions de ce théorème sont inchangées si on remplace l'hypothèse <strong>iv.</strong> par l'hypothèse suivante :</p>
+            <p><strong>iv.bis.</strong> pour tout segment $S$ inclus dans $I$, il existe une fonction réelle $\varphi_{S}$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in S\times J,|\partial_{1}^{p}f(x,t)|\le\varphi_{S}(t)$.</p>
+        </div>
+    </main>
+
+</body>
+</html>

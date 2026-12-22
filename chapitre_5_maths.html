@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths - Chapitre 5 : Polynômes d'endomorphismes ou de matrices</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 5 : Polynômes d'endomorphismes ou de matrices</h1>
+            <p>Cours complet élève : Idéaux annulateurs, polynômes minimaux, réduction et sous-espaces caractéristiques</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: 600;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <div class="box info">
+            <h3>Cadre</h3>
+            <p>\(\mathbb{K}\) désigne un sous-corps de \(\mathbb{C}\) (le plus souvent \(\mathbb{R}\) ou \(\mathbb{C}\)) ; sans autre précision, \(E\), \(F\) et \(G\) désignent des \(\mathbb{K}\)-espaces vectoriels et \(n\), \(p\) et \(q\) désignent des entiers non nuls.</p>
+        </div>
+
+        <h2>1. Polynômes d'un endomorphisme ou d'une matrice carrée</h2>
+        <h3>1.1 Définition et polynôme annulateur</h3>
+
+        <div class="box definition">
+            <h3>Définition 1.</h3>
+            <p>Soit \(P\in\mathbb{K}[X]\) tel que \(P=\sum_{k=0}^{q}a_{k}X^{k}\), alors :</p>
+            <p>• Pour \(u\in\mathcal{L}(E)\) on note \(P(u)\) l'endomorphisme de \(E\) défini par : \(P(u)=\sum_{k=0}^{q}a_{k}u^{k}\)</p>
+            <p>• Pour \(A\in\mathcal{M}_{n}(\mathbb{K})\) on note \(P(A)\) la matrice définie par : \(P(A)=\sum_{k=0}^{q}a_{k}A^{k}\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 2. Polynôme annulateur</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) on appelle polynôme annulateur de \(u\) tout polynôme \(P\in\mathbb{K}[X]\) tel que \(P(u)=0\).</p>
+            <p>Soit \(A\in\mathcal{M}_{n}(\mathbb{K})\), on appelle polynôme annulateur de \(A\) tout polynôme \(P\in\mathbb{K}[X]\) tel que \(P(A)=0\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Lien à la dépendance linéaire des puissances de \(u\)</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) et soit \(d\in\mathbb{N}\). \(u\) admet alors un polynôme annulateur non nul de degré inférieur ou égal à \(d\) si, et seulement si, la famille \((u^{0},u^{1},...,u^{d})\) est une famille liée de \(\mathcal{L}(E)\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Polynôme en \(u\) et vecteur propre de \(u\)</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) soit \(z\) un vecteur propre de \(u\) relatif à la valeur propre \(\lambda\) et soit \(P\in\mathbb{K}[X]\).</p>
+            <p>Ce vecteur est alors un vecteur propre de \(P(u)\) relatif à la valeur propre \(P(\lambda)\).</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Polynôme annulateur et valeurs propres</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) et soit \(P\) un polynôme annulateur de \(u\).</p>
+            <p>Toutes les valeurs propres de \(u\) sont alors racines de \(P\).</p>
+        </div>
+
+        <h3>1.2 Morphisme d'algèbre de \(\mathbb{K}[X]\) dans \(\mathbb{K}[u]\) (ou \(\mathbb{K}[A]\))</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 1.</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) et soit l'application \(\varphi\) définie par :</p>
+            <p style="text-align: center;">\(\varphi:\mathbb{K}[X]\rightarrow\mathcal{L}(E)\)</p>
+            <p style="text-align: center;">\(P\mapsto P(u)\)</p>
+            <p>Alors :</p>
+            <p>i. Cette application est un morphisme d'algèbre de \((\mathbb{K}[X],+,.,\times)\) dans \((\mathcal{L}(E),+,.,\circ)\).</p>
+            <p>ii. L'image de \(\varphi\) est une sous-algèbre commutative de \(\mathcal{L}(E)\) notée \(\mathbb{K}[u]\) et appelée « algèbre des polynômes en \(u\) ».</p>
+            <p>iii. Le noyau de \(\varphi\) est un idéal (et un sous-espace vectoriel) de \(\mathbb{K}[X]\) appelé « idéal annulateur de \(u\) ».</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 2.</h3>
+            <p>Soit \(A\in\mathcal{M}_{n}(\mathbb{K})\) et soit l'application \(\psi\) définie par :</p>
+            <p style="text-align: center;">\(\psi:\mathbb{K}[X]\rightarrow\mathcal{M}_{n}(\mathbb{K})\)</p>
+            <p style="text-align: center;">\(P\mapsto P(A)\)</p>
+            <p>Alors :</p>
+            <p>i. Cette application est un morphisme d'algèbre de \((\mathbb{K}[X],+,.,\times)\) dans \((\mathcal{M}_{n}(\mathbb{K}),+,.,\times)\).</p>
+            <p>ii. L'image de \(\psi\) est une sous-algèbre commutative de \(\mathcal{M}_{n}(\mathbb{K})\) notée \(\mathbb{K}[A]\) et appelée « algèbre des polynômes en \(A\) ».</p>
+            <p>iii. Le noyau de \(\psi\) est un idéal (et un sous-espace vectoriel) de \(\mathbb{K}[X]\) appelé « idéal annulateur de \(A\) ».</p>
+        </div>
+
+        <h3>1.3 Polynôme minimal (en dimension finie)</h3>
+        <p style="margin-bottom: 20px; font-style: italic;">On suppose dans ce 1.3 que \(E\) est de dimension finie.</p>
+
+        <div class="box definition">
+            <h3>Définition 3. Polynôme minimal d'un endomorphisme</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\), alors :</p>
+            <p>i. l'idéal annulateur de \(u\) n'est pas réduit à \(\{0\}\) ;</p>
+            <p>ii. on appelle polynôme minimal de \(u\) et on note \(\pi_{u}\) l'unique polynôme unitaire générateur de l'idéal annulateur de \(u\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 4. Polynôme minimal d'une matrice</h3>
+            <p>Soit \(A\in\mathcal{M}_{n}(\mathbb{K})\) alors :</p>
+            <p>i. l'idéal annulateur de \(A\) n'est pas réduit à \(\{0\}\) ;</p>
+            <p>ii. on appelle polynôme minimal de \(A\) et on note \(\pi_{A}\) l'unique polynôme unitaire générateur de l'idéal annulateur de \(A\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3.</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) et soit \(d\) le degré du polynôme minimal de \(u\), la famille \((Id_{E},u^{1},...,u^{d-1})\) est alors une base de \(\mathbb{K}[u]\).</p>
+            <p>Soit \(A\in\mathcal{M}_{n}(\mathbb{K})\) et soit \(d\) le degré du polynôme minimal de \(A\), la famille \((I_{n},A^{1},...,A^{d-1})\) est alors une base de \(\mathbb{K}[A]\).</p>
+        </div>
+
+        <h3>1.4 Théorème de Cayley-Hamilton</h3>
+        <p style="margin-bottom: 20px; font-style: italic;">On suppose dans ce 1.4 que \(E\) est de dimension finie égale à \(n\).</p>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Théorème de Cayley-Hamilton version matricielle</h3>
+            <p>Soit \(A\in\mathcal{M}_{n}(\mathbb{K})\), le polynôme caractéristique de \(A\) est un polynôme annulateur de \(A\).</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 4. Théorème de Cayley-Hamilton version endomorphisme</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\), le polynôme caractéristique de \(u\) est un polynôme annulateur de \(u\).</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Lien entre le polynôme minimal et le polynôme caractéristique</h3>
+            <p>Soit \(A\in\mathcal{M}_{n}(\mathbb{K})\), alors :</p>
+            <p>i. le polynôme minimal de \(A\) divise le polynôme caractéristique de \(A\) ;</p>
+            <p>ii. le polynôme minimal de \(A\) est de degré inférieur ou égal à \(n\) ;</p>
+            <p>iii. les racines du polynôme minimal de \(A\) sont exactement les valeurs propres de \(A\).</p>
+            <p>Soit \(u\in\mathcal{L}(E)\) alors :</p>
+            <p>i. le polynôme minimal de \(u\) divise le polynôme caractéristique de \(u\) ;</p>
+            <p>ii. le polynôme minimal de \(u\) est de degré inférieur ou égal à \(n\) (où \(n=\dim(E)\)) ;</p>
+            <p>iii. les racines du polynôme minimal de \(u\) sont exactement les valeurs propres de \(u\).</p>
+        </div>
+
+        <h2>2. Application à la réduction des endomorphismes</h2>
+        <h3>2.1 Lemme de décomposition des noyaux</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Lemme de décomposition des noyaux</h3>
+            <p>Soient \(P_{1},..,P_{q}\) premiers entre eux dans \(\mathbb{K}[X]\) et soit \(P=P_{1}P_{2}\cdot\cdot\cdot P_{q}\).</p>
+            <p>Pour tout \(u\in\mathcal{L}(E)\) on a alors : \(\ker(P(u))=\bigoplus_{k=1}^{q}\ker(P_{k}(u))\).</p>
+        </div>
+
+        <p style="margin-bottom: 20px; font-style: italic;">Dans toute la fin de ce chapitre, \(E\) est supposé être de dimension finie.</p>
+
+        <h3>2.2 Caractérisation de la diagonalisabilité</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 5. Condition nécessaire et suffisante de diagonalisabilité</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) les trois propriétés suivantes sont alors équivalentes :</p>
+            <p>i. \(u\) est diagonalisable.</p>
+            <p>ii. \(u\) admet un polynôme annulateur scindé à racines simples.</p>
+            <p>iii. Le polynôme minimal de \(u\) est scindé à racines simples.</p>
+            <p>Soit \(A\in\mathcal{M}_{n}(\mathbb{K})\), les trois propriétés suivantes sont alors équivalentes :</p>
+            <p>i. \(A\) est diagonalisable.</p>
+            <p>ii. \(A\) admet un polynôme annulateur scindé à racines simples.</p>
+            <p>iii. Le polynôme minimal de \(A\) est scindé à racines simples.</p>
+        </div>
+
+        <h3>2.3 Endomorphisme induit</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Polynôme minimal d'un endomorphisme induit</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) (où \(E\) est de dimension finie), soit \(F\) un sous-espace vectoriel de \(E\) stable par \(u\) et soit \(\tilde{u}_{F}\) l'endomorphisme de \(F\) induit par \(u\).</p>
+            <p>Le polynôme minimal de \(\tilde{u}_{F}\) divise alors le polynôme minimal de \(u\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Endomorphisme induit et diagonalisation</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) (où \(E\) est de dimension finie), soit \(F\) un sous-espace vectoriel de \(E\) stable par \(u\) et soit \(\tilde{u}_{F}\) l'endomorphisme de \(F\) induit par \(u\).</p>
+            <p>Si \(u\) est diagonalisable alors \(\tilde{u}_{F}\) est diagonalisable.</p>
+        </div>
+
+        <h3>2.4 Codiagonalisation (H.P.)</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Codiagonalisation (H.P.)</h3>
+            <p>Soient \(u\) et \(v\) deux endomorphismes diagonalisables d'un espace vectoriel \(E\) de dimension finie.</p>
+            <p>\(u\) et \(v\) commutent si, et seulement si, ils sont diagonalisables dans une même base.</p>
+        </div>
+
+        <h3>2.5 Sous-espaces caractéristiques</h3>
+        <h4>2.5.1 Définition et dimension</h4>
+
+        <div class="box definition">
+            <h3>Définition 5. Sous-espaces caractéristiques d'un endomorphisme</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) et soit \(\lambda\) une valeur propre de \(u\) d'ordre de multiplicité \(\alpha\).</p>
+            <p>Alors \(\ker((u-\lambda Id)^{\alpha})\) est appelé sous-espace caractéristique de \(u\) associé à \(\lambda\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Dimension d'un sous-espace caractéristique</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) et soit \(\lambda\) une valeur propre de \(u\) d'ordre de multiplicité \(\alpha\).</p>
+            <p>Le sous-espace caractéristique \(\ker((u-\lambda Id)^{\alpha})\) est de dimension \(\alpha\).</p>
+        </div>
+
+        <h4>2.5.2 Somme des sous-espaces caractéristiques</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 9.</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\), alors :</p>
+            <p>i. les sous-espaces caractéristiques de \(u\) sont en somme directe ;</p>
+            <p>ii. la somme (directe) des sous-espaces caractéristiques de \(u\) est égale à \(E\) si, et seulement si, \(\chi_{u}\) est scindé sur \(\mathbb{K}\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Diagonalisation par blocs d'un endomorphisme de polynôme caractéristique scindé sur \(\mathbb{K}\)</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) de polynôme caractéristique scindé sur \(\mathbb{K}\).</p>
+            <p>Soient \(\lambda_{1},...,\lambda_{p}\) les valeurs propres distinctes de \(u\) d'ordres de multiplicité \(\alpha_{1},...,\alpha_{p}\).</p>
+            <p>Il existe alors une base de \(E\) dans laquelle la matrice de \(u\) est diagonale par blocs de la forme :</p>
+            <p style="text-align: center;">
+                \(\text{mat}(u)=\begin{pmatrix}B_{1}&0&0\\ 0&\dots&0\\ 0&0&B_{p}\end{pmatrix}\)
+            </p>
+            <p>où, pour tout \(k\in\llbracket 1,p \rrbracket\), le bloc diagonal \(B_{k}\) est une matrice triangulaire supérieure de \(\mathcal{M}_{\alpha_{k}}(\mathbb{K})\) dont les coefficients diagonaux sont tous égaux à \(\lambda_{k}\) :</p>
+            <p style="text-align: center;">
+                \(B_{k}=\begin{pmatrix}\lambda_{k}&?&?\\ 0&\dots&?\\ 0&0&\lambda_{k}\end{pmatrix}\)
+            </p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Décomposition de Dunford (H.P.)</h3>
+            <p>Soit \(u\in\mathcal{L}(E)\) de polynôme caractéristique scindé sur \(\mathbb{K}\).</p>
+            <p>Il existe alors un endomorphisme diagonalisable \(d\) et un endomorphisme nilpotent \(n\) qui commutent et tels que \(u=d+n\).</p>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ],
+                throwOnError : false
+            });
+        });
+    </script>
+</body>
+</html>

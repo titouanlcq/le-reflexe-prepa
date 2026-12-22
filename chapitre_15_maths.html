@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 15 : Variables aléatoires discrètes</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 15 : Variables aléatoires discrètes</h1>
+            <p>Cours élève complet : Lois discrètes, couples, vecteurs aléatoires, espérance, variance, covariance et fonctions génératrices</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <h2>1. Variables aléatoires discrètes</h2>
+
+        <div class="box definition">
+            <h3>Définition 1. Variable aléatoire discrète</h3>
+            <p>On appelle <strong>variable aléatoire discrète</strong> sur l'espace probabilisable $(\Omega, \tau)$ toute application $X$ définie de $\Omega$ dans un ensemble $E$ telle que les deux propriétés suivantes soient vérifiées :</p>
+            <ul>
+                <li><strong>i.</strong> L'ensemble $X(\Omega)$ est au plus dénombrable ;</li>
+                <li><strong>ii.</strong> Pour tout $x\in X(\Omega)$, $X^{-1}(\{x\})\in\tau$.</li>
+            </ul>
+            <p><em>Vocabulaire :</em></p>
+            <ul>
+                <li>Si $X(\Omega)\subset\mathbb{R}$, $X$ est dite <strong>réelle</strong>.</li>
+                <li>Si $X(\Omega)$ est fini, $X$ est dite <strong>finie</strong>.</li>
+                <li>Si $X(\Omega)$ est dénombrable, $X$ est dite <strong>dénombrable</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Événement $[X \in A]$</h3>
+            <p>Soit $X$ une variable aléatoire discrète sur $(\Omega, \tau)$ à valeurs dans $E$, pour toute partie $A$ de $E$, l'ensemble $X^{-1}(A)$ est un événement noté $[X\in A]$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 2. Variable aléatoire indicatrice d'un événement</h3>
+            <p>Soit $A$ un événement, la fonction notée $\mathbf{1}_{A}$ définie sur $\Omega$ par :</p>
+            $$\mathbf{1}_{A}(\omega) = \begin{cases} 1 & \text{si } \omega \in A \\ 0 & \text{sinon} \end{cases}$$
+            <p>est une variable aléatoire discrète sur $(\Omega, \tau)$ dite <strong>variable aléatoire indicatrice</strong> de $A$.</p>
+        </div>
+
+        <h3>1.1 Loi de probabilité</h3>
+
+        <div class="box definition">
+            <h3>Définition 3. Loi de probabilité</h3>
+            <p>Soit $X$ une variable aléatoire discrète sur l'espace probabilisé $(\Omega,\tau,P)$, on considère l'application suivante :</p>
+            $$P_X : \mathcal{P}(X(\Omega)) \rightarrow [0,1]$$
+            $$A \mapsto P(X\in A)$$
+            <p>Cette application $P_{X}$ est alors une probabilité sur $(X(\Omega), \mathcal{P}(X(\Omega)))$ appelée <strong>loi de probabilité</strong> de $X$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Système complet d'événements et distribution de probabilité</h3>
+            <p>Soit $X$ une variable aléatoire discrète sur l'espace probabilisé $(\Omega,\tau,P)$ alors :</p>
+            <ul>
+                <li>La famille $([X=x])_{x\in X(\Omega)}$ est un système complet d'événements appelé <strong>système complet d'événements associé à $X$</strong> ;</li>
+                <li>On a $\sum_{x\in X(\Omega)}P(X=x)=1$ (i.e. la famille $(P(X=x))_{x\in X(\Omega)}$ est une distribution discrète de probabilités) ;</li>
+                <li>La loi de $X$ est donnée par : $\forall A\subset X(\Omega), \ P(X\in A)=\sum_{x\in A}P(X=x)$.</li>
+            </ul>
+            <p><em>Notation :</em> Si deux variables aléatoires suivent la même loi, on note $X\sim Y$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Loi de $Y=f(X)$</h3>
+            <p>Soit $X$ une variable aléatoire discrète sur l'espace probabilisé $(\Omega, \tau, P)$ and soit $f$ une fonction définie sur $X(\Omega)$.</p>
+            <p>Posons $Y=f\circ X$, alors $Y$ est une variable aléatoire discrète sur $(\Omega, \tau, P)$ notée usuellement $f(X)$ et dont la loi est donnée par la distribution discrète de probabilités suivante :</p>
+            $$\forall y\in f(X(\Omega)), \quad P(Y=y)=\sum_{x\in f^{-1}(\{y\})}P(X=x)$$
+        </div>
+
+        <h3>1.2 Lois usuelles</h3>
+        <p>Les variables considérées sont définies sur un espace probabilisé $(\Omega, \tau, P)$.</p>
+
+        <div class="box definition">
+            <h3>Définition 4. Loi géométrique</h3>
+            <p>On dit qu'une variable aléatoire discrète $X$ suit la <strong>loi géométrique</strong> de paramètre $p$ (où $p\in]0,1[$) et on note $X\sim\mathcal{G}(p)$ si :</p>
+            $$X(\Omega)=\mathbb{N}^* \quad \text{et} \quad \forall n\in\mathbb{N}^*, \quad P(X=n)=p(1-p)^{n-1}$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 5. Loi de Poisson</h3>
+            <p>On dit qu'une variable aléatoire discrète $X$ suit la <strong>loi de Poisson</strong> de paramètre $\lambda$ (où $\lambda\in]0,+\infty[$) et on note $X\sim\mathcal{P}(\lambda)$ si :</p>
+            $$X(\Omega)=\mathbb{N} \quad \text{et} \quad \forall n\in\mathbb{N}, \quad P(X=n)=e^{-\lambda}\frac{\lambda^{n}}{n!}$$
+        </div>
+
+        <h2>2. Couples et familles de variables aléatoires</h2>
+
+        <h3>2.1 Couple de variables aléatoires</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Définition du couple</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes sur l'espace probabilisable $(\Omega, \tau)$. La fonction notée $(X, Y)$ définie sur $\Omega$ par $(X,Y)(\omega)=(X(\omega),Y(\omega))$ est alors une variable aléatoire discrète à valeurs dans $X(\Omega)\times Y(\Omega)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Système complet associé</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes sur l'espace probabilisable $(\Omega, \tau)$. La famille $([X=x]\cap[Y=y])_{(x,y)\in X(\Omega)\times Y(\Omega)}$ est alors un système complet d'événements appelé <strong>système complet d'événements associé au couple $(X,Y)$</strong>.</p>
+        </div>
+
+        <h4>2.1.1 Loi conjointe, lois marginales et lois conditionnelles</h4>
+        <p>Toutes les variables aléatoires considérées sont définies sur l'espace probabilisé $(\Omega, \tau, P)$.</p>
+
+        <div class="box definition">
+            <h3>Définition 6. Loi conjointe</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes, on appelle <strong>loi conjointe</strong> de $X$ et $Y$ la loi du couple $(X,Y)$. Cette loi est entièrement déterminée par la distribution discrète de probabilités suivante :</p>
+            $$(P([X=x]\cap[Y=y]))_{(x,y)\in X(\Omega)\times Y(\Omega)}$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 7. Lois marginales</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes, les lois de $X$ et de $Y$ sont appelées <strong>lois marginales</strong> du couple $(X, Y)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Lien entre loi conjointe et lois marginales</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes, on a :</p>
+            <ul>
+                <li>$\forall x\in X(\Omega), \quad P(X=x)=\sum_{y\in Y(\Omega)}P([X=x]\cap[Y=y])$ ;</li>
+                <li>$\forall y\in Y(\Omega), \quad P(Y=y)=\sum_{x\in X(\Omega)}P([X=x]\cap[Y=y])$ .</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 8. Lois conditionnelles</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes, alors :</p>
+            <ul>
+                <li>Pour tout $x\in X(\Omega)$ tel que $P(X=x)\ne0$, la loi conditionnelle de $Y$ sachant $[X=x]$ est la loi de $Y$ dans l'espace probabilisé $(\Omega,\tau,P_{[X=x]})$, donnée par :
+                    $$ \forall y\in Y(\Omega), \quad P_{[X=x]}(Y=y)=\frac{P([X=x]\cap[Y=y])}{P(X=x)} $$
+                </li>
+                <li>Pour tout $y\in Y(\Omega)$ tel que $P(Y=y)\ne0$, la loi conditionnelle de $X$ sachant $[Y=y]$ est la loi de $X$ dans l'espace probabilisé $(\Omega,\tau,P_{[Y=y]})$, donnée par :
+                    $$ \forall x\in X(\Omega), \quad P_{[Y=y]}(X=x)=\frac{P([X=x]\cap[Y=y])}{P(Y=y)} $$
+                </li>
+            </ul>
+        </div>
+
+        <h4>2.1.2 Indépendance</h4>
+
+        <div class="box definition">
+            <h3>Définition 9. Variables indépendantes</h3>
+            <p>Deux variables aléatoires discrètes $X$ et $Y$ sont dites <strong>indépendantes</strong> si :</p>
+            $$\forall(x,y)\in X(\Omega)\times Y(\Omega), \quad P([X=x]\cap[Y=y])=P(X=x)P(Y=y)$$
+            <p><em>Notation :</em> Si $X$ et $Y$ sont indépendantes, on note $X \perp \!\! \perp Y$ (ou $X \text{ ⫫ } Y$).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Propriétés de l'indépendance</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes à valeurs dans $E$ et $F$ indépendantes, on a alors :</p>
+            <ul>
+                <li>Pour toutes parties $A$ de $E$ et $B$ de $F$ :
+                    $$P([X\in A]\cap[Y\in B])=P(X\in A)P(Y\in B)$$
+                </li>
+                <li>Pour toutes fonctions $f$ et $g$ définies respectivement sur $X(\Omega)$ et $Y(\Omega)$, les variables aléatoires $f(X)$ et $g(Y)$ sont indépendantes.</li>
+            </ul>
+        </div>
+
+        <h3>2.2 Vecteurs aléatoires discrets</h3>
+        <p>Toutes les variables considérées sont définies sur l'espace probabilisé $(\Omega, \tau, P)$.</p>
+
+        <div class="box definition">
+            <h3>Définition et loi</h3>
+            <p>Pour $X_{1},...,X_{n}$ des variables aléatoires discrètes, on peut définir la variable aléatoire $(X_{1},...,X_{n})$ à valeurs dans $X_{1}(\Omega)\times\cdot\cdot\cdot\times X_{n}(\Omega)$.</p>
+            <p>La loi de $(X_{1},...,X_{n})$ est caractérisée par la donnée, pour tout $(x_{1},...,x_{n})\in X_{1}(\Omega)\times\cdot\cdot\cdot\times X_{n}(\Omega)$, de la probabilité :</p>
+            $$P([X_{1}=x_{1}]\cap\cdot\cdot\cdot\cap[X_{n}=x_{n}])$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 10. Famille de variables indépendantes</h3>
+            <p>Les variables aléatoires discrètes $X_{1},...,X_{n}$ sont dites <strong>indépendantes</strong> si, pour tout $(x_{1},...,x_{n})\in X_{1}(\Omega)\times\cdot\cdot\cdot\times X_{n}(\Omega)$ :</p>
+            $$P([X_{1}=x_{1}]\cap\cdot\cdot\cdot\cap[X_{n}=x_{n}])=P(X_{1}=x_{1})\cdot\cdot\cdot P(X_{n}=x_{n})$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Manipulation de familles indépendantes</h3>
+            <p>Soient des variables aléatoires discrètes $X_{1},...,X_{n}$ indépendantes à valeurs dans $E_{1},...,E_{n}$, alors :</p>
+            <ul>
+                <li>Pour toutes parties $A_{1},...,A_{n}$ de $E_{1},...,E_{n}$ :
+                    $$P([X_{1}\in A_{1}]\cap\cdot\cdot\cdot\cap[X_{n}\in A_{n}])=P(X_{1}\in A_{1})\cdot\cdot\cdot P(X_{n}\in A_{n})$$
+                </li>
+                <li>Pour toutes fonctions $f_{1},...,f_{n}$ définies respectivement sur $X_{1}(\Omega),...,X_{n}(\Omega)$, les variables aléatoires $f_{1}(X_{1}),...,f_{n}(X_{n})$ sont indépendantes.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Sous-familles</h3>
+            <p>Soient des variables aléatoires discrètes $X_{1},...,X_{n}$ indépendantes, toute sous-famille de $(X_{1},...,X_{n})$ est alors formée de variables indépendantes.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Lemme des coalitions</h3>
+            <p>Soient des variables aléatoires discrètes $X_{1},...,X_{n}$ indépendantes, soit $m\in[[1,n-1]]$ et soient des fonctions $f$ et $g$ définies respectivement sur $X_{1}(\Omega)\times\cdot\cdot\cdot\times X_{m}(\Omega)$ et $X_{m+1}(\Omega)\times\cdot\cdot\cdot\times X_{n}(\Omega)$.</p>
+            <p>Les variables aléatoires $f(X_{1},...,X_{m})$ et $g(X_{m+1},...,X_{n})$ sont alors indépendantes.</p>
+        </div>
+
+        <h4>2.2.1 Suites de variables aléatoires indépendantes</h4>
+
+        <div class="box definition">
+            <h3>Définition 11. Suite indépendante</h3>
+            <p>On appelle <strong>suite de variables aléatoires discrètes indépendantes</strong> toute suite de variables aléatoires discrètes $(X_{i})_{i\in\mathbb{N}}$ telle que, pour tout $N\in\mathbb{N}$, les variables aléatoires $X_{0},...,X_{N}$ soient indépendantes.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Existence</h3>
+            <p>Soit une suite $(\mathcal{L}_{i})_{i\in\mathbb{N}}$ de lois de probabilités discrètes, il existe alors un espace probabilisé $(\Omega,\tau,P)$ et une suite $(X_{i})_{i\in\mathbb{N}}$ de variables aléatoires indépendantes définies sur cet espace telle que :</p>
+            $$\forall i\in\mathbb{N}, \quad X_{i}\sim\mathcal{L}_{i}$$
+        </div>
+
+        <h2>3. Espérance, variance et covariance</h2>
+        <p>Toutes les variables aléatoires considérées sont définies sur l'espace probabilisé $(\Omega, \tau, P)$.</p>
+
+        <h3>3.1 Espérance</h3>
+
+        <div class="box definition">
+            <h3>Définition 12. Espérance d'une variable positive</h3>
+            <p>Soit $X$ une variable aléatoire discrète à valeurs dans $\mathbb{R}_{+}\cup\{+\infty\}$. On définit l'espérance de $X$, notée $E(X)$, comme la somme (définie dans $\mathbb{R}_{+}\cup\{+\infty\}$) de la famille $(xP(X=x))_{x\in X(\Omega)}$, i.e. :</p>
+            $$E(X)=\sum_{x\in X(\Omega)}xP(X=x)$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 13. Espérance d'une variable complexe</h3>
+            <p>Soit $X$ une variable aléatoire discrète complexe, alors :</p>
+            <ul>
+                <li>On dit que $X$ est <strong>d'espérance finie</strong> si la famille $(xP(X=x))_{x\in X(\Omega)}$ est sommable ;</li>
+                <li>Si $X$ est d'espérance finie, on définit l'espérance de $X$, notée $E(X)$, par :
+                    $$E(X)=\sum_{x\in X(\Omega)}xP(X=x)$$
+                </li>
+            </ul>
+            <p><em>Notation :</em> Si $X$ est une variable aléatoire complexe d'espérance finie, on note $X\in\mathcal{L}^{1}$.</p>
+            <p><em>Vocabulaire :</em> Une variable aléatoire d'espérance nulle est dite <strong>centrée</strong>.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Cas des variables à valeurs dans $\mathbb{N}\cup\{+\infty\}$</h3>
+            <p>Soit $X$ une variable aléatoire à valeurs dans $\mathbb{N}\cup\{+\infty\}$, on a alors :</p>
+            $$E(X)=\sum_{k\in\mathbb{N}^{*}}P(X\ge k)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Espérance pour les lois usuelles</h3>
+            <ul>
+                <li>Une variable aléatoire $X$ suivant la loi $\mathcal{G}(p)$ est d'espérance finie donnée par $E(X)=\frac{1}{p}$.</li>
+                <li>Une variable aléatoire $X$ suivant la loi $\mathcal{P}(\lambda)$ est d'espérance finie donnée par $E(X)=\lambda$.</li>
+            </ul>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Théorème de transfert</h3>
+            <p>Soit $X$ une variable aléatoire discrète et soit $f$ une fonction définie de $X(\Omega)$ dans $\mathbb{C}$, alors :</p>
+            <ul>
+                <li>La variable aléatoire $f(X)$ est d'espérance finie si, et seulement si, la famille $(f(x)P(X=x))_{x\in X(\Omega)}$ est sommable ;</li>
+                <li>Si $f(X)$ est d'espérance finie, on a :
+                    $$E(f(X))=\sum_{x\in X(\Omega)}f(x)P(X=x)$$
+                </li>
+            </ul>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Linéarité de l'espérance</h3>
+            <p>Soient deux variables aléatoires discrètes réelles $X$ et $Y$ d'espérances finies et soient deux réels $\lambda$ et $\mu$, la variable aléatoire $\lambda X+\mu Y$ est d'espérance finie et :</p>
+            $$E(\lambda X+\mu Y)=\lambda E(X)+\mu E(Y)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Comparaison</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes réelles telles que $|X|\le Y$. Si $Y$ est d'espérance finie alors $X$ est d'espérance finie.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Positivité</h3>
+            <p>Soit $X$ une variable aléatoire discrète positive, son espérance est alors positive. De plus, $E(X)=0$ si, et seulement si, $X$ est presque sûrement nulle.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Croissance</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes réelles d'espérances finies telles que $X\le Y$, on a alors $E(X)\le E(Y)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Espérance d'un produit</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes réelles, alors :</p>
+            <ul>
+                <li>La variable aléatoire $XY$ est d'espérance finie si, et seulement si, la famille $(xyP([X=x]\cap[Y=y]))_{(x,y)\in X(\Omega)\times Y(\Omega)}$ est sommable.</li>
+                <li>Si $XY$ est d'espérance finie, on a :
+                    $$E(XY)=\sum_{(x,y)\in X(\Omega)\times Y(\Omega)} xyP([X = x] \cap [Y = y])$$
+                </li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Espérance du produit de variables indépendantes</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires discrètes réelles indépendantes et d'espérances finies. La variable aléatoire $XY$ est alors d'espérance finie et on a :</p>
+            $$E(XY)=E(X)E(Y)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Inégalité de Markov</h3>
+            <p>Soit $X$ une variable aléatoire discrète positive d'espérance finie, on a alors :</p>
+            $$\forall\alpha\in\mathbb{R}_{+}^{*}, \quad P(X\ge\alpha)\le\frac{E(X)}{\alpha}$$
+        </div>
+
+        <h3>3.2 Variance</h3>
+
+        <h4>3.2.1 Variables de carrés d'espérances finies</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Lien entre $\mathcal{L}^2$ et $\mathcal{L}^1$</h3>
+            <p>Soit $X$ une variable aléatoire discrète complexe. Si $X^{2}$ est d'espérance finie alors $X$ est d'espérance finie.</p>
+            <p><em>Notation :</em> Si $X^{2}$ est d'espérance finie, on note $X\in\mathcal{L}^{2}$. On a donc : $X\in\mathcal{L}^{2}\Rightarrow X\in\mathcal{L}^{1}$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 17. Inégalité de Cauchy-Schwarz</h3>
+            <p>Soient $X$ et $Y$ des éléments de $\mathcal{L}^{2}$, alors la variable $XY$ est dans $\mathcal{L}^{1}$ et on a :</p>
+            $$(E(XY))^{2}\le E(X^{2})E(Y^{2})$$
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 4. Structure vectorielle</h3>
+            <p>L'espace $\mathcal{L}^{2}$ est un sous-espace vectoriel de l'espace $\mathcal{L}^{1}$.</p>
+        </div>
+
+        <h4>3.2.2 Variance et écart-type</h4>
+
+        <div class="box definition">
+            <h3>Définition 14. Variance et écart-type</h3>
+            <p>Soit $X$ un élément de $\mathcal{L}^{2}$, on définit alors :</p>
+            <ul>
+                <li>La <strong>variance</strong> de $X$, notée $V(X)$ par : $V(X)=E((X-E(X))^{2})$ ;</li>
+                <li>L'<strong>écart-type</strong> de $X$, notée $\sigma(X)$, par : $\sigma(X)=\sqrt{V(X)}$.</li>
+            </ul>
+            <p><em>Vocabulaire :</em> Une variable aléatoire admettant une variance égale à 1 est dite <strong>réduite</strong>.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 18. Formule de Koenig-Huyghens</h3>
+            <p>Soit $X$ un élément de $\mathcal{L}^{2}$, on a alors : $V(X)=E(X^{2})-E(X)^{2}$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 19. Variable de variance nulle</h3>
+            <p>Soit $X$ un élément de $\mathcal{L}^{2}$. La variance de $X$ est nulle si, et seulement si, $X$ est presque sûrement constante.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 20. Variance pour les lois usuelles</h3>
+            <ul>
+                <li>Une variable aléatoire $X$ suivant la loi $\mathcal{G}(p)$ admet une variance donnée par $V(X)=\frac{1-p}{p^{2}}$.</li>
+                <li>Une variable aléatoire $X$ suivant la loi $\mathcal{P}(\lambda)$ admet une variance donnée par $V(X)=\lambda$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 21. Variance de $aX+b$</h3>
+            <p>Soit $X$ une variable aléatoire discrète réelle admettant une variance et soient deux réels $a$ et $b$, alors la variable aléatoire $aX+b$ admet une variance et on a $V(aX+b)=a^{2}V(X)$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 5. Variable réduite et centrée réduite</h3>
+            <p>Soit $X$ dans $\mathcal{L}^{2}$ de variance non nulle, alors :</p>
+            <ul>
+                <li>La variable $\frac{X}{\sigma(X)}$ est de variance égale à 1, elle est dite <strong>variable réduite</strong> associée à $X$ ;</li>
+                <li>La variable $\frac{X-E(X)}{\sigma(X)}$ est d'espérance nulle et de variance égale à 1, elle est dite <strong>variable centrée réduite</strong> associée à $X$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 22. Inégalité de Bienaymé-Tchebychev</h3>
+            <p>Soit $X$ dans $\mathcal{L}^{2}$, on a alors :</p>
+            $$\forall\epsilon>0, \quad P(|X-E(X)|\ge\epsilon)\le\frac{V(X)}{\epsilon^{2}}$$
+        </div>
+
+        <h4>3.2.3 Covariance</h4>
+
+        <div class="box definition">
+            <h3>Définition 15. Covariance de deux variables aléatoires</h3>
+            <p>Soient $X$ et $Y$ dans $\mathcal{L}^{2}$, la variable $(X-E(X))(Y-E(Y))$ est alors d'espérance finie et on définit la <strong>covariance</strong> de $X$ et $Y$, notée $\text{Cov}(X, Y)$, par :</p>
+            $$\text{Cov}(X,Y)=E((X-E(X))(Y-E(Y)))$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 23. Formule de Koenig-Huyghens</h3>
+            <p>Soient $X$ et $Y$ dans $\mathcal{L}^{2}$, on a alors : $\text{Cov}(X,Y)=E(XY)-E(X)E(Y)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 24. Propriétés de la covariance</h3>
+            <p>La covariance est une forme bilinéaire symétrique positive sur $\mathcal{L}^{2}$. Par l'inégalité de Cauchy-Schwarz, on a donc pour tous $X$ et $Y$ dans $\mathcal{L}^{2}$ :</p>
+            $$(\text{Cov}(X,Y))^{2}\le V(X)V(Y)$$
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 6. Variables indépendantes</h3>
+            <p>Soient $X$ et $Y$ deux variables aléatoires indépendantes de $\mathcal{L}^{2}$, ces variables aléatoires admettent alors une covariance nulle (elles sont non corrélées).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 25. Variance d'une somme</h3>
+            <p>Soient $X_{1},...,X_{n}$ des variables aléatoires dans $\mathcal{L}^{2}$, on a alors :</p>
+            $$V(X_{1}+\cdot\cdot\cdot+X_{n})=\sum_{k=1}^{n}V(X_{k})+2\sum_{1\le i<j\le n}\text{Cov}(X_{i},X_{j})$$
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 7. Variance d'une somme de variables non corrélées</h3>
+            <p>Soient $X_{1},...,X_{n}$ des variables aléatoires non corrélées dans $\mathcal{L}^{2}$, on a alors :</p>
+            $$V(X_{1}+\cdot\cdot\cdot+X_{n})=\sum_{k=1}^{n}V(X_{k})$$
+        </div>
+
+        <h4>3.2.4 Loi faible des grands nombres</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 26. Loi faible des grands nombres</h3>
+            <p>Soit $(X_{n})_{n\in\mathbb{N}^*}$ une suite de variables aléatoires indépendantes dans $\mathcal{L}^{2}$ suivant toutes la même loi. Notons $m$ l'espérance commune à ces variables et, pour tout $n\in\mathbb{N}^*$, $S_{n}=\sum_{k=1}^{n}X_{k}$. On a alors :</p>
+            $$\forall\epsilon>0, \quad \lim_{n\rightarrow+\infty}P\left(\left|\frac{S_{n}}{n}-m\right|\ge\epsilon\right)=0$$
+        </div>
+
+        <h2>4. Fonctions génératrices</h2>
+        <p>Toutes les variables aléatoires considérées dans cette section sont définies sur l'espace probabilisé $(\Omega, \tau, P)$ et sont à valeurs dans $\mathbb{N}$.</p>
+
+        <h3>4.1 Définition</h3>
+
+        <div class="box definition">
+            <h3>Définition 16. Fonction génératrice</h3>
+            <p>La <strong>fonction génératrice</strong> d'une variable aléatoire discrète entière $X$, notée $G_{X}$, est la somme de la série entière réelle $\sum P(X=n)t^{n}$ i.e. :</p>
+            $$G_{X} : t\mapsto\sum_{n=0}^{+\infty}P(X=n)t^{n}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 27. Propriétés de la fonction génératrice</h3>
+            <p>Soit $X$ une variable aléatoire discrète entière de fonction génératrice $G_{X}$, alors :</p>
+            <ul>
+                <li>Le rayon de convergence $R$ de la série entière $\sum P(X=n)t^{n}$ est supérieur ou égal à 1 ;</li>
+                <li>$\forall t\in]-R, R[, \quad G_{X}(t)=E(t^{X})$ ;</li>
+                <li>La fonction $G_{X}$ est définie et continue au moins sur $[-1,1]$ (même si $R=1$).</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 28. Obtention de la loi</h3>
+            <p>Soit $X$ une variable aléatoire discrète entière de fonction génératrice $G_{X}$, on a alors :</p>
+            $$\forall n\in\mathbb{N}, \quad P(X=n)=\frac{G_{X}^{(n)}(0)}{n!}$$
+        </div>
+
+        <h3>4.2 Lien à l'espérance et à la variance</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 29. Espérance</h3>
+            <p>Soit $X$ une variable aléatoire discrète entière de fonction génératrice $G_{X}$, alors :</p>
+            <ul>
+                <li>La variable $X$ est d'espérance finie si, et seulement si, la fonction $G_{X}$ est dérivable en 1 ;</li>
+                <li>Si $X$ est d'espérance finie alors $E(X)={G_{X}}^{\prime}(1)$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 30. Variance</h3>
+            <p>Soit $X$ une variable aléatoire discrète entière de fonction génératrice $G_{X}$, alors :</p>
+            <ul>
+                <li>La variable $X$ est dans $\mathcal{L}^{2}$ si, et seulement si, la fonction $G_{X}$ est deux fois dérivable en 1 ;</li>
+                <li>Si $X$ est dans $\mathcal{L}^{2}$ alors $E(X^{2})={G_{X}}^{\prime\prime}(1)+{G_{X}}^{\prime}(1)$.</li>
+            </ul>
+        </div>
+
+        <h3>4.3 Fonction génératrice d'une somme de variables aléatoires indépendantes</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 31. Produit des fonctions génératrices</h3>
+            <p>Soient $X_{1},...,X_{n}$ des variables aléatoires discrètes entières indépendantes de fonctions génératrices $G_{X_{1}},...,G_{X_{n}}$. La fonction génératrice de $S=X_{1}+\cdot\cdot\cdot+X_{n}$ est alors :</p>
+            $$G_{S}=G_{X_{1}}\cdot\cdot\cdot G_{X_{n}}$$
+        </div>
+    </main>
+
+</body>
+</html>

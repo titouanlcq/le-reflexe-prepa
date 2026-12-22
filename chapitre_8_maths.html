@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 8 : Fonctions vectorielles de la variable réelle - Dérivation et Intégration</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 8 : Fonctions vectorielles de la variable réelle - dérivation et intégration</h1>
+            <p>Cours élève complet : Dérivabilité, opérations, intégration, théorèmes fondamentaux et formules de Taylor</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+        
+        <div class="box cadre">
+            <p><strong>Cadre :</strong> Sans autre indication, $E$, $F$ et $G$ sont des $\mathbb{K}$-espaces vectoriels de dimension finie sur chacun desquels la norme est indifféremment notée $\|\cdot\|$.</p>
+            <p>$I$ désigne un intervalle de $\mathbb{R}$ d'intérieur non vide.</p>
+            <p>On rappelle que, dans une base $\mathcal{B}=(e_{1},...,e_{n})$ de $E$, toute fonction $f$ de $I$ dans $E$ se décompose comme $f=f_{1}e_{1}+\dots+f_{n}e_{n}$ où les fonctions $f_{1},...,f_{n}$ sont les applications coordonnées de $f$ relativement à $\mathcal{B}$.</p>
+        </div>
+
+        <h2>1. Dérivation</h2>
+        <h3>1.1 Dérivée ponctuelle</h3>
+
+        <div class="box definition">
+            <h3>Définition 1. Dérivée en un point</h3>
+            <p>Soit une fonction $f$ de $I$ dans $E$ et soit $a\in I$, on dit que $f$ est dérivable en $a$ si le terme $\frac{f(t)-f(a)}{t-a}$ admet une limite dans $E$ quand $t$ tend vers $a$, cette limite est alors appelée dérivée de $f$ en $a$ et est notée $f^{\prime}(a)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Utilisation des fonctions coordonnées</h3>
+            <p>Soit une fonction $f$ de $I$ dans $E$ dont les fonctions coordonnées relativement à une base $\mathcal{B}=(e_{1},...,e_{n})$ de $E$ sont notées $f_{1},...,f_{n}$ et soit $a\in I$ alors :</p>
+            <ul>
+                <li>la fonction $f$ est dérivable en $a$ si, et seulement si, les fonctions $f_{1},...,f_{n}$ sont dérivables en $a$ ;</li>
+                <li>si $f$ est dérivable en $a$, alors $f^{\prime}(a)=f_{1}^{\prime}(a)e_{1}+\dots+f_{n}^{\prime}(a)e_{n}$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Développement limité à l'ordre 1</h3>
+            <p>Soit une fonction $f$ de $I$ dans $E$, soit $a\in I$ and soit $L\in E$.</p>
+            <p>Cette fonction $f$ est alors dérivable en $a$ avec $f^{\prime}(a)=L$ si, et seulement si, au voisinage de $a$, $f(t)$ s'écrit :</p>
+            $$f(t)=f(a)+(t-a)L+(t-a)\epsilon(t) \quad \text{où} \quad \lim_{t\rightarrow a}(\epsilon(t))=0$$
+        </div>
+
+        <h3>1.2 Dérivée sur un intervalle</h3>
+
+        <div class="box definition">
+            <h3>Définition 2. Dérivabilité et classe $\mathcal{C}^1$ sur un intervalle</h3>
+            <p>Soit une fonction $f$ de $I$ dans $E$, on dit que :</p>
+            <ul>
+                <li>$f$ est dérivable sur $I$ si elle est dérivable en tout point de $I$, on définit alors sa fonction dérivée $f'$ sur $I$ qui à tout $t$ de $I$ associe $f^{\prime}(t)$.</li>
+                <li>$f$ est de classe $\mathcal{C}^{1}$ sur $I$ si $f$ est dérivable sur $I$ et si $f^{\prime}$ est continue sur $I$.</li>
+            </ul>
+            <p><strong>Notations :</strong> l'ensemble des fonctions définies et dérivables sur $I$ à valeurs dans $E$ se note $\mathcal{D}(I,E)$ et l'ensemble des fonctions de classe $\mathcal{C}^{1}$ sur $I$ à valeurs dans $E$ se note $\mathcal{C}^{1}(I,E)$.</p>
+        </div>
+
+        <h3>1.3 Opérations sur les fonctions dérivables</h3>
+        <h4>1.3.1 Combinaisons linéaires</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Linéarité de la dérivation</h3>
+            <p>Soient $f$ et $g$ deux fonctions de $I$ dans $E$ et soient deux scalaires $\lambda$ et $\mu$, alors :</p>
+            <ul>
+                <li>soit $a\in I$, si $f$ et $g$ sont dérivables en $a$ alors $\lambda f+\mu g$ est dérivable en $a$ et $(\lambda f+\mu g)^{\prime}(a)=\lambda f^{\prime}(a)+\mu g^{\prime}(a)$ ;</li>
+                <li>si $f$ et $g$ sont dérivables sur $I$ alors $\lambda f+\mu g$ est dérivable sur $I$ et $(\lambda f+\mu g)^{\prime}=\lambda f^{\prime}+\mu g^{\prime}$ ;</li>
+                <li>si $f$ et $g$ sont de classe $\mathcal{C}^{1}$ sur $I$ alors $\lambda f+\mu g$ est de classe $\mathcal{C}^{1}$ sur $I$.</li>
+            </ul>
+        </div>
+
+        <h4>1.3.2 Composition par une application linéaire</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Composition par une application linéaire</h3>
+            <p>Soit une fonction $f$ de $I$ dans $E$, et soit $u$ une application linéaire de $E$ dans $F$, alors :</p>
+            <ul>
+                <li>soit $a\in I$, si $f$ est dérivable en $a$ alors $u\circ f$ est dérivable en $a$ et $(u\circ f)^{\prime}(a)=u(f^{\prime}(a))$ ;</li>
+                <li>si $f$ est dérivable sur $I$ alors $u\circ f$ est dérivable sur $I$ et $(u\circ f)^{\prime}=u\circ f^{\prime}$ ;</li>
+                <li>si $f$ est de classe $\mathcal{C}^{1}$ sur $I$ alors $u\circ f$ est de classe $\mathcal{C}^{1}$ sur $I$.</li>
+            </ul>
+        </div>
+
+        <h4>1.3.3 Composition par une application multilinéaire</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Composition par une application bilinéaire</h3>
+            <p>Soit $f$ une fonction de $I$ dans $E$, soit $g$ une fonction de $I$ dans $F$ et soit $B$ une application bilinéaire de $E\times F$ dans $G$.</p>
+            <p>Soit la fonction $h = B\circ(f,g)$ (i.e. $h:t\in I\mapsto B(f(t),g(t))$) alors :</p>
+            <ul>
+                <li>soit $a\in I$, si $f$ et $g$ sont dérivables en $a$ alors $h$ est dérivable en $a$ et $h^{\prime}(a)=B(f^{\prime}(a),g(a))+B(f(a),g^{\prime}(a))$ ;</li>
+                <li>si $f$ et $g$ sont dérivables sur $I$ alors $h$ est dérivable sur $I$ et $h^{\prime}=B\circ(f^{\prime},g)+B\circ(f,g^{\prime})$ ;</li>
+                <li>si $f$ et $g$ sont de classe $\mathcal{C}^{1}$ sur $I$ alors $h$ est de classe $\mathcal{C}^{1}$ sur $I$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Composition par une application multilinéaire</h3>
+            <p>Soient $E_{1},...,E_{p}$ des $\mathbb{K}$-espaces vectoriels de dimension finie et soit $M$ une application $p$-linéaire de $E_{1}\times\dots\times E_{p}$ dans $F$.</p>
+            <p>Soient $f_{1},...,f_{p}$ des fonctions définies sur $I$ à valeurs dans $E_{1},...,E_{p}$.</p>
+            <p>Soit la fonction $h=M\circ(f_{1},...,f_{p})$ (i.e. $h:t\in I\mapsto M(f_{1}(t),...,f_{p}(t))$), alors :</p>
+            <ul>
+                <li>soit $a\in I$, si les fonctions $f_{1},...,f_{p}$ sont dérivables en $a$ alors $h$ est dérivable en $a$ et :
+                $$h^{\prime}(a)=\sum_{k=1}^{p}M(f_{1}(a),...,f_{k-1}(a),f_{k}^{\prime}(a),f_{k+1}(a),...,f_{p}(a))$$</li>
+                <li>si les fonctions $f_{1},...,f_{p}$ sont dérivables sur $I$ alors $h$ est dérivable sur $I$ et :
+                $$h^{\prime}=\sum_{k=1}^{p}M\circ(f_{1},...,f_{k-1},f_{k}^{\prime},f_{k+1},...,f_{p})$$</li>
+                <li>si les fonctions $f_{1},...,f_{p}$ sont de classe $\mathcal{C}^{1}$ sur $I$ alors $h$ est de classe $\mathcal{C}^{1}$ sur $I$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Utilisation du déterminant</h3>
+            <p>Soit $A$ une application de $I$ dans $\mathcal{M}_{n}(\mathbb{K})$. Pour tout $t\in I$ on note $C_{1}(t),...,C_{n}(t)$ les colonnes de $A$.</p>
+            <p>On définit $\Delta:t\mapsto \det(A(t))=|C_{1}(t) \quad \dots \quad C_{n}(t)|$, alors :</p>
+            <ul>
+                <li>soit $t\in I$, si $A$ est dérivable en $t$ alors $\Delta$ est dérivable en $t$ et on a :
+                $$\Delta^{\prime}(t)=\sum_{k=1}^{n}\begin{vmatrix}C_{1}(t) & \dots & C_{k-1}(t) & C_{k}^{\prime}(t) & C_{k+1}(t) & \dots & C_{n}(t)\end{vmatrix}$$</li>
+                <li>si $A$ est dérivable sur $I$ alors $\Delta$ est dérivable sur $I$ (et la formule précédente est valable en tout $t\in I$) ;</li>
+                <li>si $A$ est de classe $\mathcal{C}^{1}$ sur $I$ alors $\Delta$ est de classe $\mathcal{C}^{1}$ sur $I$.</li>
+            </ul>
+        </div>
+
+        <h4>1.3.4 Composition avec une fonction scalaire</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Composition avec une fonction scalaire</h3>
+            <p>Soit $f$ une fonction de $I$ dans $E$ et soit $\varphi$ une fonction de $J$ dans $I$ (où $J$ est un intervalle de $\mathbb{R}$), alors :</p>
+            <ul>
+                <li>soit $a\in J$, si $\varphi$ est dérivable en $a$ et si $f$ est dérivable en $\varphi(a)$ alors $f\circ\varphi$ est dérivable en $a$ et :
+                $$(f\circ\varphi)^{\prime}(a)=\varphi^{\prime}(a).f^{\prime}(\varphi(a))$$</li>
+                <li>si $\varphi$ est dérivable sur $J$ et si $f$ est dérivable sur $I$ alors $f\circ\varphi$ est dérivable sur $J$ et :
+                $$(f\circ\varphi)^{\prime}=\varphi^{\prime}.(f^{\prime}\circ\varphi)$$</li>
+                <li>si $\varphi$ est de classe $\mathcal{C}^{1}$ sur $J$ et si $f$ est de classe $\mathcal{C}^{1}$ sur $I$ alors $f\circ\varphi$ est de classe $\mathcal{C}^{1}$ sur $J$.</li>
+            </ul>
+        </div>
+
+        <h3>1.4 Fonctions de classe $\mathcal{C}^{k}$</h3>
+        <h4>1.4.1 Définitions</h4>
+
+        <div class="box definition">
+            <h3>Définition 3. Dérivées successives</h3>
+            <p>Soit $f$ une fonction de $I$ dans $E$, on définit les dérivées successives de $f$, sous réserve d'existence, par la récurrence suivante :</p>
+            <ul>
+                <li>la dérivée $0$-ième de $f$ est $f^{(0)}=f$ ;</li>
+                <li>pour tout $k\in\mathbb{N}$, si $f$ admet une dérivée $k$-ième sur $I$ notée $f^{(k)}$ et si cette fonction $f^{(k)}$ est dérivable sur $I$, on définit la dérivée $(k+1)$-ième de $f$ par $f^{(k+1)}=(f^{(k)})^{\prime}$.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 4. Fonction de classe $\mathcal{C}^{k}$</h3>
+            <p>Soit une fonction $f$ de $I$ dans $E$, cette fonction est dite de classe $\mathcal{C}^{k}$ sur $I$ si elle admet une dérivée $k$-ième sur $I$ et si la fonction $f^{(k)}$ est continue sur $I$.</p>
+            <p>On note $\mathcal{C}^{k}(I,E)$ l'ensemble des fonctions de classe $\mathcal{C}^{k}$ de $I$ dans $E$.</p>
+        </div>
+
+        <h4>1.4.2 Opérations</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Formule de Leibniz (composition par une application bilinéaire)</h3>
+            <p>Soit $f$ une fonction de classe $\mathcal{C}^{k}$ de $I$ dans $E$, soit $g$ une fonction de classe $\mathcal{C}^{k}$ de $I$ dans $F$ et soit $B$ une application bilinéaire de $E\times F$ dans $G$.</p>
+            <p>L'application $B\circ(f,g)$ est alors de classe $\mathcal{C}^{k}$ sur $I$ et :</p>
+            $$(B\circ(f,g))^{(k)}=\sum_{j=0}^{k}\binom{k}{j}B\circ(f^{(j)},g^{(k-j)})$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Composition avec une application scalaire</h3>
+            <p>Soit $f$ une fonction de classe $\mathcal{C}^{k}$ de $I$ dans $E$ et $\varphi$ une fonction de classe $\mathcal{C}^{k}$ de $J$ dans $I$ (où $J$ est un intervalle de $\mathbb{R}$).</p>
+            <p>L'application $f\circ\varphi$ est alors de classe $\mathcal{C}^{k}$ sur $J$.</p>
+        </div>
+
+        <h2>2. Intégration sur un segment</h2>
+        <p>Dans toute cette partie, $E$ est muni d'une base $\mathcal{B}=(e_{1},...,e_{n})$, pour une fonction $f$ de $I$ dans $E$ on note $f_{1},...,f_{n}$ les applications coordonnées de $f$ relativement à la base $\mathcal{B}$ de $E$.</p>
+        <p>La notion d'application continue par morceaux est définie de la même manière que pour les fonctions à valeurs dans $\mathbb{K}$, on note $\mathcal{C}_{m}(I,E)$ l'ensemble des fonctions continues par morceaux de $I$ dans $E$, c'est un sous-espace vectoriel de $\mathcal{F}(I,E)$.</p>
+        <p>Une fonction $f$ de $I$ dans $E$ est continue par morceaux sur $I$ si, et seulement si, toutes ses applications coordonnées $f_{1},...,f_{n}$ le sont.</p>
+
+        <h3>2.1 Définition</h3>
+
+        <div class="box definition">
+            <h3>Définition 5. Intégrale d'une fonction continue par morceaux</h3>
+            <p>Soit un segment $[a, b]$ de $\mathbb{R}$ et soit $f$ une fonction continue par morceaux sur $[a, b]$ à valeurs dans $E$. On note $f_{1},...,f_{n}$ les applications coordonnées de $f$ relativement à la base $\mathcal{B}=(e_{1},...,e_{n})$ de $E$.</p>
+            <p>On définit l'intégrale de $f$ sur $[a, b]$ notée $\int_{a}^{b}f(t)dt$ par :</p>
+            $$\int_{a}^{b}f(t)dt=\int_{a}^{b}f_{1}(t)dt \cdot e_{1}+\dots+\int_{a}^{b}f_{n}(t)dt \cdot e_{n}$$
+        </div>
+
+        <h3>2.2 Propriétés</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Linéarité de l'intégrale</h3>
+            <p>Soient $f$ et $g$ deux fonctions continues par morceaux sur un segment $[a, b]$ et à valeurs dans $E$, alors :</p>
+            $$\forall(\lambda,\mu)\in\mathbb{K}^{2}, \quad \int_{a}^{b}(\lambda f(t)+\mu g(t))dt=\lambda\int_{a}^{b}f(t)dt+\mu\int_{a}^{b}g(t)dt$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Relation de Chasles</h3>
+            <p>Soit $f$ une fonction continue par morceaux sur un segment $[a, b]$ et à valeurs dans $E$, alors :</p>
+            $$\forall c\in]a,b[, \quad \int_{a}^{b}f(t)dt=\int_{a}^{c}f(t)dt+\int_{c}^{b}f(t)dt$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Sommes de Riemann</h3>
+            <p>Soit $f$ une fonction continue par morceaux sur un segment $[a, b]$ et à valeurs dans $E$, alors :</p>
+            <p>pour tout $n\in\mathbb{N}^{*}$ on appelle somme de Riemann d'ordre $n$ associée à $f$ le vecteur $R_{n}(f)$ défini par :</p>
+            $$R_{n}(f)=\frac{b-a}{n}\sum_{k=0}^{n-1}f\left(a+k\frac{b-a}{n}\right)$$
+            <p>on a alors :</p>
+            $$\lim_{n\rightarrow+\infty}(R_{n}(f))=\int_{a}^{b}f(t)dt$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Inégalité de la moyenne</h3>
+            <p>Soit $f$ une fonction continue par morceaux sur un segment $[a, b]$ et à valeurs dans $E$, alors :</p>
+            $$\left\|\int_{a}^{b}f(t)dt\right\|\le\int_{a}^{b}\|f(t)\|dt$$
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Majoration par la norme infinie</h3>
+            <p>Soit $f$ une fonction continue par morceaux sur un segment $[a, b]$ et à valeurs dans $E$. On note $\|f\|_{\infty}=\sup_{t\in[a,b]}(\|f(t)\|)$, on a alors :</p>
+            $$\left\|\int_{a}^{b}f(t)dt\right\|\le(b-a)\|f\|_{\infty}$$
+        </div>
+
+        <h3>2.3 Théorème fondamental de l'analyse</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Théorème fondamental de l'analyse</h3>
+            <p>Soit $f$ une fonction continue de $I$ dans $E$ et soit $a\in I$.</p>
+            <p>La fonction $F_{a}$ définie sur $I$ par $F_{a}:x\mapsto\int_{a}^{x}f(t)dt$ est l'unique primitive de $f$ sur $I$ qui s'annule en $a$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Existence de primitives et calcul d'intégrale</h3>
+            <p>Soit $f$ une fonction continue de $I$ dans $E$ alors $f$ admet des primitives sur $I$ et pour toute primitive $F$ de $f$ sur $I$ on a :</p>
+            $$\forall(a,b)\in I^{2}, \quad \int_{a}^{b}f(t)dt=F(b)-F(a)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Inégalité des accroissements finis</h3>
+            <p>Soit une fonction $f\in\mathcal{C}^{1}(I,E)$ pour laquelle il existe un réel $M$ tel que, pour tout $t\in I$, $\|f^{\prime}(t)\|\le M$.</p>
+            <p>On a alors :</p>
+            $$\forall(a,b)\in I^{2}, \quad \|f(b)-f(a)\|\le M|b-a|$$
+        </div>
+
+        <h2>3. Formules de Taylor</h2>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Formule de Taylor avec reste intégral</h3>
+            <p>Soit $f\in\mathcal{C}^{n+1}(I,E)$ and soit $(a,b)\in I^{2}$ alors :</p>
+            $$f(b)=\sum_{k=0}^{n}\frac{(b-a)^{k}}{k!}f^{(k)}(a)+\int_{a}^{b}\frac{(b-t)^{n}}{n!}f^{(n+1)}(t)dt$$
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 4. Inégalité de Taylor-Lagrange</h3>
+            <p>Soit $f\in\mathcal{C}^{n+1}(I,E)$, soit $(a,b)\in I^{2}$ et soit $M$ un majorant de $\|f^{(n+1)}(t)\|$ pour $t$ entre $a$ and $b$, alors :</p>
+            $$\left\|f(b)-\sum_{k=0}^{n}\frac{(b-a)^{k}}{k!}f^{(k)}(a)\right\|\le\frac{|b-a|^{n+1}}{(n+1)!}M$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Formule de Taylor-Young</h3>
+            <p>Soit $f\in\mathcal{C}^{n}(I,E)$ et soit $a\in I$. La fonction $f$ admet alors un développement limité à l'ordre $n$ en $a$ donné par la formule :</p>
+            $$f(x)=\sum_{k=0}^{n}\frac{(x-a)^{k}}{k!}f^{(k)}(a)+o_{x\rightarrow a}((x-a)^{n})$$
+        </div>
+    </main>
+
+</body>
+</html>

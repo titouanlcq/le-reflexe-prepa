@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths - Chapitre 4 : Structures algébriques</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 4 : Structures algébriques</h1>
+            <p>Cours complet élève : Groupes, Anneaux, Corps, Polynômes et Algèbres</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: 600;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <h2>1. Structure de groupe</h2>
+        <h3>1.1 Définitions et propriétés générales</h3>
+        <h4>1.1.1 Groupes et sous-groupes</h4>
+
+        <div class="box definition">
+            <h3>Définition 1. Groupe</h3>
+            <p>Soit un ensemble \(G\) muni d'une loi de composition interne notée \(*\). \((G,*)\) est un groupe si les trois propriétés suivantes sont vérifiées :</p>
+            <ol>
+                <li>La loi est associative ;</li>
+                <li>La loi admet un élément neutre dans \(G\) ;</li>
+                <li>Tout élément de \(G\) admet un symétrique dans \(G\) pour la loi \(*\).</li>
+            </ol>
+            <p>Si de plus la loi est commutative, le groupe \(G\) est dit commutatif (ou abélien).</p>
+        </div>
+
+        <div class="box info">
+            <h3>Notations usuelles pour des lois dites additives ou multiplicatives</h3>
+            <ul>
+                <li><strong>Loi additive (+) :</strong> On parle de groupe additif, cela suppose toujours que cette loi \(+\) est commutative. Le neutre est alors en général noté \(0\) et pour un élément \(a \in G\) le symétrique est noté \(-a\). De plus, pour un entier \(n \in \mathbb{N}^*\), on note \(\underbrace{a + \dots + a}_{n \text{ fois}} = n\,a\).</li>
+                <li><strong>Loi multiplicative (\(\cdot\)) :</strong> On parle de groupe multiplicatif, cela ne suppose pas que cette loi soit commutative. Le neutre est alors en général noté \(e\) (ou \(1\)) et pour un élément \(a \in G\) le symétrique est noté \(a^{-1}\). De plus, pour un entier \(n \in \mathbb{N}^*\), on note \(\underbrace{a \cdot \dots \cdot a}_{n \text{ fois}} = a^n\).</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Simplification</h3>
+            <p>Dans un groupe, tout élément est simplifiable à gauche et à droite, i.e. si \((G,\cdot)\) est un groupe alors, pour tout \((a,b,c)\in G^{3}\), on a :</p>
+            <p style="text-align: center;">\((a \cdot b = a \cdot c) \Rightarrow (b = c) \quad \text{et} \quad (b \cdot a = c \cdot a) \Rightarrow (b = c)\)</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 2. Sous-groupe</h3>
+            <p>Soit un groupe \((G,\cdot)\) et soit \(H\) une partie de \(G\). On dit que \((H,\cdot)\) est un sous-groupe de \((G,\cdot)\) (ou plus simplement que \(H\) est un sous-groupe de \(G\) si aucune confusion sur la loi n'est possible) si \((H,\cdot)\) est lui-même un groupe.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Caractérisation d'un sous-groupe</h3>
+            <p>Soit un groupe \((G,\cdot)\), une partie \(H\) de \(G\) est un sous-groupe de \(G\) si, et seulement si, les trois propriétés suivantes sont vraies :</p>
+            <ol type="i">
+                <li>\(H\) est non vide ;</li>
+                <li>\(H\) est stable par la loi (i.e. \(\forall(x,x^{\prime})\in H^{2}, x \cdot x^{\prime} \in H\)) ;</li>
+                <li>\(H\) est stable par passage au symétrique (i.e. \(\forall x \in H, x^{-1} \in H\)).</li>
+            </ol>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Intersection de sous-groupes</h3>
+            <p>Soit un groupe \((G,\cdot)\) et soit \((H_i)_{i\in I}\) une famille de sous-groupes de \(G\), alors \(\bigcap_{i\in I}H_i\) est un sous-groupe de \(G\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 3. Sous-groupe engendré par une partie</h3>
+            <p>Soit un groupe \((G,\cdot)\) et soit \(A\) une partie de \(G\). L'ensemble des sous-groupes de \(G\) contenant \(A\) admet un plus petit élément \(H\), appelé sous-groupe de \(G\) engendré par \(A\).</p>
+            <ul>
+                <li>Dans un groupe \(G\), le sous-groupe engendré par un élément \(a\) de \(G\) (i.e. par la partie \(\{a\}\)) se note \(\langle a \rangle\) ;</li>
+                <li>Si le groupe \(G\) est noté additivement, on a donc : \(\langle a \rangle = \{na \mid n \in \mathbb{Z}\}\) ;</li>
+                <li>Si le groupe \(G\) est noté multiplicativement, on a donc : \(\langle a \rangle = \{a^n \mid n \in \mathbb{Z}\}\).</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Sous-groupes de \(\mathbb{Z}\)</h3>
+            <p>Les sous-groupes de \((\mathbb{Z},+)\) sont exactement les sous-groupes engendrés par un élément, i.e. les \(\langle a \rangle = \{ka \mid k \in \mathbb{Z}\}\) pour \(a \in \mathbb{Z}\). Dans le cas de \(\mathbb{Z}\), on note plus usuellement \(a\mathbb{Z}\) ce sous-groupe.</p>
+        </div>
+
+        <h4>1.1.2 Groupe produit</h4>
+
+        <div class="box definition">
+            <h3>Définition 4. Groupe produit</h3>
+            <p>Soient deux groupes \((G,\cdot)\) et \((G^{\prime},\vee)\). On définit sur \(G \times G^{\prime}\) la loi de composition interne par :</p>
+            <p style="text-align: center;">\(\forall(x,y)\in G^{2}, \forall(x^{\prime},y^{\prime})\in G^{\prime2}, (x,x^{\prime})\cdot(y,y^{\prime}) = (x \cdot y, x^{\prime} \vee y^{\prime})\)</p>
+            <p>\((G \times G^{\prime}, \cdot)\) est alors un groupe appelé groupe produit de \((G,\cdot)\) et \((G^{\prime},\vee)\).</p>
+        </div>
+
+        <h3>1.2 Morphismes de groupes</h3>
+        <h4>1.2.1 Définitions et propriétés générales</h4>
+
+        <div class="box definition">
+            <h3>Définition 5. Morphisme de groupes</h3>
+            <p>Soient deux groupes \((G,\cdot)\) et \((G^{\prime},\vee)\), on appelle morphisme (de groupe) de \((G,\cdot)\) dans \((G^{\prime},\vee)\) toute application \(f\) de \(G\) dans \(G^{\prime}\) telle que, pour tout \((x,y)\in G^{2}, f(x \cdot y) = f(x) \vee f(y)\).</p>
+            <p><strong>Vocabulaire :</strong></p>
+            <ul>
+                <li>Si \(f\) est un morphisme de \(G\) dans lui-même, on dit que \(f\) est un <strong>endomorphisme</strong> de \(G\) ;</li>
+                <li>Si \(f\) est un morphisme bijectif de \(G\) dans \(G^{\prime}\), on dit que \(f\) est un <strong>isomorphisme</strong> de \(G\) dans \(G^{\prime}\) (sa réciproque \(f^{-1}\) est alors un morphisme de \(G^{\prime}\) dans \(G\)) ;</li>
+                <li>Si \(f\) est un isomorphisme de \(G\) dans lui-même, on dit que \(f\) est un <strong>automorphisme</strong> de \(G\).</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Propriétés des morphismes</h3>
+            <p>Soient deux groupes \((G,\cdot)\) et \((G^{\prime},\vee)\) de neutres \(e\) et \(e^{\prime}\), et soit \(f\) un morphisme de \(G\) dans \(G^{\prime}\), on a alors :</p>
+            <ol type="i">
+                <li>\(f(e) = e^{\prime}\) ;</li>
+                <li>\(\forall x \in G, f(x^{-1}) = f(x)^{-1}\) ;</li>
+                <li>\(\forall x \in G, \forall n \in \mathbb{N}, f(x^n) = f(x)^n\).</li>
+            </ol>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Composition de morphismes</h3>
+            <p>La composée de deux morphismes de groupes est un morphisme de groupes.</p>
+        </div>
+
+        <h4>1.2.2 Noyau et image d'un morphisme de groupes</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Image ou image réciproque d'un sous-groupe</h3>
+            <p>Soient deux groupes \((G,\cdot)\) et \((G^{\prime},\vee)\) de neutres \(e\) et \(e^{\prime}\), et soit \(f\) un morphisme de \(G\) dans \(G^{\prime}\).</p>
+            <ul>
+                <li>Soit \(H\) un sous-groupe de \(G\), l'ensemble \(f(H) = \{f(x) \mid x \in H\}\) est alors un sous-groupe de \(G^{\prime}\).</li>
+                <li>Soit \(H^{\prime}\) un sous-groupe de \(G^{\prime}\), l'ensemble \(f^{-1}(H^{\prime}) = \{x \in G \mid f(x) \in H^{\prime}\}\) est alors un sous-groupe de \(G\).</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 6. Noyau d'un morphisme de groupes</h3>
+            <p>Soient deux groupes \((G,\cdot)\) et \((G^{\prime},\vee)\) de neutres \(e\) et \(e^{\prime}\). Soit \(f\) un morphisme de \(G\) dans \(G^{\prime}\), on appelle noyau de \(f\) et on note \(\ker(f)\) le sous-groupe de \(G\) défini par :</p>
+            <p style="text-align: center;">\(\ker(f) = f^{-1}(\{e^{\prime}\}) = \{x \in G \mid f(x) = e^{\prime}\}\)</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Caractérisation de l'injectivité</h3>
+            <p>Ce morphisme \(f\) est injectif si, et seulement si, \(\ker(f) = \{e\}\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 7. Image d'un morphisme de groupes</h3>
+            <p>Soient deux groupes \((G,\cdot)\) et \((G^{\prime},\vee)\). Soit \(f\) un morphisme de \(G\) dans \(G^{\prime}\), on appelle image de \(f\) et on note \(\text{Im}(f)\) le sous-groupe de \(G^{\prime}\) défini par :</p>
+            <p style="text-align: center;">\(\text{Im}(f) = f(G) = \{f(x) \mid x \in G\}\)</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Caractérisation de la surjectivité</h3>
+            <p>Ce morphisme \(f\) est surjectif si, et seulement si, \(\text{Im}(f) = G^{\prime}\).</p>
+        </div>
+
+        <h3>1.3 Groupes monogènes et groupes cycliques</h3>
+        <h4>1.3.1 Définitions et caractérisations</h4>
+
+        <div class="box definition">
+            <h3>Définition 8. Groupe monogène et groupe cyclique</h3>
+            <p>Un groupe \((G,\cdot)\) est dit :</p>
+            <ul>
+                <li><strong>monogène</strong> s'il est engendré par un élément, i.e. s'il existe \(a \in G\) tel que \(G = \langle a \rangle = \{a^n \mid n \in \mathbb{Z}\}\) ;</li>
+                <li><strong>cyclique</strong> s'il est monogène et fini.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 10. Caractérisation des groupes cycliques</h3>
+            <p>Soit un groupe monogène \((G,\cdot)\) engendré par \(a\) et de neutre \(e\). Les trois propriétés suivantes sont équivalentes :</p>
+            <ol type="i">
+                <li>\(G\) is cyclique ;</li>
+                <li>Il existe deux entiers distincts \(m\) et \(n\) tels que \(a^m = a^n\) ;</li>
+                <li>Il existe un entier non nul \(k\) tel que \(a^k = e\).</li>
+            </ol>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 11. Écriture d'un groupe cyclique</h3>
+            <p>Soit un groupe cyclique \((G,\cdot)\) engendré par \(a\) et de neutre \(e\). Soit \(d = \min\{k \in \mathbb{N}^* \mid a^k = e\}\), \(G\) est alors de cardinal \(d\) et s'écrit :</p>
+            <p style="text-align: center;">\(G = \{e, a, \dots, a^{d-1}\} = \{a^k \mid k \in \llbracket 0, d-1 \rrbracket\}\)</p>
+        </div>
+
+        <h4>1.3.2 Le groupe \((\mathbb{Z}/n\mathbb{Z},+)\)</h4>
+
+        <div class="box definition">
+            <h3>Définition 9. Le groupe \((\mathbb{Z}/n\mathbb{Z},+)\)</h3>
+            <p>Soit \(n \in \mathbb{N}^*\), on note \(\mathbb{Z}/n\mathbb{Z}\) l'ensemble des classes d'équivalence de la relation d'équivalence \(\mathcal{R}\) définie sur \(\mathbb{Z}\) par \(a\mathcal{R}b\) lorsque \(a \equiv b \pmod n\). Pour tout \(k \in \mathbb{Z}\), en notant \(\overline{k}\) la classe d'équivalence de \(k\), on a donc \(\mathbb{Z}/n\mathbb{Z} = \{\overline{0}, \overline{1}, \dots, \overline{n-1}\}\).</p>
+            <p>On définit sur \(\mathbb{Z}/n\mathbb{Z}\) la loi de composition interne \(+\) induite par la loi \(+\) sur \(\mathbb{Z}\), i.e. : \(\forall(i,j)\in\mathbb{Z}^{2}, \overline{i} + \overline{j} = \overline{i+j}\). \((\mathbb{Z}/n\mathbb{Z},+)\) est un groupe abélien.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 12. Générateurs de \(\mathbb{Z}/n\mathbb{Z}\)</h3>
+            <p>Soit \(n \in \mathbb{N}^*\), \(\mathbb{Z}/n\mathbb{Z}\) est un groupe cyclique engendré par tout élément \(\overline{k}\) tel que \(k \wedge n = 1\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 13. Isomorphismes des groupes monogènes</h3>
+            <p>Soit un groupe \((G,\cdot)\), alors :</p>
+            <ul>
+                <li>\(G\) est cyclique si, et seulement si, il existe \(n \in \mathbb{N}^*\) tel que \(G\) soit isomorphe à \((\mathbb{Z}/n\mathbb{Z},+)\) ;</li>
+                <li>\(G\) est monogène infini si, et seulement si, \(G\) soit isomorphe à \((\mathbb{Z},+)\).</li>
+            </ul>
+        </div>
+
+        <h4>1.3.3 Ordre d'un élément</h4>
+
+        <div class="box definition">
+            <h3>Définition 10. Élément d'ordre fini</h3>
+            <p>Soit un groupe \((G,\cdot)\) et soit \(a\) un élément de \(G\), on dit que \(a\) est d'ordre fini si le sous-groupe engendré par \(a\) est fini. Le cardinal de \(\langle a \rangle\) est appelé ordre de cet élément \(a\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Propriétés de l'ordre</h3>
+            <p>Soit un groupe \((G,\cdot)\) de neutre \(e\) et soit \(a\) un élément de \(G\) d'ordre fini égal à \(d\), alors :</p>
+            <ul>
+                <li>\(d = \min\{n \in \mathbb{N}^* \mid a^n = e\}\) ;</li>
+                <li>Pour tout entier \(n\), on a l'équivalence suivante : \(a^n = e \Leftrightarrow d \mid n\).</li>
+            </ul>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 1. Une version simple du théorème de Lagrange</h3>
+            <p>Soit un groupe fini \((G,\cdot)\) de cardinal \(n\). Tout élément \(a\) de \(G\) est d'ordre fini et de plus cet ordre divise \(n\).</p>
+        </div>
+
+        <h2>2. Anneaux et corps</h2>
+        <h3>2.1 Définitions générales et règles de calcul</h3>
+
+        <div class="box definition">
+            <h3>Définition 11. Anneau</h3>
+            <p>Soit un ensemble \(A\) muni de deux lois de composition interne notées \(+\) et \(\times\). \((A,+,\times)\) est un anneau si :</p>
+            <ol type="i">
+                <li>\((A,+)\) est un groupe abélien (dont on note l'élément neutre \(0_A\)) ;</li>
+                <li>La loi \(\times\) est associative ;</li>
+                <li>La loi \(\times\) est distributive par rapport à la loi \(+\) ;</li>
+                <li>\(A\) admet un élément neutre pour la loi \(\times\) (on note \(1_A\) cet élément neutre).</li>
+            </ol>
+            <p>Si de plus la loi \(\times\) est commutative, \(A\) est dit être un anneau commutatif.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Groupe des éléments inversibles</h3>
+            <p>Soit un anneau \((A,+,\times)\), l'ensemble des éléments inversibles de \(A\) (i.e. admettant un symétrique pour \(\times\)) forme un groupe pour la loi \(\times\) appelé groupe des éléments inversibles de \(A\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Règles de calcul dans un anneau</h3>
+            <p>Soit un anneau \((A,+,\times)\), on a alors :</p>
+            <ul>
+                <li>\(\forall a \in A, a \times 0_A = 0_A \times a = 0_A\) ;</li>
+                <li>\(\forall(a,b)\in A^2, a \times (-b) = (-a) \times b = -(a \times b)\) ;</li>
+                <li>\(\forall(a,b)\in A^2\) tels que \(a \times b = b \times a\), \(\forall n \in \mathbb{N}\) :
+                    <div style="margin: 10px 0; text-align: center;">
+                        \((a+b)^n = \sum_{k=0}^n \binom{n}{k} a^k \times b^{n-k} \quad \text{et} \quad a^n - b^n = (a-b) \times \sum_{k=0}^{n-1} a^{n-1-k} \times b^k\)
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 12. Anneau intègre</h3>
+            <p>Un anneau non trivial \((A,+,\times)\) est dit intègre s'il n'admet aucun diviseur de \(0\), i.e. : \(\forall(a,b)\in A^2, a \times b = 0_A \Rightarrow (a = 0_A \text{ ou } b = 0_A)\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 13. Corps</h3>
+            <p>On appelle corps tout anneau non trivial \((A,+,\times)\) commutatif et tel que tout élément non nul de \(A\) admette un symétrique pour la loi \(\times\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 14. Sous-anneau et sous-corps</h3>
+            <p>Soit un anneau \((A,+,\times)\) et soit \(B\) une partie de \(A\), on dit que \(B\) est un sous-anneau de \(A\) si \((B,+,\times)\) est lui-même un anneau.</p>
+            <p>Soit un corps \((\mathbb{K},+,\times)\) et soit \(B\) une partie de \(\mathbb{K}\), on dit que \(B\) est un sous-corps de \(\mathbb{K}\) si \((B,+,\times)\) est lui-même un corps.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 17. Caractérisation des sous-structures</h3>
+            <ul>
+                <li>\(B\) est un sous-anneau de \(A\) ssi \(B\) contient \(1_A\) et est stable par \(+\), par passage à l'opposé et par \(\times\).</li>
+                <li>\(B\) est un sous-corps de \(\mathbb{K}\) ssi \(B\) contient \(1_{\mathbb{K}}\) et est stable par \(+\), par passage à l'opposé, par \(\times\) et par passage à l'inverse de tout élément non nul.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 15. Anneau produit</h3>
+            <p>Soient deux anneaux \((A,+,\times)\) et \((A^{\prime},+,\times)\). On définit sur \(A \times A^{\prime}\) les lois par :</p>
+            <div style="text-align: center; margin: 10px 0;">
+                \(\forall(x,y,x^{\prime},y^{\prime})\in A^2 \times A^{\prime2}, \begin{cases} (x,x^{\prime}) + (y,y^{\prime}) = (x+y, x^{\prime}+y^{\prime}) \\ (x,x^{\prime}) \times (y,y^{\prime}) = (x \times y, x^{\prime} \times y^{\prime}) \end{cases}\)
+            </div>
+            <p>\((A \times A^{\prime}, +, \times)\) est un anneau appelé anneau produit, d'élément nul \((0_A, 0_{A^{\prime}})\) et d'élément unité \((1_A, 1_{A^{\prime}})\).</p>
+        </div>
+
+        <h3>2.2 Morphismes d'anneaux</h3>
+
+        <div class="box definition">
+            <h3>Définition 16. Morphisme d'anneaux</h3>
+            <p>Soient deux anneaux \((A,+,\times)\) et \((A^{\prime},+,\times)\), et soit \(f\) une application de \(A\) dans \(A^{\prime}\). On dit que \(f\) est un morphisme d'anneaux si :</p>
+            <p style="text-align: center;">\(f(1_A) = 1_{A^{\prime}} \quad \text{et} \quad \forall(x,y)\in A^2, \begin{cases} f(x+y) = f(x) + f(y) \\ f(x \times y) = f(x) \times f(y) \end{cases}\)</p>
+        </div>
+
+        <h3>2.3 Idéaux</h3>
+        <h4>2.3.1 Définition et propriétés générales</h4>
+
+        <div class="box definition">
+            <h3>Définition 17. Idéal d'un anneau commutatif</h3>
+            <p>Soit un anneau commutatif \((A,+,\times)\), on appelle idéal de \(A\) toute partie \(I\) de \(A\) qui vérifie :</p>
+            <ol>
+                <li>\((I,+)\) est un sous-groupe de \((A,+)\) ;</li>
+                <li>\(I\) est stable par produit externe, i.e. : \(\forall a \in I, \forall x \in A, a \times x \in I\).</li>
+            </ol>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 18 & 19. Opérations sur les idéaux</h3>
+            <ul>
+                <li><strong>Intersection :</strong> L'intersection de toute famille d'idéaux de \(A\) est un idéal de \(A\).</li>
+                <li><strong>Somme :</strong> Soient \(I\) et \(J\) deux idéaux de \(A\). On note \(I+J = \{a+b \mid a \in I, b \in J\}\). Alors \(I+J\) est le plus petit idéal de \(A\) qui contienne \(I\) et \(J\).</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 18. Idéal engendré par un élément</h3>
+            <p>Soit un un élément \(a \in A\), l'ensemble \(a \times A = \{a \times x \mid x \in A\}\) est un idéal de \(A\) appelé idéal engendré par \(a\). C'est le plus petit idéal contenant \(a\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 20. Noyau d'un morphisme d'anneaux</h3>
+            <p>Soit \(f\) un morphisme d'anneau de \((A,+,\times)\) dans \((A^{\prime},+,\times)\). Le noyau de \(f\) (au sens des groupes additifs) est un idéal de \(A\).</p>
+        </div>
+
+        <h4>2.3.2 Idéaux de \(\mathbb{Z}\)</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 21. Idéaux de \(\mathbb{Z}\)</h3>
+            <p>Les idéaux de \((\mathbb{Z},+,\times)\) sont exactement les parties de la forme \(a\mathbb{Z} = \{ak \mid k \in \mathbb{Z}\}\) pour \(a \in \mathbb{N}\).</p>
+        </div>
+
+        <h4>2.3.3 Divisibilité et idéaux dans un anneau commutatif intègre</h4>
+
+        <div class="box definition">
+            <h3>Définition 19. Divisibilité</h3>
+            <p>Soient \(a\) et \(b\) deux éléments de \(A\). On dit que \(a\) divise \(b\) s'il existe un élément \(q \in A\) tel que \(a \times q = b\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 22. Interprétation en termes d'idéaux</h3>
+            <p style="text-align: center;">\(a \text{ divise } b \iff b \times A \subset a \times A\)</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 23. PGCD et PPCM dans \(\mathbb{Z}\)</h3>
+            <p>Soient \(a\) et \(b\) dans \(\mathbb{Z}\) :</p>
+            <ol type="i">
+                <li>Pour \((a,b) \neq (0,0)\), le PGCD de \(a\) et \(b\) est l'unique élément \(d \in \mathbb{N}^*\) qui engendre l'idéal \(a\mathbb{Z} + b\mathbb{Z}\).</li>
+                <li>Le PPCM de \(a\) et \(b\) est l'unique élément \(m \in \mathbb{N}\) qui engendre l'idéal \(a\mathbb{Z} \cap b\mathbb{Z}\).</li>
+            </ol>
+        </div>
+
+        <h3>2.4 L'anneau \(\mathbb{Z}/n\mathbb{Z}\)</h3>
+        <h4>2.4.1 Définition et structure</h4>
+
+        <div class="box definition">
+            <h3>Définition 20. Anneau \((\mathbb{Z}/n\mathbb{Z},+,\times)\)</h3>
+            <p>Soit \(n \in \mathbb{N}^*\), on définit sur \(\mathbb{Z}/n\mathbb{Z}\) la loi \(\times\) par : \(\forall(i,j)\in\mathbb{Z}^2, \overline{i} \times \overline{j} = \overline{i \times j}\). \((\mathbb{Z}/n\mathbb{Z},+,\times)\) est un anneau commutatif.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 24 & Corollaire 1.</h3>
+            <p>Les éléments inversibles de \(\mathbb{Z}/n\mathbb{Z}\) sont exactement les \(\overline{k}\) pour \(k \in \mathbb{Z}\) premier avec \(n\).</p>
+            <p><strong>Corollaire :</strong> \((\mathbb{Z}/n\mathbb{Z},+,\times)\) est un corps ssi \(n\) est premier. Pour \(p\) premier, il est noté \(\mathbb{F}_p\).</p>
+        </div>
+
+        <h4>2.4.2 Arithmétique</h4>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Théorème chinois</h3>
+            <p>Soient deux entiers \(m\) et \(n\) premiers entre eux. L'application suivante (où \(\overline{k}^{[j]}\) est la classe modulo \(j\)) :</p>
+            <p style="text-align: center;">\(\varphi: \mathbb{Z}/mn\mathbb{Z} \rightarrow (\mathbb{Z}/m\mathbb{Z}) \times (\mathbb{Z}/n\mathbb{Z}), \quad \overline{k}^{[mn]} \mapsto (\overline{k}^{[m]}, \overline{k}^{[n]})\)</p>
+            <p>est un isomorphisme d'anneaux.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Système de congruences</h3>
+            <p>Soient \(m\) et \(n\) premiers entre eux et \((a,b)\in\mathbb{Z}^2\). Il existe un unique \(q \in \llbracket 0, mn-1 \rrbracket\) tel que \(\begin{cases} q \equiv a \pmod m \\ q \equiv b \pmod n \end{cases}\). De plus : \(\forall p \in \mathbb{Z}, \begin{cases} p \equiv a \pmod m \\ p \equiv b \pmod n \end{cases} \iff p \equiv q \pmod{mn}\).</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 21 & Propositions. Indicatrice d'Euler</h3>
+            <p>On définit sur \(\mathbb{N}^*\) la fonction \(\varphi(n) = \text{card}\{k \in \llbracket 1, n \rrbracket \mid k \wedge n = 1\}\).</p>
+            <ul>
+                <li>Si \(m \wedge n = 1\), alors \(\varphi(mn) = \varphi(m)\varphi(n)\).</li>
+                <li>Si \(p\) est premier et \(k \in \mathbb{N}^*\), \(\varphi(p^k) = p^k - p^{k-1}\).</li>
+                <li><strong>Corollaire 3 :</strong> Si \(n \ge 2\) se décompose en \(n = p_1^{\alpha_1}\dots p_q^{\alpha_q}\), alors :
+                    <div style="text-align: center; margin: 5px 0;">
+                        \(\varphi(n) = (p_1^{\alpha_1} - p_1^{\alpha_1-1})\dots(p_q^{\alpha_q} - p_q^{\alpha_q-1}) = n(1 - \frac{1}{p_1})\dots(1 - \frac{1}{p_q})\)
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 3. Théorème d'Euler</h3>
+            <p>Soit \(n \in \mathbb{N}^*\) et soit \(a \in \mathbb{Z}\) premier avec \(n\), on a alors : \(a^{\varphi(n)} \equiv 1 \pmod n\).</p>
+        </div>
+
+        <h2>3. Polynômes à une indéterminée (\(\mathbb{K}[X]\))</h2>
+        <p>Dans cette partie, \(\mathbb{K}\) désigne un sous-corps de \(\mathbb{C}\) (par exemple \(\mathbb{R}\) ou \(\mathbb{Q}\)).</p>
+
+        <h3>3.1 Généralités</h3>
+        <div class="box info">
+            <p>Un polynôme \(P \in \mathbb{K}[X]\) est une suite presque nulle \((a_k)_{k\in\mathbb{N}}\) (nulle à partir d'un certain rang) notée \(P = \sum_{k=0}^{+\infty} a_k X^k\) ou \(P = \sum_{k=0}^n a_k X^k\) si \(\forall k > n, a_k = 0\).</p>
+            <ul>
+                <li>\((\mathbb{K}[X],+,\times)\) possède une structure d'<strong>anneau commutatif intègre</strong>.</li>
+                <li>Le produit par un scalaire donne une structure de \(\mathbb{K}\)-espace vectoriel.</li>
+                <li>On définit le polynôme dérivé par \(P^{\prime} = \sum_{k=0}^{+\infty} (k+1)a_{4+1}X^k\). On itère pour obtenir \(P^{(j)}\) :
+                    <div style="text-align: center; margin: 5px 0;">
+                        \(P^{(j)} = \sum_{k=j}^{+\infty} k(k-1)\dots(k-(j-1))a_k X^{k-j} = \sum_{k=0}^{+\infty} \frac{(k+j)!}{k!} a_{k+j} X^k\)
+                    </div>
+                </li>
+                <li><strong>Fonction polynomiale :</strong> À \(P\), on associe \(\tilde{P}: \alpha \mapsto \sum_{k=0}^{+\infty} a_k \alpha^k\). Sur un corps infini, on identifie \(P\) et \(\tilde{P}\).</li>
+            </ul>
+        </div>
+
+        <h3>3.2 Divisibilité dans \(\mathbb{K}[X]\)</h3>
+        <div class="box proposition">
+            <ul>
+                <li>\(A \mid B \iff B \in A\mathbb{K}[X] \iff B\mathbb{K}[X] \subset A\mathbb{K}[X]\).</li>
+                <li><strong>Division euclidienne :</strong> Si \(A \neq 0\), \(\exists!(Q,R)\) t.q. \(B = AQ+R\) avec \(\deg(R) < \deg(A)\). Ainsi \(A \mid B \iff R = 0\).</li>
+                <li><strong>Associés :</strong> \(A\) et \(B\) sont associés ssi \(A \mid B\) et \(B \mid A \iff \exists \lambda \in \mathbb{K}^*, A = \lambda B \iff A\mathbb{K}[X] = B\mathbb{K}[X]\).</li>
+                <li><strong>Premiers entre eux :</strong> Leurs seuls diviseurs communs sont les constantes non nulles.</li>
+            </ul>
+        </div>
+
+        <h3>3.3 Racines</h3>
+        <div class="box proposition">
+            <h3>Proposition 27. Formule de Taylor et multiplicité</h3>
+            <p>\(a \in \mathbb{K}\) est racine de \(A\) ssi \((X-a) \mid A \iff \tilde{A}(a) = 0\). L'ordre de multiplicité est \(\alpha = \max\{k \in \mathbb{N} \mid (X-a)^k \mid A\}\).</p>
+            <ol type="i">
+                <li>Formule de Taylor : \(P = \sum_{k=0}^{+\infty} \frac{\tilde{P}^{(k)}(a)}{k!}(X-a)^k\)</li>
+                <li>\(a\) est racine d'ordre \(k\) ssi : \(\forall j \in \llbracket 0, k-1 \rrbracket, \tilde{P}^{(j)}(a) = 0\) et \(\tilde{P}^{(k)}(a) \neq 0\).</li>
+            </ol>
+        </div>
+
+        <h3>3.4 Idéaux de \(\mathbb{K}[X]\) et arithmétique</h3>
+        <div class="box proposition">
+            <h3>Proposition 28 & 29. Idéaux et Définition du PGCD</h3>
+            <p>Les idéaux de \(\mathbb{K}[X]\) sont tous principaux, de la forme \(P\mathbb{K}[X]\). Soient \(A, B\) non tous nuls. L'idéal somme \(I = A\mathbb{K}[X] + B\mathbb{K}[X]\) est non trivial.</p>
+            <p>L'unique polynôme <strong>unitaire</strong> engendrant \(I\) est appelé <strong>P.G.C.D.</strong> de \(A\) et \(B\), noté \(A \wedge B\). C'est l'unique unitaire vérification \(\forall P, (P \mid A \text{ et } P \mid B) \iff P \mid (A \wedge B)\).</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 30, 31 & 32. Bézout et Gauss</h3>
+            <ul>
+                <li><strong>Bézout :</strong> Il existe \(U, V\) t.q. \(AU + BV = A \wedge B\). Ils sont premiers entre eux ssi \(\exists U,V, AU + BV = 1\).</li>
+                <li><strong>Lemme de Gauss :</strong> Si \(A \wedge B = 1\), alors \(\forall C \in \mathbb{K}[X], A \mid BC \Rightarrow A \mid C\).</li>
+                <li>\(C\) est premier avec \(AB\) ssi \(C\) est premier avec \(A\) et avec \(B\).</li>
+            </ul>
+        </div>
+
+        <h3>3.5 Polynômes irréductibles</h3>
+        <div class="box definition">
+            <h3>Définition 22 & Théorème 4.</h3>
+            <p>\(P\) est irréductible s'il est de degré \(\ge 1\) et ses seuls diviseurs sont les constantes et ses associés. Deux irréductibles non associés sont premiers entre eux. Tout polynôme de degré 1 est irréductible.</p>
+            <p><strong>Racines :</strong> Tout \(P \neq 0\) admet un nombre fini de racines. La somme des multiplicités est \(\le \deg(P)\). Si \(P\) possède plus de racines que son degré, alors \(P = 0\).</p>
+            <p><strong>Corollaire 5 :</strong> Si \(\mathbb{K}\) est infini, l'application \(P \mapsto \tilde{P}\) est injective (identification légitime).</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 5, 6 et Cas particuliers</h3>
+            <p><strong>Théorème 5 :</strong> Tout \(P\) de degré \(\ge 1\) admet une unique décomposition en produit de facteurs irréductibles.</p>
+            <p><strong>Cas de \(\mathbb{C}\) (d'Alembert-Gauss) :</strong> Tout polynôme non constant admet au moins une racine. Les irréductibles de \(\mathbb{C}[X]\) sont uniquement les polynômes de degré 1 (tout polynôme y est scindé).</p>
+            <p><strong>Cas de \(\mathbb{R}\) (Proposition 35) :</strong> Les irréductibles sont les degrés 1 et les degrés 2 à \(\Delta < 0\). Tout polynôme non nul s'écrit de façon unique :</p>
+            <div style="text-align: center; margin: 10px 0;">
+                \(P = \lambda \prod_{k=1}^q (X - a_k)^{\alpha_k} \prod_{k=1}^r (X^2 + b_kX + c_k)^{\beta_k}\)
+            </div>
+            <p>avec \(\lambda \in \mathbb{R}^*\), \(b_k^2 - 4c_k < 0\), et \(\alpha_k, \beta_k \in \mathbb{N}^*\).</p>
+        </div>
+
+        <h2>4. Algèbres</h2>
+
+        <div class="box definition">
+            <h3>Définition 23. \(\mathbb{K}\)-algèbre</h3>
+            <p>Un ensemble \((A,+,\cdot,\times)\) est une \(\mathbb{K}\)-algèbre si \((A,+,\cdot)\) est un \(\mathbb{K}\)-espace vectoriel, \((A,+,\times)\) est un anneau, et si :</p>
+            <p style="text-align: center;">\(\forall\lambda \in \mathbb{K}, \forall(x,y)\in A^2, \lambda \cdot (x \times y) = (\lambda \cdot x) \times y = x \times (\lambda \cdot y)\)</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 24. Sous-algèbre</h3>
+            <p>Soit une \(\mathbb{K}\)-algèbre \(A\) et \(B \subset A\). \(B\) est une sous-algèbre de \(A\) si \((B,+,\cdot,\times)\) est une algèbre.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 25. Morphisme d'algèbres</h3>
+            <p>Soient deux \(\mathbb{K}\)-algèbres \(A\) et \(A^{\prime}\). \(f: A \rightarrow A^{\prime}\) est un morphisme d'algèbres si :</p>
+            <ol type="i">
+                <li>\(f\) est un morphisme d'anneaux de \((A, +,\times)\) dans \((A^{\prime}, +, \times)\) ;</li>
+                <li>\(f\) est une application linéaire de \((A, +, \cdot)\) dans \((A^{\prime}, +, \cdot)\).</li>
+            </ol>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ],
+                throwOnError : false
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices - Chapitre 3 : Réduction des endomorphismes</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});">
+    </script>
+    
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; background-color: #f3f4f6; color: #1f2937; padding: 20px; }
+        .container { max-width: 850px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h1 { color: #1e3a8a; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+        .exercice-box { background-color: #f8fafc; border-left: 5px solid #3b82f6; padding: 20px; margin-top: 25px; border-radius: 0 8px 8px 0; }
+        .etoile { color: #f59e0b; font-weight: bold; }
+        .matrice-flex { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 15px; margin-bottom: 25px; }
+        .matrice-item { background: white; padding: 15px; border: 1px solid #e2e8f0; border-radius: 6px; flex: 1; min-width: 240px; }
+        
+        /* Section d'achat / Paywall */
+        .paywall-box { text-align: center; margin: 30px auto 10px auto; padding: 20px; background-color: #fffbeb; border: 2px dashed #d97706; border-radius: 8px; max-width: 450px; }
+        .paywall-box p { margin: 0 0 15px 0; font-weight: 500; color: #b45309; }
+        
+        .btn-pay { background-color: #d97706; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background 0.2s; }
+        .btn-pay:hover { background-color: #b45309; }
+        
+        /* Zone de correction (masquée par défaut) */
+        .global-solution-box { display: none; margin-top: 25px; padding: 20px; background-color: #eff6ff; border-radius: 8px; border: 2px dashed #3b82f6; }
+        .solution-cas { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #93c5fd; }
+        .solution-cas:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .visible { display: block !important; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <p><a href="exercices_3_maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux exercices du chapitre 3</a></p>
+    
+    <h1>Chapitre 3 : Réduction des endomorphismes - Exercices</h1>
+
+    <div class="exercice-box">
+        <h2>Exercice 1 <span class="etoile">★☆☆</span></h2>
+        <p>Dans chacun des cas suivants, déterminer si la matrice $A$ est diagonalisable et, si oui, proposer une matrice diagonale $D$ semblable à $A$.</p>
+        
+        <div class="matrice-flex">
+            <div class="matrice-item">
+                <strong>a)</strong> $A = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & -1 \\ 0 & -1 & 0 \end{pmatrix}$
+            </div>
+
+            <div class="matrice-item">
+                <strong>b)</strong> $A = \begin{pmatrix} 7 & 3 & -4 \\ 1 & 0 & 5 \\ 1 & 3 & 2 \end{pmatrix}$
+            </div>
+
+            <div class="matrice-item">
+                <strong>c)</strong> $A = \begin{pmatrix} 5 & 3 & -3 \\ -3 & -1 & 3 \\ 3 & 3 & -1 \end{pmatrix}$
+            </div>
+        </div>
+
+        <div id="paywall" class="paywall-box">
+            <p>🔒 Cette correction détaillée est réservée aux membres Premium.</p>
+            <button class="btn-pay" onclick="simulerPaiement()">Débloquer la correction (0,99€)</button>
+        </div>
+
+        <div id="correction-globale" class="global-solution-box">
+            <h3 style="color: #1e3a8a; margin-top: 0; margin-bottom: 15px;">✅ Correction débloquée avec succès</h3>
+            
+            <div class="solution-cas">
+                <strong>Question a) :</strong>
+                <p>Le polynôme caractéristique vaut $\chi_A(X) = X(X^2 - 2) = X(X - \sqrt{2})(X + \sqrt{2})$.<br>
+                La matrice possède 3 valeurs propres réelles et distinctes ($0$, $\sqrt{2}$ et $-\sqrt{2}$) dans un espace de dimension 3. <strong>$A$ est donc diagonalisable</strong>.</p>
+                <p>Une matrice diagonale semblable est : $D = \begin{pmatrix} 0 & 0 & 0 \\ 0 & \sqrt{2} & 0 \\ 0 & 0 & -\sqrt{2} \end{pmatrix}$</p>
+            </div>
+
+            <div class="solution-cas">
+                <strong>Question b) :</strong>
+                <p>Le polynôme caractéristique est $\chi_A(X) = (X-6)^2(X+3)$. Les valeurs propres sont $-3$ (simple) et $6$ (double).<br>
+                Cherchons la dimension du sous-espace propre associé à la valeur propre double $\lambda = 6$ en étudiant le rang de la matrice $A - 6I$ :<br>
+                $$A - 6I = \begin{pmatrix} 1 & 3 & -4 \\ 1 & -6 & 5 \\ 1 & 3 & -4 \end{pmatrix}$$
+                La première et la troisième ligne étant identiques, la matrice s'échelonne facilement en un système à deux lignes indépendantes. On a $\text{rg}(A - 6I) = 2$.<br>
+                D'après le théorème du rang, $\dim(\ker(A-6I)) = 3 - 2 = 1$.<br>
+                La dimension du sous-espace propre ($1$) étant strictement inférieure à la multiplicité de la valeur propre ($2$), <strong>$A$ n'est pas diagonalisable</strong>.</p>
+            </div>
+
+            <div class="solution-cas">
+                <strong>Question c) :</strong>
+                <p>Le polynôme caractéristique est $\chi_A(X) = (X-2)^2(X+1)$. Les valeurs propres sont $-1$ (simple) et $2$ (double).<br>
+                On cherche la dimension du sous-espace propre associé à la valeur propre double : $A - 2I = \begin{pmatrix} 3 & 3 & -3 \\ -3 & -3 & 3 \\ 3 & 3 & -3 \end{pmatrix}$. Cette matrice est de rang 1 (les lignes sont proportionnelles). Par le théorème du rang, $\dim(\ker(A-2I)) = 3 - 1 = 2$.<br>
+                La dimension du sous-espace propre est égale à la multiplicité de la valeur propre, donc <strong>$A$ est diagonalisable</strong>.</p>
+                <p>Une matrice diagonale semblable est : $D = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix}$</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function simulerPaiement() {
+        // Fenêtre pop-up de confirmation simulée
+        if (confirm("Voulez-vous simuler le paiement de 0,99€ pour cette correction ?")) {
+            // Masquer le bouton d'achat
+            document.getElementById('paywall').classList.add('hidden');
+            // Afficher la correction
+            document.getElementById('correction-globale').classList.add('visible');
+        }
+    }
+</script>
+
+</body>
+</html>

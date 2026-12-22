@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 17 : Calcul différentiel</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
+    </script>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>Chapitre 17 : Calcul différentiel</h1>
+            <p>Cours élève complet : Dérivées partielles, différentielles, matrices jacobiennes, gradients, optimisation et EDDP</p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-bottom: 50px;">
+        <p style="margin-top: 20px; margin-bottom: 30px;">
+            <a href="maths.html" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Retour aux chapitres de Mathématiques</a>
+        </p>
+
+        <div class="box cadre" style="background-color: #f8fafc; border-left: 4px solid #64748b; padding: 15px; margin-bottom: 30px;">
+            <p><strong>Cadre :</strong> Sans autre précision, $E$, $F$, $G$ et $H$ désignent des $\mathbb{R}$-espaces vectoriels normés de dimensions finies et $U$ désigne un ouvert de $E$.</p>
+        </div>
+
+        <h2>1. Dérivée selon un vecteur et dérivées partielles</h2>
+
+        <h3>1.1 Fonctions d'une variable vectorielle et fonctions de plusieurs variables</h3>
+        <p>Soit une fonction $f$ définie de $U$ dans $F$, posons une base $\mathcal{B}=(e_{1},\dots,e_{n})$ de $E$, l'application qui à tout $x$ de $E$ associe ses coordonnées $(x_{1},\dots,x_{n})$ dans $\mathcal{B}$ est un isomorphisme de $E$ dans $\mathbb{R}^n$, on peut donc définir l'application $f_{\mathcal{B}}=f\circ\Psi^{-1}$ sur l'ouvert $\Psi(U)$ de $\mathbb{R}^{n}$ cette application vérifie ainsi :</p>
+        $$\forall(x_{1},\dots,x_{n})\in\Psi(U), \quad f_{\mathcal{B}}(x_{1},\dots,x_{n})=f\left(\sum_{k=1}^{n}x_{k}e_{k}\right)$$
+        <p>On dit que $f_{\mathcal{B}}$ est une fonction de $n$ variables réelles qui représente $f$ relativement à la base $\mathcal{B}$. L'étude des fonctions d'une variable vectorielle dans un $\mathbb{R}$-espace vectoriel de dimension $n$ peut ainsi se ramener à l'étude des fonctions de $n$ variables réelles.</p>
+        <p>Si on travaille dans une base fixée, on identifiera fréquemment $f$ et $f_{\mathcal{B}}$, notamment pour $E=\mathbb{R}^{n}$ muni de sa base canonique.</p>
+
+        <h3>1.2 Dérivée selon un vecteur</h3>
+
+        <div class="box definition">
+            <h3>Définition 1. Dérivée selon un vecteur</h3>
+            <p>Soit une fonction $f$ définie de $U$ dans $F$, soit $a$ dans $U$ et soit un vecteur $v$ de $E$.</p>
+            <p>Si la fonction $t\mapsto f(a+tv)$ est dérivable en $0$ alors sa dérivée en $0$ est appelée <strong>dérivée de $f$ en $a$ selon le vecteur $v$</strong> et est notée $D_{v}f(a)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 1. Utilisation des fonctions coordonnées relativement à une base de l'espace d'arrivée</h3>
+            <p>Soit une base $(\epsilon_{1},\dots,\epsilon_{p})$ de $F$ et soit une application $f$ de $U$ dans $F$ dont on note $(f_{1},\dots,f_{p})$ les applications coordonnées relativement à $(\epsilon_{1},\dots,\epsilon_{p})$ (on a donc $f=\sum_{j=1}^{p}f_{j}\epsilon_{j}$).</p>
+            <p>Soit $a$ dans $U$ et soit un vecteur $v$ de $E$ alors $f$ admet une dérivée en $a$ selon le vecteur $v$ si, et seulement si, toutes les fonctions $f_{j}$ pour $j\in[[1,p]]$ admettent des dérivées en $a$ selon le vecteur $v$ ; si c'est le cas, on a :</p>
+            $$D_{v}f(a)=\sum_{j=1}^{p}D_{v}f_{j}(a)\epsilon_{j}$$
+        </div>
+
+        <h3>1.3 Applications partielles et dérivées partielles</h3>
+
+        <div class="box definition">
+            <h3>Définition 2. Application partielle et dérivée partielle d'une fonction de $n$ variables réelles</h3>
+            <p>Soit $f$ une fonction définie sur un ouvert $U$ de $\mathbb{R}^{n}$ et à valeurs dans $F$ et soit $a=(a_{1},\dots,a_{n})\in U$.</p>
+            <p>Pour tout $k\in[[1,n]]$ on appelle $k$-ième application partielle de $f$ en $a$ l'application de la variable réelle définie au voisinage de $0$ par $t\mapsto f(a_{1},\dots,a_{k-1},a_{k}+t,a_{k+1},\dots,a_{n})$.</p>
+            <p>Si cette $k$-ième application partielle de $f$ en $a$ est dérivable en $0$, cette dérivée en $0$ est appelée <strong>$k$-ième dérivée partielle de $f$ en $a$</strong> et se note $\partial_{k}f(a)$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 3. Application partielle et dérivée partielle</h3>
+            <p>Soit $f$ une fonction définie sur un ouvert $U$ de $E$ et à valeurs dans $F$, soit une base $\mathcal{B}=(e_{1},\dots,e_{n})$ de $E$ et soit $f_{\mathcal{B}}$ l'application de $n$ variables qui représente $f$ dans $\mathcal{B}$.</p>
+            <p>Soit $a=\sum_{k=1}^{n}a_{k}e_{k}$ dans $U$ et soit $k\in[[1,n]]$.</p>
+            <p>La $k$-ième application partielle de $f_{\mathcal{B}}$ en $(a_{1},\dots,a_{n})$ est appelée $k$-ième application partielle de $f$ en $a$ dans $\mathcal{B}$, si cette application est dérivable en $a_{k}$ alors $\partial_{k}f_{\mathcal{B}}(a)$ est appelée <strong>$k$-ième dérivée partielle de $f$ en $a$ dans $\mathcal{B}$</strong>.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 2. Utilisation des fonctions coordonnées relativement à une base de l'espace d'arrivée</h3>
+            <p>Soit une base $(\epsilon_{1},\dots,\epsilon_{p})$ de $F$ et soit une application $f$ de $U$ dans $F$ dont on note $(f_{1},\dots,f_{p})$ les applications coordonnées relativement à $(\epsilon_{1},\dots,\epsilon_{p})$ (on a donc $f=\sum_{j=1}^{p}f_{j}\epsilon_{j}$).</p>
+            <p>Soit $a$ dans $U$ et soit $k\in[[1,n]]$ alors $f$ admet une dérivée partielle $k$-ième en $a$ si, et seulement si, toutes les fonctions $f_{j}$ pour $j\in[[1,p]]$ admettent des dérivées partielles $k$-ièmes en $a$ ; si c'est le cas on a :</p>
+            $$\partial_{k}f(a)=\sum_{j=1}^{p}\partial_{k}f_{j}(a)\epsilon_{j}$$
+        </div>
+
+        <h2>2. Différentielle</h2>
+
+        <h3>2.1 Définition</h3>
+
+        <div class="box definition">
+            <h3>Définition 4. Notation o</h3>
+            <p>Soient $f$ et $g$ deux fonctions définies sur $U$ et à valeurs dans $F$ et $G$, on dit que $f$ est négligeable devant $g$ au voisinage de $a\in U$ et on note $f(x)=o_{x\rightarrow a}(g(x))$ (ou plus simplement $f=o(g)$) si :</p>
+            $$\forall \epsilon>0, \exists r>0, \forall x\in U, \quad \|x-a\|\le r \Rightarrow \|f(x)\|\le\epsilon\|g(x)\|$$
+        </div>
+
+        <div class="box lemme">
+            <h3>Lemme 1</h3>
+            <p>Soit $u\in\mathcal{L}(E,F)$ telle que, pour $h$ dans $E$ au voisinage de $0$, $u(h)=o(h)$, alors $u$ est nulle.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 5. Fonction différentiable</h3>
+            <p>Soit une fonction $f$ de $U$ dans $F$. On dit que :</p>
+            <ul>
+                <li>$f$ est <strong>différentiable en un point $a$</strong> de $U$ s'il existe une application linéaire $u$ de $E$ dans $F$ telle que pour $h$ dans $E$ au voisinage de $0$ on ait : $f(a+h)=f(a)+u(h)+o_{h\rightarrow0}(h)$ ;</li>
+                <li>$f$ est <strong>différentiable sur $U$</strong> si elle est différentiable en tout point de $U$.</li>
+            </ul>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 6. Différentielle en un point</h3>
+            <p>Soit une fonction $f$ de $U$ dans $F$ et soit $a\in U$ tel que $f$ soit différentiable en $a$.</p>
+            <p>On appelle <strong>différentielle de $f$ en $a$</strong> et on note $\mathrm{d}f(a)$ l'unique application linéaire de $E$ dans $F$ telle que, pour $h$ dans $E$ au voisinage de $0$, on ait :</p>
+            $$f(a+h)=f(a)+\mathrm{d}f(a)(h)+o(h)$$
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 7. Application différentielle</h3>
+            <p>Soit une fonction $f$ de $U$ dans $F$ différentiable sur $U$, on appelle <strong>application différentielle de $f$</strong> et on note $\mathrm{d}f$ l'application de $U$ dans $\mathcal{L}(E,F)$ qui à tout $a\in U$ associe $\mathrm{d}f(a)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 3. Deux cas particuliers</h3>
+            <ul>
+                <li>Une application constante de $U$ dans $F$ est différentiable sur $U$ et sa différentielle est nulle sur $U$.</li>
+                <li>Une application linéaire de $E$ dans $F$ est différentiable sur $E$ et sa différentielle en tout point est égale à elle-même.</li>
+            </ul>
+        </div>
+
+        <h3>2.2 Propriétés</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 4. Lien à la continuité</h3>
+            <ul>
+                <li>Toute application de $U$ dans $F$ différentiable en $a\in U$ est continue en $a$.</li>
+                <li>Toute application de $U$ dans $F$ différentiable sur $U$ est continue sur $U$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 5. Lien aux dérivées selon un vecteur et aux dérivées partielles</h3>
+            <p>Soit $f$ une application de $U$ dans $F$ différentiable en $a\in U$, cette fonction $f$ admet alors en $a$ des dérivées selon tous les vecteurs de $E$ et de plus :</p>
+            $$\forall v\in E, \quad D_{v}f(a)=\mathrm{d}f(a)(v)$$
+            <p>Notamment, pour une base $\mathcal{B}=(e_{1},\dots,e_{n})$ de $E$, $f_{\mathcal{B}}$ admet des dérivées partielles selon toutes ses variables en $a$ et :</p>
+            $$\forall k\in[[1,n]], \quad \partial_{k}f_{\mathcal{B}}(a)=\mathrm{d}f(a)(e_{k})$$
+        </div>
+
+        <h3>2.3 Utilisation de bases</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 6. Utilisation des fonctions coordonnées relativement à une base de l'espace d'arrivée</h3>
+            <p>Soit une base $(\epsilon_{1},\dots,\epsilon_{p})$ de $F$ et soit une application $f$ de $U$ dans $F$ dont on note $(f_{1},\dots,f_{p})$ les applications coordonnées relativement à $(\epsilon_{1},\dots,\epsilon_{p})$ (on a donc $f=\sum_{j=1}^{p}f_{j}\epsilon_{j}$).</p>
+            <p>Soit $a\in U$, $f$ est différentiable en $a$ si, et seulement si, toutes les fonctions $f_{j}$ pour $j\in[[1,p]]$ sont différentiables en $a$ ; si c'est le cas on a, pour tout $h\in E$ :</p>
+            $$\mathrm{d}f(a)(h)=\sum_{j=1}^{p}\mathrm{d}f_{j}(a)(h)\epsilon_{j}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 7. Expression de la différentielle relativement à une base de l'espace de départ</h3>
+            <p>Soit une base $\mathcal{B}=(e_{1},\dots,e_{n})$ de $E$ et soit une application $f$ de $U$ dans $F$ différentiable en $a\in U$. On a alors :</p>
+            $$\forall h=\sum_{k=1}^{n}h_{k}e_{k}, \quad \mathrm{d}f(a)(h)=\sum_{k=1}^{n}h_{k}\partial_{k}f_{\mathcal{B}}(a)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 8. Matrice de la différentielle dans un couple de bases</h3>
+            <p>Soient $\mathcal{B}_{E}=(e_{1},\dots,e_{n})$ et $\mathcal{B}_{F}=(\epsilon_{1},\dots,\epsilon_{p})$ des bases de $E$ et $F$. Soit $f$ une application de $U$ dans $F$ dont on note $f_{1},\dots,f_{p}$ les applications composantes dans $\mathcal{B}_{F}$.</p>
+            <p>Si $f$ est différentiable en $a\in U$, la matrice de $\mathrm{d}f(a)$ dans les bases $\mathcal{B}_{E}$ et $\mathcal{B}_{F}$ est la matrice $(\partial_{j}f_{i}(a))$ avec $1\le i\le p$ et $1\le j\le n$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 8. Matrice jacobienne</h3>
+            <p>Si $E=\mathbb{R}^{n}$, $F=\mathbb{R}^{p}$ et si $f$ est une application de $U$ dans $\mathbb{R}^{p}$ différentiable en $a\in U$, la matrice canoniquement associée à $\mathrm{d}f(a)$ est appelée <strong>matrice jacobienne de $f$ en $a$</strong> et est notée $Jf(a)$.</p>
+        </div>
+
+        <h3>2.4 Gradient d'une application à valeurs réelles sur un espace euclidien</h3>
+
+        <div class="box definition">
+            <h3>Définition 9. Gradient</h3>
+            <p>Supposons que $E$ est muni d'un produit scalaire noté $\langle\cdot|\cdot\rangle$. Soit $f$ une application de $U$ dans $\mathbb{R}$ et soit $a\in U$.</p>
+            <p>Si $f$ est différentiable en $a$, on appelle <strong>gradient de $f$ en $a$</strong> et on note $\nabla f(a)$ l'unique vecteur de $E$ tel que :</p>
+            $$\forall x\in E, \quad \mathrm{d}f(a)(x)=\langle\nabla f(a)|x\rangle$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 9. Expression du gradient dans une base orthonormale</h3>
+            <p>Supposons que $E$ est muni d'un produit scalaire et d'une base orthonormale $\mathcal{B}=(e_{1},\dots,e_{n})$. Soit $f$ une application de $U$ dans $\mathbb{R}$ différentiable en $a\in U$, les coordonnées de $\nabla f(a)$ dans la base $\mathcal{B}$ sont alors :</p>
+            $$(\partial_{1}f_{\mathcal{B}}(a), \dots, \partial_{n}f_{\mathcal{B}}(a))$$
+
+        <h2>3. Opérations sur les fonctions différentiables</h2>
+
+        <h3>3.1 Linéarité</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 10</h3>
+            <p>Soient $f$ et $g$ deux applications de $U$ dans $F$ et soient deux réels $\lambda$ et $\mu$.</p>
+            <ul>
+                <li><strong>i.</strong> Soit $a\in U$, si $f$ et $g$ sont différentiables en $a$ alors $\lambda f+\mu g$ est différentiable en $a$ et : $\mathrm{d}(\lambda f+\mu g)(a)=\lambda \mathrm{d}f(a)+\mu \mathrm{d}g(a)$.</li>
+                <li><strong>ii.</strong> Si $f$ et $g$ sont différentiables sur $U$ alors $\lambda f+\mu g$ est différentiable sur $U$ et : $\mathrm{d}(\lambda f+\mu g)=\lambda \mathrm{d}f+\mu \mathrm{d}g$.</li>
+            </ul>
+        </div>
+
+        <h3>3.2 Application multilinéaire</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 11</h3>
+            <p>Soit $f$ une application de $U$ dans $F$ et soit $g$ une application de $U$ dans $G$. Soit $B$ une application bilinéaire sur $F\times G$ (à valeurs dans $H$).</p>
+            <ul>
+                <li><strong>i.</strong> Soit $a\in U$, si $f$ et $g$ sont différentiables en $a$ alors $B(f,g)$ est différentiable en $a$ et pour tout $h\in E$ : $\mathrm{d}B(f,g)(a)(h)=B(\mathrm{d}f(a)(h),g(a))+B(f(a),\mathrm{d}g(a)(h))$.</li>
+                <li><strong>ii.</strong> Si $f$ et $g$ sont différentiables sur $U$ alors $B(f,g)$ est différentiable sur $U$.</li>
+            </ul>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 12</h3>
+            <p>Soient $f_{1},\dots,f_{p}$ des applications de $U$ dans $F_{1},\dots,F_{p}$ ($\mathbb{K}$-espaces vectoriels de dimensions finies). Soit $M$ une application $p$-linéaire sur $F_{1}\times\dots\times F_{p}$ (à valeurs dans $H$).</p>
+            <ul>
+                <li><strong>i.</strong> Soit $a\in U$, si $f_{1},\dots,f_{p}$ sont différentiables en $a$ alors $M(f_{1},\dots,f_{p})$ est différentiable en $a$ et $\forall h\in E$ :
+                $$\mathrm{d}M(f_{1},\dots,f_{p})(a)(h)=\sum_{k=1}^{p}M(f_{1}(a),\dots,f_{k-1}(a),\mathrm{d}f_{k}(a)(h),f_{k+1}(a),\dots,f_{p}(a))$$</li>
+                <li><strong>ii.</strong> Si $f_{1},\dots,f_{p}$ sont différentiables sur $U$ alors $M(f_{1},\dots,f_{p})$ est différentiable sur $U$.</li>
+            </ul>
+        </div>
+
+        <h3>3.3 Composition</h3>
+
+        <h4>3.3.1 Différentielle d'une composée d'applications différentiables</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 13</h3>
+            <p>Soit $f$ une application de $U$ dans $F$ et soit $g$ une application de $V$ dans $G$ où $V$ est un ouvert de $F$ contenant $f(U)$.</p>
+            <ul>
+                <li><strong>i.</strong> Soit $a\in U$, si $f$ est différentiable en $a$ et si $g$ est différentiable en $f(a)$ alors $g\circ f$ est différentiable en $a$ et : $\mathrm{d}(g\circ f)(a)=\mathrm{d}g(f(a))\circ \mathrm{d}f(a)$.</li>
+                <li><strong>ii.</strong> Si $f$ est différentiable sur $U$ et si $g$ est différentiable sur $V$ alors $g\circ f$ est différentiable sur $U$.</li>
+            </ul>
+        </div>
+
+        <h4>3.3.2 Dérivée le long d'un arc</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 14. Dérivée le long d'un arc</h3>
+            <p>Soit $f$ une application de $U$ dans $F$ et soit une fonction $\gamma:I\rightarrow U$ où $I$ est un intervalle de $\mathbb{R}$.</p>
+            <p>Soit $t\in I$, si $\gamma$ est dérivable en $t$ et si $f$ est différentiable en $\gamma(t)$ alors $f\circ\gamma$ est dérivable en $t$ et :</p>
+            $$(f\circ\gamma)^{\prime}(t)=\mathrm{d}f(\gamma(t))(\gamma^{\prime}(t))$$
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 1. Règle de la chaîne, première version</h3>
+            <p>Soit $E=\mathbb{R}^{n}$, soit $f$ une application différentiable de $U$ dans $F$ et soit $\gamma:t\mapsto(x_{1}(t),\dots,x_{n}(t))$ une fonction dérivable de $I$ dans $U$.</p>
+            <p>La fonction $g:t\mapsto f(x_{1}(t),\dots,x_{n}(t))$ est alors dérivable sur $I$ et :</p>
+            $$\forall t\in I, \quad g^{\prime}(t)=\sum_{k=1}^{n}x_{k}^{\prime}(t)\partial_{k}f(x_{1}(t),\dots,x_{n}(t))$$
+        </div>
+
+        <h4>3.3.3 Matrices jacobiennes et dérivées partielles</h4>
+
+        <div class="box proposition">
+            <h3>Proposition 15. Matrice jacobienne</h3>
+            <p>On se place dans le cas où $E=\mathbb{R}^{n}$, $F=\mathbb{R}^{p}$ et $G=\mathbb{R}^{q}$. Soit $f$ une application de $U$ dans $\mathbb{R}^p$ et soit $g$ une application de $V$ dans $\mathbb{R}^q$ où $V$ est un ouvert de $\mathbb{R}^p$ contenant $f(U)$.</p>
+            <p>Soit $a\in U$, si $f$ est différentiable en $a$ et si $g$ est différentiable en $f(a)$ alors :</p>
+            $$J(g\circ f)(a)=Jg(f(a))\times Jf(a)$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 16. Règle de la chaîne, cas général</h3>
+            <p>Soient $\mathcal{B}_{E}=(e_{1},\dots,e_{n})$ et $\mathcal{B}_{F}=(\epsilon_{1},\dots,\epsilon_{p})$ des bases de $E$ et $F$. Soit $f$ une application de $U$ dans $F$ dont on note $f_{1},\dots,f_{p}$ les applications coordonnées dans $\mathcal{B}_{F}$. Soit $g$ une application de $V$ dans $G$ où $V$ est un ouvert de $F$ contenant $f(U)$.</p>
+            <p>Soit $a\in U$, si $f$ est différentiable en $a$ et si $g$ est différentiable en $f(a)$ alors les dérivées partielles de $f$ (dans $\mathcal{B}_{E}$), $g$ (dans $\mathcal{B}_{F}$) et $g\circ f$ (dans $\mathcal{B}_{E}$) sont liées par les relations suivantes :</p>
+            $$\forall k\in[[1,n]], \quad \partial_{k}(g\circ f)(a)=\sum_{j=1}^{p}\partial_{k}f_{j}(a)\partial_{j}g(f(a))$$
+        </div>
+
+        <p><strong>Notations usuelles (utilisées notamment en physique) :</strong></p>
+        <p>On considère une fonction $u$ de $n$ variables réelles à $p$ composantes réelles $(x_{1},\dots,x_{n})\in U \mapsto (u_{1}(x_{1},\dots,x_{n}),\dots,u_{p}(x_{1},\dots,x_{n}))\in V$.<br>
+        On considère une fonction de $p$ variables réelles $\varphi:(u_{1},\dots,u_{p})\in V \mapsto \varphi(u_{1},\dots,u_{p})$.<br>
+        On pose alors $\Psi=\varphi\circ u$, c'est-à-dire $\Psi:(x_{1},\dots,x_{n})\mapsto\varphi(u_{1}(x_{1},\dots,x_{n}),\dots,u_{p}(x_{1},\dots,x_{n}))$.</p>
+        <p>Si les fonctions $u$ et $\varphi$ sont différentiables, alors $\Psi$ l'est également et on a :</p>
+        $$\forall k\in[[1,n]], \quad \frac{\partial\Psi}{\partial x_{k}}=\sum_{j=1}^{p}\frac{\partial\varphi}{\partial u_{j}}\frac{\partial u_{j}}{\partial x_{k}}$$
+
+        <h2>4. Applications de classe $\mathcal{C}^{1}$</h2>
+
+        <h3>4.1 Définition et structure</h3>
+
+        <div class="box definition">
+            <h3>Définition 10. Fonction de classe $\mathcal{C}^{1}$</h3>
+            <p>Une application de $U$ dans $F$ est de classe $\mathcal{C}^{1}$ sur $U$ si elle est différentiable sur $U$ et si sa différentielle est continue sur $U$.</p>
+            <p>L'ensemble des fonctions de classe $\mathcal{C}^{1}$ de $U$ dans $F$ se note $\mathcal{C}^{1}(U,F)$, c'est un sous-espace vectoriel de $\mathcal{F}(U,F)$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 17</h3>
+            <ul>
+                <li><strong>i.</strong> Si $f\in\mathcal{C}^{1}(U,F)$ et $g\in\mathcal{C}^{1}(U,G)$ alors pour une application bilinéaire $B$ sur $F\times G$, la fonction $B(f,g)$ est de classe $\mathcal{C}^{1}$ sur $U$.</li>
+                <li><strong>ii.</strong> Si $f\in\mathcal{C}^{1}(U,F)$ et $g\in\mathcal{C}^{1}(V,G)$ où $V$ est un ouvert de $F$ contenant $f(U)$ alors $g\circ f$ est de classe $\mathcal{C}^{1}$ sur $U$.</li>
+            </ul>
+        </div>
+
+        <h3>4.2 Caractérisation par les dérivées partielles</h3>
+
+        <div class="box theoreme">
+            <h3>Théorème 1</h3>
+            <p>Soit $f$ une application de $U$ dans $F$ et soit $\mathcal{B}=(e_{1},\dots,e_{n})$ une base de $E$. Soit $V$ l'ouvert de $\mathbb{R}^{n}$ tel que $(x_{1},\dots,x_{n})\in V \Leftrightarrow \sum_{k=1}^{n}x_{k}e_{k}\in U$.</p>
+            <p>La fonction $f$ est de classe $\mathcal{C}^{1}$ sur $U$ si, et seulement si, elle admet des dérivées partielles dans $\mathcal{B}$ selon toutes ses variables en tout point de $V$ et si, pour tout $k\in[[1,n]]$, la fonction $\partial_{k}f_{\mathcal{B}}$ est continue sur $V$.</p>
+        </div>
+
+        <h3>4.3 Intégration le long d'un arc</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 18</h3>
+            <p>Soit $f$ une application de classe $\mathcal{C}^{1}$ de $U$ dans $F$ et soit $\gamma$ une application de classe $\mathcal{C}^{1}$ de $[0,1]$ dans $U$. Posons $a=\gamma(0)$ et $b=\gamma(1)$, on a alors :</p>
+            $$f(b)-f(a)=\int_{0}^{1}\mathrm{d}f(\gamma(t))(\gamma^{\prime}(t))\,\mathrm{d}t$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 19. Caractérisation des fonctions constantes</h3>
+            <p>Si $U$ est un ouvert connexe par arcs de $E$, une application de $U$ dans $F$ est constante sur $U$ si, et seulement si, elle est différentiable et de différentielle nulle sur $U$.</p>
+        </div>
+
+        <h2>5. Vecteurs tangents à une partie de E</h2>
+
+        <div class="box definition">
+            <h3>Définition 11. Vecteur tangent</h3>
+            <p>Soit $A$ une partie de $E$ et soit $a\in A$. Un vecteur $x$ de $E$ est dit tangent à $A$ en $a$ s'il existe une fonction $\gamma$ de $]-\epsilon,\epsilon[$ (où $\epsilon>0$) dans $A$ dérivable en $0$ et telle que $\gamma(0)=a$ et $\gamma^{\prime}(0)=x$.</p>
+            <p>L'ensemble des vecteurs tangents à $A$ en $a$ est noté $T_{a}A$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 20. Espace tangent à une partie définie par une équation</h3>
+            <p>Soit $g$ une fonction définie et de classe $\mathcal{C}^{1}$ de $U$ dans $\mathbb{R}$ et soit $A=g^{-1}(\{0\})$. Soit $a\in A$ tel que $\mathrm{d}g(a)\ne0$ alors l'ensemble tangent à $A$ en $a$ est $T_{a}A=\ker(\mathrm{d}g(a))$.</p>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 2. Cas d'un espace euclidien</h3>
+            <p>Soit $E$ euclidien, soit $g$ une fonction définie et de classe $\mathcal{C}^{1}$ de $U$ dans $\mathbb{R}$ et soit $A=g^{-1}(\{0\})$. Soit $a\in A$ tel que $\nabla g(a)\ne0$ alors l'ensemble tangent à $A$ en $a$ est $T_{a}A=(\nabla g(a))^{\perp}$.</p>
+        </div>
+
+        <h2>6. Optimisation au premier ordre</h2>
+
+        <h3>6.1 Point critique</h3>
+
+        <div class="box definition">
+            <h3>Définition 12. Point critique</h3>
+            <p>Soit $f$ une application de $U$ dans $\mathbb{R}$ et soit $a\in U$, on dit que $a$ est un <strong>point critique de $f$</strong> si $f$ est différentiable en $a$ et si la différentielle de $f$ en $a$ est nulle.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 21. Condition nécessaire d'existence d'un extremum local</h3>
+            <p>Soit $f$ une application de $U$ dans $\mathbb{R}$ et soit $a\in U$ tel que $f$ soit différentiable en $a$. Si la fonction $f$ admet un extremum local en $a$ alors $a$ est un point critique de $f$.</p>
+        </div>
+
+        <h3>6.2 Optimisation sous contrainte</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 22. Condition nécessaire d'existence d'un extremum local d'une restriction</h3>
+            <p>Soit $f$ une application de $U$ dans $\mathbb{R}$ et soit $A$ une partie de $U$. Soit $a\in A$ tel que $f$ soit différentiable en $a$. Si la restriction de la fonction $f$ à $A$ admet un extremum local en $a$ alors $T_{a}A\subset \ker(\mathrm{d}f(a))$.</p>
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 23. Condition nécessaire d'existence d'un extremum local sous contrainte</h3>
+            <p>Soient $f$ et $g$ des applications de classe $\mathcal{C}^{1}$ de $U$ dans $\mathbb{R}$. Soit $A=g^{-1}(\{0\})$ et soit $a\in A$ tel que $\mathrm{d}g(a)\ne0$. Si la restriction de la fonction $f$ à $A$ admet un extremum local en $a$ alors $\mathrm{d}f(a)$ et $\mathrm{d}g(a)$ sont colinéaires.</p>
+        </div>
+
+        <h2>7. Applications de classe $\mathcal{C}^{k}$</h2>
+
+        <h3>7.1 Définition et théorème de Schwarz</h3>
+
+        <div class="box definition">
+            <h3>Définition 13. Dérivées partielles multiples</h3>
+            <p>Soit $\mathcal{B}=(e_{1},\dots,e_{n})$ une base de $E$ et soit $f$ une application de $U$ dans $F$ qu'on identifie à $f_{\mathcal{B}}$. On définit par récurrence les dérivées partielles multiples de $f$ de la manière suivante :</p>
+            <p>Soit $(j_{1},\dots,j_{k})\in[[1,n]]^{k}$ (où $k\ge2$), si la fonction $\partial_{j_{k-1},\dots,j_{1}}f$ est définie sur $U$ et admet une dérivée partielle selon sa $j_{k}$-ième variable alors cette dérivée est notée $\partial_{j_{k},\dots,j_{1}}f$.</p>
+        </div>
+
+        <div class="box definition">
+            <h3>Définition 14. Fonction de classe $\mathcal{C}^{k}$</h3>
+            <p>Soit $\mathcal{B}=(e_{1},\dots,e_{n})$ une base de $E$ et soit $f$ une application de $U$ dans $F$ qu'on identifie à $f_{\mathcal{B}}$. Soit $k\in\mathbb{N}^{*}$, la fonction $f$ est dite de classe $\mathcal{C}^{k}$ sur $U$ si, pour tout $(j_{1},\dots,j_{k})\in[[1,n]]^{k}$, la fonction $\partial_{j_{k},\dots,j_{1}}f$ est définie et continue sur $U$.</p>
+        </div>
+
+        <div class="box theoreme">
+            <h3>Théorème 2. Théorème de Schwarz</h3>
+            <p>Soit $\mathcal{B}=(e_{1},\dots,e_{n})$ une base de $E$ et soit $f$ une application de $U$ dans $F$ qu'on identifie à $f_{\mathcal{B}}$. Si $f$ est de classe $\mathcal{C}^{k}$ sur $U$ alors les dérivées partielles d'ordre $k$ de $f$ sont indépendantes de l'ordre de dérivation, c'est-à-dire :</p>
+            $$\forall(j_{1},\dots,j_{k})\in[[1,n]]^{k}, \quad \text{pour toute permutation } \sigma \text{ de } [[1, k]], \quad \partial_{j_{\sigma(k)},\dots,j_{\sigma(1)}}f=\partial_{j_{k},\dots,j_{1}}f$$
+        </div>
+
+        <h3>7.2 Opérations sur les fonctions de classe $\mathcal{C}^{k}$</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 24</h3>
+            <ul>
+                <li><strong>i.</strong> Si $f\in\mathcal{C}^{k}(U,F)$ et $g\in\mathcal{C}^{k}(U,F)$ alors, pour tous réels $\lambda$ et $\mu$, la fonction $\lambda f+\mu g$ est de classe $\mathcal{C}^{k}$ sur $U$.</li>
+                <li><strong>ii.</strong> Si $f\in\mathcal{C}^{k}(U,F)$ et $g\in\mathcal{C}^{k}(U,G)$ alors pour une application bilinéaire $B$ sur $F\times G$, la fonction $B(f,g)$ est de classe $\mathcal{C}^{k}$ sur $U$.</li>
+                <li><strong>iii.</strong> Si $f\in\mathcal{C}^{k}(U,F)$ et $g\in\mathcal{C}^{k}(V,G)$ où $V$ est un ouvert de $F$ contenant $f(U)$ alors $g\circ f$ est de classe $\mathcal{C}^{k}$ sur $U$.</li>
+            </ul>
+        </div>
+
+        <h3>7.3 Développement limité au second ordre</h3>
+
+        <div class="box definition">
+            <h3>Définition 15. Matrice hessienne</h3>
+            <p>Soit $f$ une fonction de classe $\mathcal{C}^{2}$ d'un ouvert $U$ de $\mathbb{R}^{n}$ dans $\mathbb{R}$. Soit $a\in U$, on appelle <strong>matrice hessienne de $f$ en $a$</strong> et on note $H_{f}(a)$ la matrice :</p>
+            $$H_{f}(a)=(\partial_{i,j}f(a))_{(i,j)\in[[1,n]]^{2}}$$
+        </div>
+
+        <div class="box proposition">
+            <h3>Proposition 25. Formule de Taylor à l'ordre 2</h3>
+            <p>Soit $f$ une fonction de classe $\mathcal{C}^{2}$ d'un ouvert $U$ de $\mathbb{R}^{n}$ dans $\mathbb{R}$ et soit $a\in U$. Soit la forme quadratique :</p>
+            $$q(a):h=(h_{1},\dots,h_{n})\in\mathbb{R}^{n}\mapsto\sum_{(i,j)\in[[1,n]]^{2}}\partial_{i,j}f(a)h_{i}h_{j}$$
+            <p>On a alors pour $h\in\mathbb{R}^{n}$ au voisinage de $0$ :</p>
+            $$f(a+h)=f(a)+\mathrm{d}f(a)(h)+\frac{1}{2}q(a)(h)+o_{h\rightarrow0}(\|h\|^{2})$$
+            <p>En identifiant $h$ et la matrice colonne $\begin{pmatrix}h_{1}\\ \vdots\\ h_{n}\end{pmatrix}$, on peut aussi écrire :</p>
+            $$f(a+h)=f(a)+\nabla f(a)^{T}h+\frac{1}{2}h^{T}H_{f}(a)h+o_{h\rightarrow0}(\|h\|^{2})$$
+        </div>
+
+        <h3>7.4 Optimisation au second ordre</h3>
+
+        <div class="box proposition">
+            <h3>Proposition 26. Condition nécessaire et condition suffisante d'existence d'un minimum local</h3>
+            <p>Soit $f$ une fonction de classe $\mathcal{C}^{2}$ d'un ouvert $U$ de $\mathbb{R}^{n}$ dans $\mathbb{R}$ et soit $a\in U$ un point critique de $f$.</p>
+            <ul>
+                <li><strong>i.</strong> Si $f$ admet un minimum local en $a$ alors $H_{f}(a)\in\mathcal{S}_{n}^{+}(\mathbb{R})$ (matrice symétrique positive).</li>
+                <li><strong>ii.</strong> Si $H_{f}(a)\in\mathcal{S}_{n}^{++}(\mathbb{R})$ (matrice symétrique définie positive) alors $f$ admet un minimum local strict en $a$.</li>
+            </ul>
+        </div>
+
+        <div class="box corollaire">
+            <h3>Corollaire 3. Cas d'une fonction de deux variables</h3>
+            <p>Soit $f$ une fonction de classe $\mathcal{C}^{2}$ d'un ouvert $U$ de $\mathbb{R}^{2}$ dans $\mathbb{R}$ et soit $a\in U$ un point critique de $f$.</p>
+            <ul>
+                <li><strong>i.</strong> Si $\det(H_{f}(a))<0$ alors $f$ n'admet pas d'extremum local en $a$.</li>
+                <li><strong>ii.</strong> Si $\det(H_{f}(a))>0$ alors $f$ admet un extremum local en $a$ qui est :
+                    <ul>
+                        <li>un <strong>minimum local</strong> si $\mathrm{Tr}(H_{f}(a))>0$ ;</li>
+                        <li>un <strong>maximum local</strong> si $\mathrm{Tr}(H_{f}(a))<0$.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <h2>8. Équations différentielles aux dérivées partielles</h2>
+
+        <div class="box proposition">
+            <h3>Proposition 27</h3>
+            <p>Soit $f$ une fonction de classe $\mathcal{C}^{1}$ de l'ouvert convexe $U$ de $\mathbb{R}^{2}$ dans $\mathbb{R}$, définissons l'intervalle $I=\{y\in\mathbb{R} \mid \exists x \in \mathbb{R} \text{ tel que } (x,y)\in U\}$, on a alors :</p>
+            $$\forall(x,y)\in U, \quad \partial_{1}f(x,y)=0 \Leftrightarrow \exists\varphi\in\mathcal{C}^{1}(I,\mathbb{R}) \text{ tel que } \forall(x,y)\in U, \, f(x,y)=\varphi(y)$$
+        </div>
+
+        <p>Le but est donc, à l'aide d'un changement de variable, de se ramener à une équation ne comportant plus qu'une seule dérivée partielle.</p>
+        <p>Pour cela, on utilise la <strong>formule de la chaîne</strong> qui permet de relier les dérivées partielles de la fonction d'origine aux dérivées partielles de la fonction obtenue par changement de variable. On peut notamment utiliser les changements de variables linéaires ou le passage en coordonnées polaires.</p>
+    </main>
+
+</body>
+</html>
