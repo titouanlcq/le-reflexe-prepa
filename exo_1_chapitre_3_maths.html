@@ -62,8 +62,9 @@
         </div>
 
         <div id="paywall" class="paywall-box">
-            <p>🔒 Cette correction détaillée est réservée aux membres Premium.</p>
-            <button class="btn-pay" onclick="simulerPaiement()">Débloquer la correction (0,99€)</button>
+            <p>🔒 Cette correction détaillée est réservée aux abonnés Premium (abonnement global).</p>
+            <button class="btn-pay" onclick="simulerPaiement()">Accéder avec l'abonnement (simulation)</button>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #92400e;">Voir les <a href="cgv.html" style="color: #92400e; font-weight: 600;">CGV</a> avant toute souscription.</p>
         </div>
 
         <div id="correction-globale" class="global-solution-box">
@@ -100,11 +101,9 @@
 
 <script>
     function simulerPaiement() {
-        // Fenêtre pop-up de confirmation simulée
-        if (confirm("Voulez-vous simuler le paiement de 0,99€ pour cette correction ?")) {
-            // Masquer le bouton d'achat
+        // Simulation uniquement (aucun paiement réel)
+        if (confirm("Simulation : accès abonné Premium (aucun paiement réel). Continuer ?")) {
             document.getElementById('paywall').classList.add('hidden');
-            // Afficher la correction
             document.getElementById('correction-globale').classList.add('visible');
         }
     }

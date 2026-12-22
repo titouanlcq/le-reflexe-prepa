@@ -191,3 +191,33 @@ body {
 }
 
 
+/* --- PIED DE PAGE --- */
+.site-footer {
+    margin-top: 40px;
+    padding: 28px 0;
+    background-color: #0f172a;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+.site-footer .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.site-footer a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+.site-footer a:hover {
+    text-decoration: underline;
+}
+.site-footer p {
+    margin: 4px 0;
+}
+.footer-links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}

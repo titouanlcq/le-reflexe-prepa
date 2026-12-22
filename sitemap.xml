@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://titouanlcq.github.io/le-reflexe-prepa/cgv.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://titouanlcq.github.io/le-reflexe-prepa/chapitre_1_maths.html</loc>
     <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
@@ -188,7 +193,11 @@
   <url>
     <loc>https://titouanlcq.github.io/le-reflexe-prepa/maths.html</loc>
     <lastmod>2026-12-22</lastmod>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://titouanlcq.github.io/le-reflexe-prepa/mentions-legales.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
-
