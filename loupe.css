@@ -1,0 +1,95 @@
+/* Seule modification : loupe de recherche pour les chapitres de maths */
+
+.hero-section { position: relative; }
+
+.loupe-search {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+    overflow: hidden;
+    transition: width .5s cubic-bezier(.34, 1.56, .64, 1),
+                box-shadow .25s cubic-bezier(.22, 1, .36, 1);
+}
+
+.loupe-search[data-open="true"] {
+    width: min(300px, calc(100vw - 48px));
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+}
+
+.loupe-search__icon {
+    flex: 0 0 48px;
+    height: 48px;
+    border: 0;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    color: #0f172a;
+    cursor: pointer;
+}
+.loupe-search[data-open="true"] .loupe-search__icon { color: #10b981; }
+.loupe-search__icon svg {
+    width: 20px;
+    height: 20px;
+    transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.loupe-search[data-open="true"] .loupe-search__icon svg {
+    transform: rotate(-14deg) scale(1.08);
+}
+
+.loupe-search__input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.95rem;
+    color: #0f172a;
+    padding-right: 4px;
+    opacity: 0;
+    transform: translateX(-8px);
+    pointer-events: none;
+    transition: opacity .25s ease .08s, transform .3s ease .08s;
+}
+.loupe-search[data-open="true"] .loupe-search__input {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+.loupe-search__input::placeholder { color: #94a3b8; }
+
+.loupe-search__clear {
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 0 12px 0 4px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+.loupe-search[data-open="true"] .loupe-search__clear {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.loupe-search__icon:focus-visible,
+.loupe-search__clear:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, .45);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .loupe-search { top: 12px; right: 12px; }
+}
