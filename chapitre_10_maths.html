@@ -4,41 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapitre 10 : Intégrales dépendant d'un paramètre</title>
-    
+    <meta name="description" content="Fiche de cours : Intégrales à paramètres — définitions, propositions, théorèmes et corollaires.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
-            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});">
-    </script>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <script defer src="vendor/katex/katex.min.js"></script>
+    <script defer src="vendor/katex/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+    <script src="app.js" defer></script>
 </head>
 <body>
+    <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar"></span></div>
     <nav class="topbar" aria-label="Navigation principale">
         <div class="topbar-inner">
-            <a href="index.html" class="topbar-brand">Le Réflexe Prépa</a>
+            <a href="index.html" class="topbar-brand">
+                <img src="logo.svg" alt="" width="36" height="36">
+                <span>Le Réflexe Prépa</span>
+            </a>
             <div class="topbar-nav">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
+            <div class="topbar-tools">
+                <button class="topbar-search" type="button" data-search-open aria-label="Rechercher un chapitre">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+                    <span>Rechercher</span><kbd>/</kbd>
+                </button>
+                <button class="icon-btn" type="button" data-theme-toggle><span data-theme-icon aria-hidden="true">☀</span></button>
+            </div>
         </div>
     </nav>
-
-    <header class="hero-section">
+    <header class="hero-section hero-compact">
+        <div class="hero-glyphs" aria-hidden="true"><span>∫</span><span>Σ</span></div>
         <div class="container hero-content">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a><span class="sep">/</span>
+                <a href="maths.html">Mathématiques</a><span class="sep">/</span>
+                <span class="current">Chapitre 10</span>
+            </nav>
             <h1>Chapitre 10 : Intégrales dépendant d'un paramètre</h1>
             <p>Cours élève complet : Interversion limite-intégrale, continuité et dérivation (simple et multiple) sous le signe intégrale</p>
+            <div class="chapter-hero-tags">
+                <span class="chip-light">Analyse</span>
+                <span class="chip-light" data-hero-status>○ À réviser</span>
+                <span class="chip-light">9 encadrés</span>
+            </div>
+            <div class="hero-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-master-toggle aria-pressed="false">☆ Marquer comme maîtrisé</button>
+            </div>
         </div>
     </header>
 
-    <main class="container" style="margin-bottom: 50px;">
-        <p style="margin-top: 20px; margin-bottom: 30px;">
-            <a href="maths.html" class="back-link">← Retour aux chapitres de Mathématiques</a>
-        </p>
-        
-        <div class="box cadre">
+    <main class="container">
+        <p class="back-row"><a href="maths.html" class="back-link">← Tous les chapitres de Mathématiques</a></p>
+        <div class="chapter-layout">
+            <aside class="chapter-sidebar" id="toc-sidebar" aria-label="Sommaire et outils de lecture">
+                <div class="toc-card">
+                    <div class="toc-head">Sommaire <button class="toc-head__close" type="button" data-toc-close aria-label="Fermer le sommaire">×</button></div>
+                    <ul class="toc-list" id="toc-list"></ul>
+                    <div class="toc-section">
+                        <span class="toc-section__label">Confort de lecture</span>
+                        <div class="size-control">
+                            <button type="button" data-size="down" aria-label="Réduire la taille du texte">A−</button>
+                            <span>Texte</span>
+                            <button type="button" data-size="up" aria-label="Agrandir la taille du texte">A+</button>
+                        </div>
+                        <div style="height: 9px"></div>
+                        <button class="tool-toggle" type="button" data-focus-toggle aria-pressed="false">◎ Mode concentration</button>
+                    </div>
+                    <div class="toc-section">
+                        <span class="toc-section__label">Thème</span>
+                        <button class="tool-toggle" type="button" data-theme-toggle><span><span data-theme-icon aria-hidden="true">☀</span> Changer de thème</span></button>
+                    </div>
+                </div>
+            </aside>
+            <article class="chapter-content" id="chapter-content">
+                <div class="chapter-toolbar">
+                    <button class="filter-chip toc-mobile-btn" type="button" data-toc-open>☰ Sommaire</button>
+                    <div>
+                        <span class="chapter-toolbar__label">Réviser par type d'encadré</span>
+                        <div class="chapter-toolbar__chips">
+                            <button class="filter-chip" type="button" data-box-filter="all" aria-pressed="true">Tout</button>
+                            <button class="filter-chip" type="button" data-box-filter="definition" aria-pressed="false">Définitions</button>
+                            <button class="filter-chip" type="button" data-box-filter="proposition" aria-pressed="false">Propositions</button>
+                            <button class="filter-chip" type="button" data-box-filter="theoreme" aria-pressed="false">Théorèmes</button>
+                            <button class="filter-chip" type="button" data-box-filter="corollaire" aria-pressed="false">Corollaires</button>
+                            <button class="filter-chip" type="button" data-box-filter="express" aria-pressed="false">⚡ Express</button>
+                        </div>
+                    </div>
+                    <span class="box-count" data-box-count>9 encadrés</span>
+                </div>
+<div class="box cadre">
             <p><strong>Cadre :</strong> $\mathbb{K}$ désigne le corps $\mathbb{R}$ ou le corps $\mathbb{C}$.</p>
             <p>$I$ et $J$ désignent des intervalles de $\mathbb{R}$.</p>
             <p>$E$ désigne un espace vectoriel normé de dimension finie.</p>
@@ -135,17 +193,21 @@
             <p>Les conclusions de ce théorème sont inchangées si on remplace l'hypothèse <strong>iv.</strong> par l'hypothèse suivante :</p>
             <p><strong>iv.bis.</strong> pour tout segment $S$ inclus dans $I$, il existe une fonction réelle $\varphi_{S}$ continue par morceaux et intégrable sur $J$ telle que : $\forall(x,t)\in S\times J,|\partial_{1}^{p}f(x,t)|\le\varphi_{S}(t)$.</p>
         </div>
+                <nav class="chapter-pager" id="chapter-pager" aria-label="Chapitres précédent et suivant"></nav>
+            </article>
+        </div>
     </main>
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p class="footer-brand">Le Réflexe Prépa</p>
+            <p class="footer-brand"><img src="logo.svg" alt="" width="28" height="28"> Le Réflexe Prépa</p>
             <div class="footer-links">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
+            <p>© 2026 Le Réflexe Prépa</p>
         </div>
     </footer>
 </body>

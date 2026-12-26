@@ -5,201 +5,287 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mathématiques - Le Réflexe Prépa</title>
     <meta name="description" content="Tous les chapitres de mathématiques de Le Réflexe Prépa : fiches de cours, définitions, théorèmes et exercices, chapitre par chapitre.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
+    <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar"></span></div>
+
     <nav class="topbar" aria-label="Navigation principale">
         <div class="topbar-inner">
-            <a href="index.html" class="topbar-brand">Le Réflexe Prépa</a>
+            <a href="index.html" class="topbar-brand">
+                <img src="logo.svg" alt="" width="36" height="36">
+                <span>Le Réflexe Prépa</span>
+            </a>
             <div class="topbar-nav">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
+            <div class="topbar-tools">
+                <button class="topbar-search" type="button" data-search-open aria-label="Rechercher un chapitre">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+                    <span>Rechercher</span><kbd>/</kbd>
+                </button>
+                <button class="icon-btn" type="button" data-theme-toggle><span data-theme-icon aria-hidden="true">☀</span></button>
+            </div>
         </div>
     </nav>
 
-    <header class="hero-section">
+    <header class="hero-section hero-compact hero-center">
+        <div class="hero-glyphs" aria-hidden="true"><span>∑</span><span>∫</span></div>
         <div class="container hero-content">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a><span class="sep">/</span><span class="current">Mathématiques</span>
+            </nav>
             <h1>Mathématiques</h1>
-            <p>Accède à tes cours et exercices pour réviser efficacement ton concours.</p>
+            <p>17 fiches pour réviser ton concours, du cours à l'entraînement. Coche les chapitres maîtrisés pour suivre ta progression.</p>
         </div>
     </header>
 
     <main class="container">
-        <p style="margin-bottom: 30px;">
-            <a href="index.html" class="back-link">← Retour à l'accueil général</a>
-        </p>
+        <p class="back-row"><a href="index.html" class="back-link">← Retour à l'accueil</a></p>
+
+        <div class="dashboard">
+            <div>
+                <p class="dashboard__title">Ta progression de révision</p>
+                <p class="dashboard__sub">Clique sur ☆ sur une carte pour marquer un chapitre comme maîtrisé. Enregistré sur cet appareil.</p>
+                <div class="progress-track" role="progressbar" aria-label="Chapitres maîtrisés" aria-valuemin="0" aria-valuemax="17">
+                    <span class="progress-fill" data-dashboard-fill></span>
+                </div>
+            </div>
+            <div class="dashboard__count" data-dashboard-count>0 / 17</div>
+        </div>
+
+        <div class="toolbar">
+            <div class="inline-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+                <input type="search" placeholder="Filtrer les chapitres (titre, notion, numéro…)" aria-label="Filtrer les chapitres" data-inline-search>
+                <button class="inline-search__clear" type="button" aria-label="Effacer la recherche" data-inline-clear>×</button>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filtrer par thème">
+                <button class="filter-chip" type="button" data-domain="all" aria-pressed="true">Tous les thèmes</button>
+                <button class="filter-chip" type="button" data-domain="Algèbre" aria-pressed="false">Algèbre</button>
+                <button class="filter-chip" type="button" data-domain="Analyse" aria-pressed="false">Analyse</button>
+                <button class="filter-chip" type="button" data-domain="Probabilités" aria-pressed="false">Probabilités</button>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filtrer par statut">
+                <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Tout</button>
+                <button class="filter-chip" type="button" data-filter="todo" aria-pressed="false">À réviser</button>
+                <button class="filter-chip" type="button" data-filter="mastered" aria-pressed="false">Maîtrisés</button>
+            </div>
+        </div>
+
+        <p class="results-line" data-results-line>17 chapitres affichés sur 17</p>
 
         <div class="grid-matieres chapitres-grid">
-            
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_1_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">01</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Intégrales généralisées</h3>
                 <p>Convergence, critères de comparaison, intégrabilité et fonctions définies par une intégrale.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_1_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_1_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_1_maths.html" class="btn btn-navy">Cours</a><a href="exercices_1_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_2_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">02</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Algèbre</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Compléments d'Algèbre Linéaire</h3>
                 <p>Somme de sous-espaces, sous-espaces stables et matrices par blocs.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_2_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_2_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_2_maths.html" class="btn btn-navy">Cours</a><a href="exercices_2_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_3_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">03</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Algèbre</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Réduction des endomorphismes</h3>
                 <p>Valeurs propres, vecteurs propres, diagonalisation et trigonalisation.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_3_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_3_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_3_maths.html" class="btn btn-navy">Cours</a><a href="exercices_3_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_4_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">04</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Algèbre</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Structures algébriques</h3>
                 <p>Groupes, anneaux, corps, idéaux, arithmétique et algèbres.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_4_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_4_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_4_maths.html" class="btn btn-navy">Cours</a><a href="exercices_4_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_5_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">05</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Algèbre</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Polynômes d'endomorphismes</h3>
                 <p>Idéaux annulateurs, polynômes minimaux et lemme de décomposition des noyaux.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_5_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_5_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_5_maths.html" class="btn btn-navy">Cours</a><a href="exercices_5_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_6_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">06</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Espaces vectoriels normés</h3>
                 <p>Normes, distances, topologies des EVN, suites vectorielles et équivalence en dimension finie.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_6_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_6_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_6_maths.html" class="btn btn-navy">Cours</a><a href="exercices_6_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_7_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">07</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Continuité et compacité</h3>
                 <p>Fonctions vectorielles, limites, continuité ponctuelle, homéomorphismes et propriétés des compacts.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_7_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_7_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_7_maths.html" class="btn btn-navy">Cours</a><a href="exercices_7_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_8_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">08</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Fonctions vectorielles d'une variable réelle</h3>
                 <p>Dérivation ponctuelle, opérations, intégration sur un segment, théorèmes fondamentaux et formules de Taylor.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_8_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_8_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_8_maths.html" class="btn btn-navy">Cours</a><a href="exercices_8_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_9_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">09</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Suites et séries de fonctions</h3>
                 <p>Convergence simple, uniforme et normale. Théorèmes d'interversion, continuité, dérivation et intégration.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_9_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_9_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_9_maths.html" class="btn btn-navy">Cours</a><a href="exercices_9_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_10_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">10</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Intégrales à paramètres</h3>
-                <p>Interversion limite-intégrale, continuité et dérivation (simple et multiple) sous le signe intégrale</p>
-                <div class="card-buttons">
-                    <a href="chapitre_10_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_10_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <p>Interversion limite-intégrale, continuité et dérivation (simple et multiple) sous le signe intégrale.</p>
+                <div class="card-buttons"><a href="chapitre_10_maths.html" class="btn btn-navy">Cours</a><a href="exercices_10_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_11_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">11</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Ensembles dénombrables et familles sommables</h3>
-                <p>Ensembles dénombrables, familles sommables de réels positifs et de nombres complexes, sommation par paquets et sommes doubles</p>
-                <div class="card-buttons">
-                    <a href="chapitre_11_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_11_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <p>Ensembles dénombrables, familles sommables de réels positifs et de nombres complexes, sommation par paquets et sommes doubles.</p>
+                <div class="card-buttons"><a href="chapitre_11_maths.html" class="btn btn-navy">Cours</a><a href="exercices_11_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_12_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">12</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Algèbre</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Algèbre bilinéaire</h3>
                 <p>Espaces préhilbertiens, matrices orthogonales, adjoints, isométries vectorielles et réduction des endomorphismes autoadjoints.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_12_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_12_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_12_maths.html" class="btn btn-navy">Cours</a><a href="exercices_12_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_13_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">13</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Séries entières</h3>
-                <p>Règle de d'Alembert, séries entières complexes, rayon de convergence, propriétés de la somme, séries entières réelles et développements usuels.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_13_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_13_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <p>Règle de d'Alembert, séries entières complexes, rayon de convergence, propriétés de la somme et développements usuels.</p>
+                <div class="card-buttons"><a href="chapitre_13_maths.html" class="btn btn-navy">Cours</a><a href="exercices_13_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_14_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">14</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Probabilités</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Espaces probabilisés</h3>
-                <p>Tribus, espaces probabilisables et probabilisés, probabilités discrètes, probabilités conditionnelles et indépendance</p>
-                <div class="card-buttons">
-                    <a href="chapitre_14_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_14_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <p>Tribus, espaces probabilisables et probabilisés, probabilités discrètes, probabilités conditionnelles et indépendance.</p>
+                <div class="card-buttons"><a href="chapitre_14_maths.html" class="btn btn-navy">Cours</a><a href="exercices_14_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_15_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">15</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Probabilités</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Variables aléatoires discrètes</h3>
-                <p>Lois discrètes, couples, vecteurs aléatoires, espérance, variance, covariance et fonctions génératrices</p>
-                <div class="card-buttons">
-                    <a href="chapitre_15_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_15_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <p>Lois discrètes, couples, vecteurs aléatoires, espérance, variance, covariance et fonctions génératrices.</p>
+                <div class="card-buttons"><a href="chapitre_15_maths.html" class="btn btn-navy">Cours</a><a href="exercices_15_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_16_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">16</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Équations différentielles linéaires</h3>
-                <p>Ordre 1, systèmes linéaires, exponentielle d'endomorphisme/matrice et équations scalaires d'ordre n</p>
-                <div class="card-buttons">
-                    <a href="chapitre_16_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_16_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <p>Ordre 1, systèmes linéaires, exponentielle d'endomorphisme/matrice et équations scalaires d'ordre n.</p>
+                <div class="card-buttons"><a href="chapitre_16_maths.html" class="btn btn-navy">Cours</a><a href="exercices_16_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
-            <div class="card-matiere maths-card">
+            <article class="card-matiere chapitre-card" data-chapter="chapitre_17_maths.html">
+                <div class="chapitre-card__top">
+                    <span class="chapitre-card__num">17</span>
+                    <div class="chapitre-card__meta"><span class="chapitre-card__domain">Analyse</span><span class="chapitre-card__status is-todo" data-card-status>○ À réviser</span></div>
+                    <button class="bookmark-btn" type="button" data-bookmark aria-pressed="false" title="Marquer comme maîtrisé">☆</button>
+                </div>
                 <h3>Calcul différentiel</h3>
                 <p>Dérivées partielles, différentielles, matrices jacobiennes, gradients, optimisation et EDDP.</p>
-                <div class="card-buttons">
-                    <a href="chapitre_17_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_17_maths.html" class="btn btn-exercices">Exercices</a>
-                </div>
-            </div>
+                <div class="card-buttons"><a href="chapitre_17_maths.html" class="btn btn-navy">Cours</a><a href="exercices_17_maths.html" class="btn btn-emerald">Exercices</a></div>
+            </article>
 
+            <div class="empty-state" data-empty-state hidden>
+                <strong>Aucun chapitre ne correspond</strong>
+                Essaie un autre mot-clé ou réinitialise les filtres.
+            </div>
         </div>
     </main>
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p>© 2026 Le Réflexe Prépa</p>
+            <p class="footer-brand"><img src="logo.svg" alt="" width="28" height="28"> Le Réflexe Prépa</p>
             <div class="footer-links">
                 <a href="index.html">Accueil</a>
+                <a href="maths.html">Mathématiques</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
+            <p>© 2026 Le Réflexe Prépa</p>
         </div>
     </footer>
-
 </body>
 </html>

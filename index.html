@@ -4,45 +4,123 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Le Réflexe Prépa - Cours et exercices de mathématiques pour la prépa</title>
-    <meta name="description" content="Le Réflexe Prépa : cours et exercices de mathématiques pour la prépa. Fiches claires, définitions, théorèmes essentiels et corrections détaillées pour réviser efficacement.">
+    <meta name="description" content="Le Réflexe Prépa : fiches de cours claires, définitions, théorèmes essentiels et exercices de mathématiques pour réviser efficacement en prépa.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
+    <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar"></span></div>
+
     <nav class="topbar" aria-label="Navigation principale">
         <div class="topbar-inner">
-            <a href="index.html" class="topbar-brand">Le Réflexe Prépa</a>
+            <a href="index.html" class="topbar-brand">
+                <img src="logo.svg" alt="" width="36" height="36">
+                <span>Le Réflexe Prépa</span>
+            </a>
             <div class="topbar-nav">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
+            <div class="topbar-tools">
+                <button class="topbar-search" type="button" data-search-open aria-label="Rechercher un chapitre">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle><line x1="16" y1="16" x2="21" y2="21"></line>
+                    </svg>
+                    <span>Rechercher</span><kbd>/</kbd>
+                </button>
+                <button class="icon-btn" type="button" data-theme-toggle>
+                    <span data-theme-icon aria-hidden="true">☀</span>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <header class="hero-section">
+    <header class="hero-section hero-center">
+        <div class="hero-glyphs" aria-hidden="true"><span>∫</span><span>Σ</span><span>∀</span></div>
         <div class="container hero-content">
-            <h1>Le Réflexe Prépa</h1>
-            <p>La plateforme de soutien pour maîtriser les mathématiques et la physique</p>
+            <span class="hero-eyebrow">Prépa · Mathématiques</span>
+            <h1>Le bon réflexe,<br>au bon moment.</h1>
+            <p>Des fiches de cours structurées, des définitions rigoureuses et les théorèmes essentiels pour réviser efficacement et arriver serein au concours.</p>
+            <div class="hero-actions">
+                <a href="maths.html" class="btn btn-primary">
+                    Explorer les 17 chapitres
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+                <button class="btn btn-ghost" type="button" data-search-open>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+                    Trouver un chapitre
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><strong>17</strong><span>chapitres complets</span></div>
+                <div class="hero-stat"><strong>600+</strong><span>encadrés de cours</span></div>
+                <div class="hero-stat"><strong>175</strong><span>définitions</span></div>
+                <div class="hero-stat"><strong>57</strong><span>théorèmes clés</span></div>
+            </div>
         </div>
     </header>
 
     <main class="container">
-        <h2 class="section-title">Choisissez votre matière</h2>
-        
+        <div class="resume-card" data-resume>
+            <div class="resume-card__icon" aria-hidden="true">✦</div>
+            <div class="resume-card__body">
+                <span class="resume-card__label" data-resume-label>Par où commencer ?</span>
+                <span class="resume-card__title" data-resume-title>Chapitre 1 · Intégrales généralisées</span>
+                <span class="resume-card__meta" data-resume-meta>Reprise automatique de ta dernière fiche consultée.</span>
+            </div>
+            <a href="chapitre_1_maths.html" class="btn btn-navy" data-resume-link>Ouvrir la fiche →</a>
+        </div>
+
+        <div class="section-head center">
+            <div>
+                <span class="eyebrow">Pensé pour les sessions de révision</span>
+                <h2 class="section-title">Une méthode, pas un simple tas de PDF</h2>
+                <p class="section-lead">Chaque fiche est conçue pour que tu retrouves l'essentiel en quelques secondes, sans te noyer dans le texte.</p>
+            </div>
+        </div>
+
+        <div class="home-features">
+            <article class="feature">
+                <div class="feature__step">01</div>
+                <h3>Retrouve en un instant</h3>
+                <p>Une recherche sur tous les chapitres (raccourci <kbd>/</kbd>), un sommaire qui suit ta lecture et des fiches rangées par thème.</p>
+            </article>
+            <article class="feature">
+                <div class="feature__step">02</div>
+                <h3>Comprends sans effort</h3>
+                <p>Définitions, propositions, théorèmes et corollaires sont colorés et mis en valeur, avec les formules rendues proprement.</p>
+            </article>
+            <article class="feature">
+                <div class="feature__step">03</div>
+                <h3>Révise à ton rythme</h3>
+                <p>Filtre les encadrés pour un rappel express, choisis le thème clair, sépia ou sombre, et suis les chapitres que tu maîtrises.</p>
+            </article>
+        </div>
+
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Bibliothèque</span>
+                <h2 class="section-title">Choisis ta matière</h2>
+                <p class="section-lead">Les cours de mathématiques sont accessibles librement, chapitre par chapitre.</p>
+            </div>
+        </div>
+
         <div class="grid-matieres">
             <div class="card-matiere maths-card">
-                <div class="card-icon">📐</div>
+                <div class="card-icon" aria-hidden="true">📐</div>
                 <h3>Mathématiques</h3>
-                <p>Accédez aux fiches de cours complètes, définitions rigoureuses, théorèmes essentiels et exercices corrigés.</p>
-                <a href="maths.html" class="btn btn-maths">Voir les chapitres →</a>
+                <p>17 fiches de cours complètes : définitions rigoureuses, théorèmes essentiels, démonstrations et exercices pour t'entraîner.</p>
+                <a href="maths.html" class="btn btn-navy">Voir les 17 chapitres →</a>
             </div>
-            
+
             <div class="card-matiere physique-card locked">
-                <div class="card-icon">🧪</div>
-                <h3>Physique & Chimie</h3>
+                <div class="card-icon" aria-hidden="true">🧪</div>
+                <h3>Physique &amp; Chimie</h3>
                 <p>Les cours de physique quantique, mécanique analytique, thermodynamique et optique sont en cours de préparation.</p>
-                <span class="badge-indispo">En rédaction...</span>
+                <span class="badge-indispo">En rédaction…</span>
             </div>
         </div>
 
@@ -50,23 +128,23 @@
             <h3>Une question ou une suggestion ?</h3>
             <p>N'hésite pas à me contacter ou à me suivre sur Instagram pour échanger !</p>
             <div class="contact-links">
-                <a href="mailto:contact@lereflexeprepa.fr" class="contact-btn btn-email">✉ Me contacter par Email</a>
-                <a href="https://www.instagram.com/lereflexeprepa" target="_blank" rel="noopener noreferrer" class="contact-btn btn-instagram">📸 Instagram</a>
+                <a href="mailto:contact@lereflexeprepa.fr" class="contact-btn btn-email">✉ Me contacter par e-mail</a>
+                <a href="https://www.instagram.com/lereflexeprepa" target="_blank" rel="noopener noreferrer" class="contact-btn btn-instagram">◎ Suivre sur Instagram</a>
             </div>
         </div>
     </main>
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p class="footer-brand">Le Réflexe Prépa</p>
+            <p class="footer-brand"><img src="logo.svg" alt="" width="28" height="28"> Le Réflexe Prépa</p>
             <div class="footer-links">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
+            <p>© 2026 Le Réflexe Prépa</p>
         </div>
     </footer>
-
 </body>
 </html>

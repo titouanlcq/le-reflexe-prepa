@@ -4,49 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exercices - Chapitre 17 : Calcul différentiel</title>
+    <meta name="description" content="Exercices du chapitre 17 : Calcul différentiel — entraînement et corrigés de mathématiques.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
+    <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar"></span></div>
     <nav class="topbar" aria-label="Navigation principale">
         <div class="topbar-inner">
-            <a href="index.html" class="topbar-brand">Le Réflexe Prépa</a>
+            <a href="index.html" class="topbar-brand">
+                <img src="logo.svg" alt="" width="36" height="36">
+                <span>Le Réflexe Prépa</span>
+            </a>
             <div class="topbar-nav">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
+            <div class="topbar-tools">
+                <button class="topbar-search" type="button" data-search-open aria-label="Rechercher un chapitre">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+                    <span>Rechercher</span><kbd>/</kbd>
+                </button>
+                <button class="icon-btn" type="button" data-theme-toggle><span data-theme-icon aria-hidden="true">☀</span></button>
+            </div>
         </div>
     </nav>
-    <header class="hero-section">
+
+    <header class="hero-section hero-compact">
+        <div class="hero-glyphs" aria-hidden="true"><span>∫</span><span>Σ</span></div>
         <div class="container hero-content">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a><span class="sep">/</span>
+                <a href="maths.html">Mathématiques</a><span class="sep">/</span>
+                <a href="chapitre_17_maths.html">Chapitre 17</a><span class="sep">/</span>
+                <span class="current">Exercices</span>
+            </nav>
             <h1>Chapitre 17 : Calcul différentiel</h1>
-            <p>Exercices</p>
+            <p>Exercices et entraînement · Mets tes réflexes à l'épreuve</p>
         </div>
     </header>
-    <main class="container" style="margin-bottom: 50px;">
-        <p style="margin-top: 20px; margin-bottom: 30px;">
-            <a href="maths.html" class="back-link">← Retour aux chapitres de Mathématiques</a>
-        </p>
 
-        <div class="box cadre">
-            <h3>Exercices à venir</h3>
-            <p>Les exercices de ce chapitre sont en cours de préparation.</p>
-            <p style="margin-top: 15px;">
-                <a href="chapitre_17_maths.html" class="btn btn-maths">Revoir le cours</a>
-            </p>
+    <main class="container page-body narrow">
+        <p class="back-row"><a href="maths.html" class="back-link">← Tous les chapitres de Mathématiques</a></p>
+        <div class="exercise-standby">
+            <div class="exercise-standby__icon" aria-hidden="true">✎</div>
+            <h3>Exercices en préparation</h3>
+            <p>Les exercices corrigés du chapitre 17 sont en cours de rédaction. En attendant, revois la fiche de cours pour garder le rythme.</p>
+            <div class="exercise-standby__actions">
+                <a href="chapitre_17_maths.html" class="btn btn-navy">Revoir le cours</a>
+                <a href="maths.html" class="btn btn-outline">Voir un autre chapitre</a>
+            </div>
         </div>
     </main>
+
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p class="footer-brand">Le Réflexe Prépa</p>
+            <p class="footer-brand"><img src="logo.svg" alt="" width="28" height="28"> Le Réflexe Prépa</p>
             <div class="footer-links">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
+            <p>© 2026 Le Réflexe Prépa</p>
         </div>
     </footer>
 </body>
 </html>
+
