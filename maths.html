@@ -3,25 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Site de Révisions - Mathématiques</title>
+    <title>Mathématiques - Le Réflexe Prépa</title>
+    <meta name="description" content="Tous les chapitres de mathématiques de Le Réflexe Prépa : fiches de cours, définitions, théorèmes et exercices, chapitre par chapitre.">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="loupe.css">
-    <style>
-        /* Petit ajout pour que les deux boutons soient bien alignés côte à côte */
-        .card-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        .card-buttons .btn {
-            flex: 1; /* Donne la même largeur aux deux boutons */
-            text-align: center;
-            padding: 10px 5px;
-            font-size: 0.9rem;
-        }
-    </style>
 </head>
 <body>
+    <nav class="topbar" aria-label="Navigation principale">
+        <div class="topbar-inner">
+            <a href="index.html" class="topbar-brand">Le Réflexe Prépa</a>
+            <div class="topbar-nav">
+                <a href="index.html">Accueil</a>
+                <a href="maths.html">Mathématiques</a>
+                <a href="mentions-legales.html">Mentions légales</a>
+                <a href="cgv.html">CGV</a>
+            </div>
+        </div>
+    </nav>
 
     <header class="hero-section">
         <div class="container hero-content">
@@ -32,7 +29,7 @@
 
     <main class="container">
         <p style="margin-bottom: 30px;">
-            <a href="index.html" style="text-decoration: none; color: #3b82f6; font-weight: 600;">← Retour à l'accueil général</a>
+            <a href="index.html" class="back-link">← Retour à l'accueil général</a>
         </p>
 
         <div class="grid-matieres chapitres-grid">
@@ -42,7 +39,7 @@
                 <p>Convergence, critères de comparaison, intégrabilité et fonctions définies par une intégrale.</p>
                 <div class="card-buttons">
                     <a href="chapitre_1_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_1_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_1_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -51,7 +48,7 @@
                 <p>Somme de sous-espaces, sous-espaces stables et matrices par blocs.</p>
                 <div class="card-buttons">
                     <a href="chapitre_2_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_2_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_2_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -60,7 +57,7 @@
                 <p>Valeurs propres, vecteurs propres, diagonalisation et trigonalisation.</p>
                 <div class="card-buttons">
                     <a href="chapitre_3_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_3_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_3_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -69,7 +66,7 @@
                 <p>Groupes, anneaux, corps, idéaux, arithmétique et algèbres.</p>
                 <div class="card-buttons">
                     <a href="chapitre_4_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_4_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_4_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -78,7 +75,7 @@
                 <p>Idéaux annulateurs, polynômes minimaux et lemme de décomposition des noyaux.</p>
                 <div class="card-buttons">
                     <a href="chapitre_5_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_5_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_5_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -87,7 +84,7 @@
                 <p>Normes, distances, topologies des EVN, suites vectorielles et équivalence en dimension finie.</p>
                 <div class="card-buttons">
                     <a href="chapitre_6_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_6_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_6_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -96,7 +93,7 @@
                 <p>Fonctions vectorielles, limites, continuité ponctuelle, homéomorphismes et propriétés des compacts.</p>
                 <div class="card-buttons">
                     <a href="chapitre_7_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_7_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_7_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -105,7 +102,7 @@
                 <p>Dérivation ponctuelle, opérations, intégration sur un segment, théorèmes fondamentaux et formules de Taylor.</p>
                 <div class="card-buttons">
                     <a href="chapitre_8_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_8_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_8_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -114,7 +111,7 @@
                 <p>Convergence simple, uniforme et normale. Théorèmes d'interversion, continuité, dérivation et intégration.</p>
                 <div class="card-buttons">
                     <a href="chapitre_9_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_9_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_9_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -123,7 +120,7 @@
                 <p>Interversion limite-intégrale, continuité et dérivation (simple et multiple) sous le signe intégrale</p>
                 <div class="card-buttons">
                     <a href="chapitre_10_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_10_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_10_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -132,7 +129,7 @@
                 <p>Ensembles dénombrables, familles sommables de réels positifs et de nombres complexes, sommation par paquets et sommes doubles</p>
                 <div class="card-buttons">
                     <a href="chapitre_11_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_11_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_11_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -141,7 +138,7 @@
                 <p>Espaces préhilbertiens, matrices orthogonales, adjoints, isométries vectorielles et réduction des endomorphismes autoadjoints.</p>
                 <div class="card-buttons">
                     <a href="chapitre_12_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_12_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_12_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -150,7 +147,7 @@
                 <p>Règle de d'Alembert, séries entières complexes, rayon de convergence, propriétés de la somme, séries entières réelles et développements usuels.</p>
                 <div class="card-buttons">
                     <a href="chapitre_13_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_13_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_13_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -159,7 +156,7 @@
                 <p>Tribus, espaces probabilisables et probabilisés, probabilités discrètes, probabilités conditionnelles et indépendance</p>
                 <div class="card-buttons">
                     <a href="chapitre_14_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_14_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_14_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -168,7 +165,7 @@
                 <p>Lois discrètes, couples, vecteurs aléatoires, espérance, variance, covariance et fonctions génératrices</p>
                 <div class="card-buttons">
                     <a href="chapitre_15_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_15_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_15_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -177,7 +174,7 @@
                 <p>Ordre 1, systèmes linéaires, exponentielle d'endomorphisme/matrice et équations scalaires d'ordre n</p>
                 <div class="card-buttons">
                     <a href="chapitre_16_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_16_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_16_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -186,7 +183,7 @@
                 <p>Dérivées partielles, différentielles, matrices jacobiennes, gradients, optimisation et EDDP.</p>
                 <div class="card-buttons">
                     <a href="chapitre_17_maths.html" class="btn btn-maths">Cours</a>
-                    <a href="exercices_17_maths.html" class="btn btn-maths" style="background-color: #10b981; border-color: #10b981;">Exercices</a>
+                    <a href="exercices_17_maths.html" class="btn btn-exercices">Exercices</a>
                 </div>
             </div>
 
@@ -204,6 +201,5 @@
         </div>
     </footer>
 
-    <script src="loupe.js" defer></script>
 </body>
 </html>
