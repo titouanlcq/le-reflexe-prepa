@@ -434,6 +434,10 @@ main li + li { margin-top: 6px; }
     background: var(--gold-soft); border: 1px solid var(--border);
     font-size: 1.8rem;
 }
+.card-icon svg { display: block; }
+.card-icon--maths, .card-icon--physics { color: var(--navy); }
+html[data-theme="dark"] .card-icon--maths,
+html[data-theme="dark"] .card-icon--physics { color: var(--gold-light); }
 .card-matiere h3 {
     font-family: var(--serif); font-size: 1.35rem; font-weight: 600;
     margin: 0 0 10px; color: var(--ink); text-align: left;
@@ -601,19 +605,29 @@ main li + li { margin-top: 6px; }
     width: 120px; height: 3px; border-radius: 0 0 999px 999px;
     background: linear-gradient(90deg, var(--gold), var(--emerald));
 }
-.contact-section h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin: 0 0 8px; }
-.contact-section p { color: var(--muted); margin: 0 0 24px; }
+.contact-section::after {
+    content: ''; position: absolute; width: 340px; height: 340px; right: -130px; bottom: -190px;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(180, 137, 60, .14), transparent 68%);
+}
+.contact-section > * { position: relative; z-index: 1; }
+.contact-section .eyebrow { margin-bottom: 6px; }
+.contact-section h3 { font-family: var(--serif); font-size: 1.65rem; color: var(--ink); margin: 0 0 10px; }
+.contact-section p { color: var(--muted); margin: 0 auto 26px; max-width: 560px; font-size: .95rem; }
 .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .contact-btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 11px 20px; border-radius: 9px; text-decoration: none;
-    font-weight: 600; font-size: .9rem; transition: transform .18s, box-shadow .2s, background .2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+    padding: 13px 22px; border-radius: 10px; text-decoration: none;
+    font-weight: 600; font-size: .92rem; line-height: 1.25;
+    transition: transform .18s, box-shadow .2s, background .2s;
 }
+.contact-btn svg { width: 19px; height: 19px; flex: 0 0 auto; }
+.contact-btn__handle { display: block; font-size: .76rem; font-weight: 500; opacity: .82; margin-top: 2px; }
 .contact-btn:hover { transform: translateY(-2px); color: #fff; }
-.btn-email { background: var(--navy); color: #fff; }
-.btn-email:hover { background: var(--navy-2); box-shadow: 0 8px 18px -8px rgba(19, 35, 63, .5); }
-.btn-instagram { background: #b4456e; color: #fff; }
-.btn-instagram:hover { background: #963657; box-shadow: 0 8px 18px -8px rgba(180, 69, 110, .5); }
+.btn-email { background: var(--navy); color: #fff; box-shadow: 0 6px 16px -10px rgba(19, 35, 63, .6); }
+.btn-email:hover { background: var(--navy-2); box-shadow: 0 10px 22px -8px rgba(19, 35, 63, .5); }
+.btn-instagram { color: #fff; background: linear-gradient(135deg, #c13584 0%, #e1306c 45%, #f58529 100%); box-shadow: 0 6px 16px -10px rgba(225, 48, 108, .7); }
+.btn-instagram:hover { color: #fff; filter: brightness(1.06); box-shadow: 0 10px 22px -8px rgba(225, 48, 108, .55); }
 
 /* --- MISE EN PAGE DES FICHES DE COURS --- */
 .chapter-layout {
