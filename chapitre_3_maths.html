@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="sepia">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maths - Chapitre 3 : Réduction des endomorphismes</title>
     <meta name="description" content="Fiche de cours : Réduction des endomorphismes — définitions, propositions, théorèmes et corollaires.">
@@ -9,8 +11,9 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="vendor/katex/katex.min.css">
     <script defer src="vendor/katex/katex.min.js"></script>
-    <script defer src="vendor/katex/contrib/auto-render.min.js"
-            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+    <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+    <script defer src="supabase-config.js"></script>
+    <script defer src="auth.js"></script>
     <script src="app.js" defer></script>
 </head>
 <body>
@@ -390,23 +393,7 @@
             <h3>Théorème 4. Théorème spectral</h3>
             <p>Dans \(\mathcal{M}_n(\mathbb{R})\), toute matrice symétrique est diagonalisable.</p>
         </div>
-
-    
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            renderMathInElement(document.body, {
-                delimiters: [
-                    {left: '$$', right: '$$', display: true},
-                    {left: '$', right: '$', display: false},
-                    {left: '\\(', right: '\\)', display: false},
-                    {left: '\\[', right: '\\]', display: true}
-                ],
-                throwOnError : false
-            });
-        });
-    </script>
-                <nav class="chapter-pager" id="chapter-pager" aria-label="Chapitres précédent et suivant"></nav>
+<nav class="chapter-pager" id="chapter-pager" aria-label="Chapitres précédent et suivant"></nav>
             </article>
         </div>
     </main>
