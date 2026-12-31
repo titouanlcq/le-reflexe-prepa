@@ -6,38 +6,7 @@
 (function () {
     'use strict';
 
-    /* ---------- RENDU KaTeX (initialisé ici, sans script inline) ---------- */
-    if (typeof renderMathInElement === 'function') {
-        renderMathInElement(document.body, {
-            delimiters: [
-                { left: '$$', right: '$$', display: true },
-                { left: '$', right: '$', display: false },
-                { left: '\\(', right: '\\)', display: false },
-                { left: '\\[', right: '\\]', display: true }
-            ],
-            throwOnError: false
-        });
-    }
-
-    /* ---------- PROTECTION ANTI-IFRAME (fallback : GitHub Pages n'envoie pas X-Frame-Options) ---------- */
-    if (window.top !== window.self) {
-        document.documentElement.style.display = 'none';
-    }
-
-    /* ---------- Paid simulation (sans gestionnaire inline) ---------- */
-    document.addEventListener('click', e => {
-        const payBtn = e.target.closest('[data-simulate-payment]');
-        if (!payBtn) return;
-        e.preventDefault();
-        if (confirm('Simulation : accès abonnement Premium (aucun paiement réel). Continuer ?')) {
-            const paywall = document.getElementById('paywall');
-            const correction = document.getElementById('correction-globale');
-            if (paywall) paywall.classList.add('hidden');
-            if (correction) correction.classList.add('visible');
-        }
-    });
-
-    const CHAPTERS = [
+    const CHAPTERS = window.APP_CHAPTERS = [
         { n: 1,  file: 'chapitre_1_maths.html',  title: 'Intégrales généralisées',                       domain: 'Analyse',       desc: 'Convergence, critères de comparaison, intégrabilité et fonctions définies par une intégrale.' },
         { n: 2,  file: 'chapitre_2_maths.html',  title: "Compléments d'Algèbre Linéaire",                domain: 'Algèbre',       desc: 'Somme de sous-espaces, sous-espaces stables et matrices par blocs.' },
         { n: 3,  file: 'chapitre_3_maths.html',  title: 'Réduction des endomorphismes',                  domain: 'Algèbre',       desc: 'Valeurs propres, vecteurs propres, diagonalisation et trigonalisation.' },
@@ -59,25 +28,13 @@
 
     const STORE = {
         get(key, fallback) {
-            try {
-                const v = localStorage.getItem(key);
-                return v === null ? fallback : JSON.parse(v);
-            } catch (_) { return fallback; }
+            try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+            catch (_) { return fallback; }
         },
         set(key, value) {
             try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* stockage indisponible */ }
-            if (key === 'lr_progress' && window.LRPAuth) window.LRPAuth.saveProgress(value);
         }
     };
-
-    const isPlainObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
-    const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[c]);
-    const SAFE_FILES = new Set(CHAPTERS.map(c => c.file));
-    const BOX_FILTERS = new Set(['all', 'express', 'definition', 'proposition', 'theoreme', 'corollaire']);
-    const DOMAINS = new Set(['all', ...new Set(CHAPTERS.map(c => c.domain))]);
-    const STATUSES = new Set(['all', 'todo', 'mastered']);
 
     const $ = (sel, root) => (root || document).querySelector(sel);
     const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -86,10 +43,10 @@
 
     /* ---------- PRÉFÉRENCES DE LECTURE ---------- */
     const THEMES = ['light', 'dark', 'sepia'];
-    let theme = STORE.get('lr_theme', 'sepia');
+    let theme = STORE.get('lr_theme', 'light');
     let fontScale = STORE.get('lr_font', 1);
-    let focusMode = STORE.get('lr_focus', false) === true;
-    if (!THEMES.includes(theme)) theme = 'sepia';
+    let focusMode = STORE.get('lr_focus', false);
+    if (!THEMES.includes(theme)) theme = 'light';
     if (typeof fontScale !== 'number' || fontScale < 0.85 || fontScale > 1.3) fontScale = 1;
 
     function applyTheme() {
@@ -132,7 +89,7 @@
     });
 
     /* ---------- SUIVI DE PROGRESSION ---------- */
-    function progress() { const p = STORE.get('lr_progress', {}); return isPlainObject(p) ? p : {}; }
+    function progress() { return STORE.get('lr_progress', {}); }
     function getStatus(file) { return (progress()[file] || {}).status || 'todo'; }
     function setStatus(file, status) {
         const p = progress();
@@ -149,41 +106,6 @@
         const p = progress();
         const entries = Object.entries(p).filter(([, v]) => v && v.lastVisit).sort((a, b) => b[1].lastVisit - a[1].lastVisit);
         return entries.length ? CHAPTERS.find(c => c.file === entries[0][0]) || null : null;
-    }
-
-    /* ---------- FUSION PROGRESSION LOCALE / DISTANTE ---------- */
-    function sanitizeProgress(obj) {
-        const out = {};
-        if (!isPlainObject(obj)) return out;
-        Object.entries(obj).forEach(([file, v]) => {
-            if (!SAFE_FILES.has(file) || !isPlainObject(v)) return;
-            const entry = {};
-            if (v.status === 'mastered' || v.status === 'todo') entry.status = v.status;
-            if (typeof v.updated === 'number' && Number.isFinite(v.updated) && v.updated > 0) entry.updated = v.updated;
-            if (typeof v.lastVisit === 'number' && Number.isFinite(v.lastVisit) && v.lastVisit > 0) entry.lastVisit = v.lastVisit;
-            if (Object.keys(entry).length) out[file] = entry;
-        });
-        return out;
-    }
-    function mergeProgress(local, remote) {
-        const a = sanitizeProgress(local), b = sanitizeProgress(remote);
-        const merged = {};
-        new Set([...Object.keys(a), ...Object.keys(b)]).forEach(file => {
-            const x = a[file] || {}, y = b[file] || {};
-            const newer = (x.updated || 0) >= (y.updated || 0) ? x : y;
-            const older = newer === x ? y : x;
-            const entry = { status: newer.status || older.status || 'todo' };
-            if (x.updated || y.updated) entry.updated = Math.max(x.updated || 0, y.updated || 0);
-            if (x.lastVisit || y.lastVisit) entry.lastVisit = Math.max(x.lastVisit || 0, y.lastVisit || 0);
-            merged[file] = entry;
-        });
-        return merged;
-    }
-    if (window.LRPAuth && typeof window.LRPAuth.onRemoteProgress === 'function') {
-        window.LRPAuth.onRemoteProgress(remote => {
-            STORE.set('lr_progress', mergeProgress(progress(), remote));
-            document.dispatchEvent(new CustomEvent('lr:progress', { detail: { remote: true } }));
-        });
     }
 
     /* ---------- PALETTE DE RECHERCHE GLOBALE ---------- */
@@ -223,8 +145,8 @@
                     <a href="${c.file}">
                         <span class="search-result__num">${String(c.n).padStart(2, '0')}</span>
                         <span class="search-result__body">
-                            <span class="search-result__title">${escapeHtml(c.title)}</span>
-                            <span class="search-result__desc">${escapeHtml(c.domain)} · ${escapeHtml(c.desc)}</span>
+                            <span class="search-result__title">${c.title.replace(/</g, '&lt;')}</span>
+                            <span class="search-result__desc">${c.domain} · ${c.desc.replace(/</g, '&lt;')}</span>
                         </span>
                     </a></li>`).join('')
                 : '<li class="empty-state" style="padding:28px"><strong>Aucun chapitre trouvé</strong>Essaie un autre mot-clé comme « intégrale », « matrice » ou « probabilité ».</li>';
@@ -245,7 +167,7 @@
         input.addEventListener('keydown', e => {
             if (e.key === 'ArrowDown' && matches.length) { e.preventDefault(); selected = (selected + 1) % matches.length; highlight(); }
             else if (e.key === 'ArrowUp' && matches.length) { e.preventDefault(); selected = (selected - 1 + matches.length) % matches.length; highlight(); }
-            else if (e.key === 'Enter' && matches[selected]) { e.preventDefault(); if (matches[selected] && SAFE_FILES.has(matches[selected].file)) location.href = matches[selected].file; }
+            else if (e.key === 'Enter' && matches[selected]) { e.preventDefault(); location.href = matches[selected].file; }
             else if (e.key === 'Escape') close();
         });
         overlay.addEventListener('click', e => {
@@ -296,24 +218,21 @@
         const href = a.getAttribute('href');
         const isChapter = /^(chapitre_|exercices_|exo_)/.test(currentFile);
         if ((href === 'maths.html' && (currentFile === 'maths.html' || isChapter)) ||
+            (href === 'qcm.html' && currentFile === 'qcm.html') ||
             (href === currentFile)) a.classList.add('active');
     });
 
     /* ---------- ACCUEIL : REPRENDRE LA RÉVISION ---------- */
     const resume = $('[data-resume]');
     if (resume) {
-        function refreshResume() {
-            const last = lastVisited() || CHAPTERS[0];
-            const isReturning = !!lastVisited();
-            $('[data-resume-label]', resume).textContent = isReturning ? 'Reprendre ta révision' : 'Par où commencer ?';
-            $('[data-resume-title]', resume).textContent = `Chapitre ${last.n} · ${last.title}`;
-            $('[data-resume-meta]', resume).textContent = isReturning
-                ? 'Retrouve ta dernière fiche consultée et continue sur ta lancée.'
-                : 'Le premier chapitre : intégrales généralisées, convergence et critères.';
-            if (SAFE_FILES.has(last.file)) $('[data-resume-link]', resume).setAttribute('href', last.file);
-        }
-        refreshResume();
-        document.addEventListener('lr:progress', refreshResume);
+        const last = lastVisited() || CHAPTERS[0];
+        const isReturning = !!lastVisited();
+        $('[data-resume-label]', resume).textContent = isReturning ? 'Reprendre ta révision' : 'Par où commencer ?';
+        $('[data-resume-title]', resume).textContent = `Chapitre ${last.n} · ${last.title}`;
+        $('[data-resume-meta]', resume).textContent = isReturning
+            ? 'Retrouve ta dernière fiche consultée et continue sur ta lancée.'
+            : 'Le premier chapitre : intégrales généralisées, convergence et critères.';
+        $('[data-resume-link]', resume).setAttribute('href', last.file);
     }
 
     /* ---------- PAGE CHAPITRES : FILTRES + SUIVI ---------- */
@@ -332,7 +251,6 @@
         }
         function refreshCard(card) {
             const file = card.dataset.chapter;
-            if (!SAFE_FILES.has(file)) return;
             const status = getStatus(file);
             const badge = $('[data-card-status]', card);
             const star = $('[data-bookmark]', card);
@@ -379,10 +297,10 @@
             const chip = e.target.closest('[data-domain], [data-filter]');
             if (chip && chip.closest('.toolbar')) {
                 if (chip.hasAttribute('data-domain')) {
-                    activeDomain = DOMAINS.has(chip.dataset.domain) ? chip.dataset.domain : 'all';
+                    activeDomain = chip.dataset.domain;
                     $$('[data-domain]', chip.closest('.toolbar')).forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
                 } else {
-                    activeStatus = STATUSES.has(chip.dataset.filter) ? chip.dataset.filter : 'all';
+                    activeStatus = chip.dataset.filter;
                     $$('[data-filter]', chip.closest('.toolbar')).forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
                 }
                 applyFilters(); return;
@@ -391,7 +309,6 @@
             if (star) {
                 e.preventDefault();
                 const file = star.closest('.card-matiere').dataset.chapter;
-                if (!SAFE_FILES.has(file)) return;
                 setStatus(file, getStatus(file) === 'mastered' ? 'todo' : 'mastered');
             }
         });
@@ -465,7 +382,7 @@
             const chip = e.target.closest('[data-box-filter]');
             if (chip) {
                 $$('[data-box-filter]').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-                filterBoxes(BOX_FILTERS.has(chip.dataset.boxFilter) ? chip.dataset.boxFilter : 'all');
+                filterBoxes(chip.dataset.boxFilter);
             }
             const openBtn = e.target.closest('[data-toc-open]');
             if (openBtn) {
@@ -509,8 +426,8 @@
         if (pager && idx >= 0) {
             const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
             pager.innerHTML = [
-                prev ? `<a class="pager-link" href="${prev.file}"><span class="pager-link__dir">← Chapitre ${prev.n}</span><span class="pager-link__title">${escapeHtml(prev.title)}</span></a>` : '<span></span>',
-                next ? `<a class="pager-link pager-link--next" href="${next.file}"><span class="pager-link__dir">Chapitre ${next.n} →</span><span class="pager-link__title">${escapeHtml(next.title)}</span></a>` : '<span></span>'
+                prev ? `<a class="pager-link" href="${prev.file}"><span class="pager-link__dir">← Chapitre ${prev.n}</span><span class="pager-link__title">${prev.title.replace(/</g, '&lt;')}</span></a>` : '<span></span>',
+                next ? `<a class="pager-link pager-link--next" href="${next.file}"><span class="pager-link__dir">Chapitre ${next.n} →</span><span class="pager-link__title">${next.title.replace(/</g, '&lt;')}</span></a>` : '<span></span>'
             ].join('');
         }
 

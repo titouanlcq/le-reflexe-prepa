@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM & Vrai/Faux - Le Réflexe Prépa</title>
+    <meta name="description" content="Entraîne-toi avec des QCM et des questions vrai/faux par chapitre de mathématiques. Correction immédiate et explications.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <script defer src="vendor/katex/katex.min.js"></script>
+    <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+    <script src="app.js" defer></script>
+    <script src="qcm-data.js" defer></script>
+    <script src="qcm.js" defer></script>
+</head>
+<body>
+    <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar"></span></div>
+
+    <nav class="topbar" aria-label="Navigation principale">
+        <div class="topbar-inner">
+            <a href="index.html" class="topbar-brand">
+                <img src="logo.svg" alt="" width="36" height="36">
+                <span>Le Réflexe Prépa</span>
+            </a>
+            <div class="topbar-nav">
+                <a href="index.html">Accueil</a>
+                <a href="maths.html">Mathématiques</a>
+                <a href="qcm.html">S'entraîner</a>
+                <a href="mentions-legales.html">Mentions légales</a>
+                <a href="cgv.html">CGV</a>
+            </div>
+            <div class="topbar-tools">
+                <button class="topbar-search" type="button" data-search-open aria-label="Rechercher un chapitre">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+                    <span>Rechercher</span><kbd>/</kbd>
+                </button>
+                <button class="icon-btn" type="button" data-theme-toggle><span data-theme-icon aria-hidden="true">☀</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section hero-compact">
+        <div class="hero-glyphs" aria-hidden="true"><span>∑</span><span>π</span></div>
+        <div class="container hero-content">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a><span class="sep">/</span>
+                <span class="current" id="qcm-breadcrumb-current">S'entraîner</span>
+            </nav>
+            <h1 id="qcm-hero-title">QCM &amp; Vrai/Faux</h1>
+            <p id="qcm-hero-sub">Révise ton cours chapitre par chapitre : des questions proches du cours, avec une explication immédiate.</p>
+            <div class="chapter-hero-tags">
+                <span class="chip-light">Révision de cours</span>
+                <span class="chip-light">Correction immédiate</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="qcm-hub">
+            <p class="back-row"><a href="maths.html" class="back-link">← Voir les fiches de cours</a></p>
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Par chapitre</span>
+                    <h2 class="section-title">Choisis un chapitre à travailler</h2>
+                    <p class="section-lead">Chaque QCM reprend les définitions, propriétés et réflexes essentiels du cours. De nouveaux chapitres seront ajoutés au fil du temps.</p>
+                </div>
+            </div>
+
+            <div class="qcm-chapter-grid" id="qcm-chapter-grid">
+                <!-- rempli par qcm.js -->
+            </div>
+        </div>
+
+        <div id="qcm-player" hidden>
+            <!-- rempli par qcm.js -->
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand"><img src="logo.svg" alt="" width="28" height="28"> Le Réflexe Prépa</p>
+            <div class="footer-links">
+                <a href="index.html">Accueil</a>
+                <a href="maths.html">Mathématiques</a>
+                <a href="qcm.html">S'entraîner</a>
+                <a href="mentions-legales.html">Mentions légales</a>
+                <a href="cgv.html">CGV</a>
+            </div>
+            <p>© 2026 Le Réflexe Prépa</p>
+        </div>
+    </footer>
+</body>
+</html>

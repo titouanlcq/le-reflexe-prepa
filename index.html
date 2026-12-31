@@ -1,16 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="sepia">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Le Réflexe Prépa - Cours et exercices de mathématiques pour la prépa</title>
     <meta name="description" content="Le Réflexe Prépa : fiches de cours claires, définitions, théorèmes essentiels et exercices de mathématiques pour réviser efficacement en prépa.">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="stylesheet" href="style.css">
-    <script defer src="supabase-config.js"></script>
-    <script defer src="auth.js"></script>
     <script src="app.js" defer></script>
 </head>
 <body>
@@ -25,6 +21,7 @@
             <div class="topbar-nav">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
+                <a href="qcm.html">S'entraîner</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
@@ -53,10 +50,10 @@
                     Explorer les 17 chapitres
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                 </a>
-                <button class="btn btn-ghost" type="button" data-search-open>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
-                    Trouver un chapitre
-                </button>
+                <a href="qcm.html" class="btn btn-ghost">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="8"/></svg>
+                    S'entraîner (QCM)
+                </a>
             </div>
             <div class="hero-stats">
                 <div class="hero-stat"><strong>17</strong><span>chapitres complets</span></div>
@@ -102,6 +99,26 @@
                 <h3>Révise à ton rythme</h3>
                 <p>Filtre les encadrés pour un rappel express, choisis le thème clair, sépia ou sombre, et suis les chapitres que tu maîtrises.</p>
             </article>
+        </div>
+
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Nouveau</span>
+                <h2 class="section-title">Révise ton cours avec des QCM &amp; Vrai/Faux</h2>
+                <p class="section-lead">Après chaque fiche, vérifie les points de cours avec des questions rapides, proches du cours, et une correction immédiate.</p>
+            </div>
+            <a class="btn btn-outline" href="qcm.html">Voir tous les QCM →</a>
+        </div>
+
+        <div class="train-banner">
+            <div class="train-banner__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M9 11l2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+            </div>
+            <div class="train-banner__body">
+                <h3>Le réflexe : lire, puis vérifier le cours</h3>
+                <p>Des questions proches du cours pour contrôler les définitions, théorèmes et méthodes. Tu cliques, tu vois tout de suite si c'est juste — idéal avant une colle ou un DS.</p>
+            </div>
+            <a class="btn btn-navy" href="qcm.html">Réviser un chapitre</a>
         </div>
 
         <div class="section-head">
@@ -152,15 +169,15 @@
                         <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
                         <path d="M3 6.5l9 6.5 9-6.5"/>
                     </svg>
-                    <span>M'écrire par e-mail</span>
+                    <span>M'écrire</span>
                 </a>
-                <a href="https://www.instagram.com/lereflexeprepa" target="_blank" rel="noopener noreferrer" class="contact-btn btn-instagram">
+                <a href="https://www.instagram.com/lereflexeprepa" target="_blank" rel="noopener noreferrer" class="contact-btn btn-instagram" aria-label="Suivre @lereflexeprepa sur Instagram">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
                         <circle cx="12" cy="12" r="4.2"/>
                         <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
                     </svg>
-                    <span>Suivre sur Instagram <small class="contact-btn__handle">@lereflexeprepa</small></span>
+                    <span>Instagram</span>
                 </a>
             </div>
         </div>
@@ -172,6 +189,7 @@
             <div class="footer-links">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
+                <a href="qcm.html">S'entraîner</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>

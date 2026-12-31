@@ -1,16 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="sepia">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mathématiques - Le Réflexe Prépa</title>
     <meta name="description" content="Tous les chapitres de mathématiques de Le Réflexe Prépa : fiches de cours, définitions, théorèmes et exercices, chapitre par chapitre.">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="stylesheet" href="style.css">
-    <script defer src="supabase-config.js"></script>
-    <script defer src="auth.js"></script>
     <script src="app.js" defer></script>
 </head>
 <body>
@@ -25,6 +21,7 @@
             <div class="topbar-nav">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
+                <a href="qcm.html">S'entraîner</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
@@ -93,7 +90,7 @@
                 </div>
                 <h3>Intégrales généralisées</h3>
                 <p>Convergence, critères de comparaison, intégrabilité et fonctions définies par une intégrale.</p>
-                <div class="card-buttons"><a href="chapitre_1_maths.html" class="btn btn-navy">Cours</a><a href="exercices_1_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_1_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=1" class="btn btn-gold">QCM</a><a href="exercices_1_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_2_maths.html">
@@ -104,7 +101,7 @@
                 </div>
                 <h3>Compléments d'Algèbre Linéaire</h3>
                 <p>Somme de sous-espaces, sous-espaces stables et matrices par blocs.</p>
-                <div class="card-buttons"><a href="chapitre_2_maths.html" class="btn btn-navy">Cours</a><a href="exercices_2_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_2_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=2" class="btn btn-gold">QCM</a><a href="exercices_2_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_3_maths.html">
@@ -115,7 +112,7 @@
                 </div>
                 <h3>Réduction des endomorphismes</h3>
                 <p>Valeurs propres, vecteurs propres, diagonalisation et trigonalisation.</p>
-                <div class="card-buttons"><a href="chapitre_3_maths.html" class="btn btn-navy">Cours</a><a href="exercices_3_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_3_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=3" class="btn btn-gold">QCM</a><a href="exercices_3_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_4_maths.html">
@@ -126,7 +123,7 @@
                 </div>
                 <h3>Structures algébriques</h3>
                 <p>Groupes, anneaux, corps, idéaux, arithmétique et algèbres.</p>
-                <div class="card-buttons"><a href="chapitre_4_maths.html" class="btn btn-navy">Cours</a><a href="exercices_4_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_4_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=4" class="btn btn-gold">QCM</a><a href="exercices_4_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_5_maths.html">
@@ -137,7 +134,7 @@
                 </div>
                 <h3>Polynômes d'endomorphismes</h3>
                 <p>Idéaux annulateurs, polynômes minimaux et lemme de décomposition des noyaux.</p>
-                <div class="card-buttons"><a href="chapitre_5_maths.html" class="btn btn-navy">Cours</a><a href="exercices_5_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_5_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=5" class="btn btn-gold">QCM</a><a href="exercices_5_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_6_maths.html">
@@ -148,7 +145,7 @@
                 </div>
                 <h3>Espaces vectoriels normés</h3>
                 <p>Normes, distances, topologies des EVN, suites vectorielles et équivalence en dimension finie.</p>
-                <div class="card-buttons"><a href="chapitre_6_maths.html" class="btn btn-navy">Cours</a><a href="exercices_6_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_6_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=6" class="btn btn-gold">QCM</a><a href="exercices_6_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_7_maths.html">
@@ -159,7 +156,7 @@
                 </div>
                 <h3>Continuité et compacité</h3>
                 <p>Fonctions vectorielles, limites, continuité ponctuelle, homéomorphismes et propriétés des compacts.</p>
-                <div class="card-buttons"><a href="chapitre_7_maths.html" class="btn btn-navy">Cours</a><a href="exercices_7_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_7_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=7" class="btn btn-gold">QCM</a><a href="exercices_7_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_8_maths.html">
@@ -170,7 +167,7 @@
                 </div>
                 <h3>Fonctions vectorielles d'une variable réelle</h3>
                 <p>Dérivation ponctuelle, opérations, intégration sur un segment, théorèmes fondamentaux et formules de Taylor.</p>
-                <div class="card-buttons"><a href="chapitre_8_maths.html" class="btn btn-navy">Cours</a><a href="exercices_8_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_8_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=8" class="btn btn-gold">QCM</a><a href="exercices_8_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_9_maths.html">
@@ -181,7 +178,7 @@
                 </div>
                 <h3>Suites et séries de fonctions</h3>
                 <p>Convergence simple, uniforme et normale. Théorèmes d'interversion, continuité, dérivation et intégration.</p>
-                <div class="card-buttons"><a href="chapitre_9_maths.html" class="btn btn-navy">Cours</a><a href="exercices_9_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_9_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=9" class="btn btn-gold">QCM</a><a href="exercices_9_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_10_maths.html">
@@ -192,7 +189,7 @@
                 </div>
                 <h3>Intégrales à paramètres</h3>
                 <p>Interversion limite-intégrale, continuité et dérivation (simple et multiple) sous le signe intégrale.</p>
-                <div class="card-buttons"><a href="chapitre_10_maths.html" class="btn btn-navy">Cours</a><a href="exercices_10_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_10_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=10" class="btn btn-gold">QCM</a><a href="exercices_10_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_11_maths.html">
@@ -203,7 +200,7 @@
                 </div>
                 <h3>Ensembles dénombrables et familles sommables</h3>
                 <p>Ensembles dénombrables, familles sommables de réels positifs et de nombres complexes, sommation par paquets et sommes doubles.</p>
-                <div class="card-buttons"><a href="chapitre_11_maths.html" class="btn btn-navy">Cours</a><a href="exercices_11_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_11_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=11" class="btn btn-gold">QCM</a><a href="exercices_11_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_12_maths.html">
@@ -214,7 +211,7 @@
                 </div>
                 <h3>Algèbre bilinéaire</h3>
                 <p>Espaces préhilbertiens, matrices orthogonales, adjoints, isométries vectorielles et réduction des endomorphismes autoadjoints.</p>
-                <div class="card-buttons"><a href="chapitre_12_maths.html" class="btn btn-navy">Cours</a><a href="exercices_12_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_12_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=12" class="btn btn-gold">QCM</a><a href="exercices_12_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_13_maths.html">
@@ -225,7 +222,7 @@
                 </div>
                 <h3>Séries entières</h3>
                 <p>Règle de d'Alembert, séries entières complexes, rayon de convergence, propriétés de la somme et développements usuels.</p>
-                <div class="card-buttons"><a href="chapitre_13_maths.html" class="btn btn-navy">Cours</a><a href="exercices_13_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_13_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=13" class="btn btn-gold">QCM</a><a href="exercices_13_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_14_maths.html">
@@ -236,7 +233,7 @@
                 </div>
                 <h3>Espaces probabilisés</h3>
                 <p>Tribus, espaces probabilisables et probabilisés, probabilités discrètes, probabilités conditionnelles et indépendance.</p>
-                <div class="card-buttons"><a href="chapitre_14_maths.html" class="btn btn-navy">Cours</a><a href="exercices_14_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_14_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=14" class="btn btn-gold">QCM</a><a href="exercices_14_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_15_maths.html">
@@ -247,7 +244,7 @@
                 </div>
                 <h3>Variables aléatoires discrètes</h3>
                 <p>Lois discrètes, couples, vecteurs aléatoires, espérance, variance, covariance et fonctions génératrices.</p>
-                <div class="card-buttons"><a href="chapitre_15_maths.html" class="btn btn-navy">Cours</a><a href="exercices_15_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_15_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=15" class="btn btn-gold">QCM</a><a href="exercices_15_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_16_maths.html">
@@ -258,7 +255,7 @@
                 </div>
                 <h3>Équations différentielles linéaires</h3>
                 <p>Ordre 1, systèmes linéaires, exponentielle d'endomorphisme/matrice et équations scalaires d'ordre n.</p>
-                <div class="card-buttons"><a href="chapitre_16_maths.html" class="btn btn-navy">Cours</a><a href="exercices_16_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_16_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=16" class="btn btn-gold">QCM</a><a href="exercices_16_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <article class="card-matiere chapitre-card" data-chapter="chapitre_17_maths.html">
@@ -269,7 +266,7 @@
                 </div>
                 <h3>Calcul différentiel</h3>
                 <p>Dérivées partielles, différentielles, matrices jacobiennes, gradients, optimisation et EDDP.</p>
-                <div class="card-buttons"><a href="chapitre_17_maths.html" class="btn btn-navy">Cours</a><a href="exercices_17_maths.html" class="btn btn-emerald">Exercices</a></div>
+                <div class="card-buttons"><a href="chapitre_17_maths.html" class="btn btn-navy">Cours</a><a href="qcm.html?chapitre=17" class="btn btn-gold">QCM</a><a href="exercices_17_maths.html" class="btn btn-emerald">Exercices</a></div>
             </article>
 
             <div class="empty-state" data-empty-state hidden>
@@ -285,6 +282,7 @@
             <div class="footer-links">
                 <a href="index.html">Accueil</a>
                 <a href="maths.html">Mathématiques</a>
+                <a href="qcm.html">S'entraîner</a>
                 <a href="mentions-legales.html">Mentions légales</a>
                 <a href="cgv.html">CGV</a>
             </div>
